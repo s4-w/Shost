@@ -75,6 +75,12 @@ async function startServer() {
         html = html.replace(/<meta\s+(?:name|property)="twitter:title"\s+content="[\s\S]*?"\s*\/?>/i, `<meta name="twitter:title" content="${meta.title}" />`);
         html = html.replace(/<meta\s+(?:name|property)="twitter:description"\s+content="[\s\S]*?"\s*\/?>/i, `<meta name="twitter:description" content="${meta.description}" />`);
         html = html.replace(/<meta\s+(?:name|property)="twitter:url"\s+content="[\s\S]*?"\s*\/?>/i, `<meta name="twitter:url" content="${meta.canonical}" />`);
+        if (normalizedPath !== "/") {
+          html = html.replace(
+            /\s*<!-- Structured Data \(JSON-LD\) : WebSite \(Home only\) -->[\s\S]*?<!-- \/Structured Data \(JSON-LD\) : WebSite -->/i,
+            ""
+          );
+        }
         return res.send(html);
       }
 

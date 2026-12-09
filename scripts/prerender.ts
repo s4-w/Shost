@@ -90,6 +90,14 @@ export async function prerender() {
         html = html.replace("</head>", `  <meta name="twitter:url" content="${meta.canonical}" />\n</head>`);
       }
 
+      // Keep WebSite JSON-LD on home page (/) only
+      if (route !== "/") {
+        html = html.replace(
+          /\s*<!-- Structured Data \(JSON-LD\) : WebSite \(Home only\) -->[\s\S]*?<!-- \/Structured Data \(JSON-LD\) : WebSite -->/i,
+          ""
+        );
+      }
+
       // Add noindex on 404 page
       if (route === "/404") {
         html = html.replace("</head>", `  <meta name="robots" content="noindex, nofollow" />\n</head>`);
