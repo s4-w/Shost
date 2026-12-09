@@ -104,8 +104,8 @@ export default function Hero() {
               <span>abonnement fixe</span>
             </div>
             <div className="flex items-center gap-1.5">
-              <span className="font-bold text-white text-sm">+28%</span>
-              <span>revenus moyens constatés</span>
+              <span className="font-bold text-white text-sm">Tarification dynamique</span>
+              <span>ajustée chaque jour selon la demande.</span>
             </div>
           </motion.div>
 

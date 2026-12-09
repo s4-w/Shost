@@ -101,7 +101,7 @@ export default function OwnerDashboard() {
                     <div className="w-8 h-8 bg-primary flex items-center justify-center rounded-full p-1.5">
                       <Logo className="w-full" light={true} />
                     </div>
-                    <h3 className="font-bold text-sm uppercase tracking-wider text-primary">{feature.title}</h3>
+                    <h3 className="font-semibold text-sm uppercase tracking-wider text-primary">{feature.title}</h3>
                   </div>
                   <p className="text-primary text-sm leading-relaxed font-medium">
                     {feature.description}
@@ -165,7 +165,7 @@ export default function OwnerDashboard() {
                 {/* Chart Area */}
                 <div className="bg-white p-6 border border-primary/5 shadow-sm h-64">
                   <div className="flex items-center justify-between mb-6">
-                    <h4 className="text-[10px] uppercase tracking-widest font-bold text-primary">Évolution des revenus</h4>
+                    <h4 className="text-[10px] uppercase tracking-widest font-semibold text-primary">Évolution des revenus</h4>
                     <span className="text-[9px] text-primary/40">6 derniers mois</span>
                   </div>
                   <ResponsiveContainer width="100%" height="100%">
@@ -202,7 +202,7 @@ export default function OwnerDashboard() {
 
                 {/* Recent Activity */}
                 <div className="space-y-4">
-                  <h4 className="text-[10px] uppercase tracking-widest font-bold text-primary">Activités récentes</h4>
+                  <h4 className="text-[10px] uppercase tracking-widest font-semibold text-primary">Activités récentes</h4>
                   {[
                     { msg: "Nouvelle réservation - 4 nuits", time: "Il y a 2h", icon: CheckCircle2 },
                     { msg: "Ménage terminé - Appartement Grenoble Centre", time: "Il y a 5h", icon: CheckCircle2 }

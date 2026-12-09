@@ -46,7 +46,7 @@ export const SEO_DATA: Record<string, SeoPageMeta> = {
   "/conciergerie-airbnb-grenoble": {
     path: "/conciergerie-airbnb-grenoble",
     title: "Conciergerie Airbnb Grenoble | Gestion Locative 38",
-    description: "Votre conciergerie Airbnb à Grenoble (Hyper-centre, Europole, Championnet). Gestion clé en main et revenus locatifs boostés de +28% en moyenne.",
+    description: "Conciergerie Airbnb à Grenoble (Centre, Europole, Championnet). Gestion clé en main. Tarification dynamique ajustée chaque jour selon la demande.",
     canonical: `${BASE_URL}/conciergerie-airbnb-grenoble`,
     h1: "Conciergerie Airbnb à Grenoble : Hyper-Centre, Europole & Presqu'île",
     type: "website"
@@ -159,7 +159,7 @@ export const SEO_DATA: Record<string, SeoPageMeta> = {
     path: "/404",
     title: "Page Non Trouvée - 404 | SHOST Conciergerie",
     description: "La page que vous recherchez semble introuvable. Retrouvez nos services de conciergerie Airbnb à Grenoble et estimez vos revenus locatifs.",
-    canonical: `${BASE_URL}/404`,
+    canonical: "",
     h1: "Page Non Trouvée (Erreur 404)",
     type: "website"
   }

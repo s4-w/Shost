@@ -33,7 +33,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
           "Grenoble est l'une des métropoles régionales françaises les plus atypiques sur le plan locatif. Contrairement aux stations de ski pures qui subissent une saisonnalité binaire, la capitale des Alpes bénéficie d'une demande active 12 mois sur 12 grâce à sa double casquette : un pôle d'affaires et de recherche scientifique international (CEA, Minatec, ESRF, universités) d'une part, et une porte d'accès privilégiée vers les massifs de Belledonne, de Chartreuse et du Vercors d'autre part. Faire appel à notre [conciergerie Airbnb à Grenoble](/conciergerie-airbnb-grenoble) permet de capter efficacement ces deux clientèles toute l'année.",
           "En 2026, le prix moyen constaté d'une nuitée sur les plateformes comme Airbnb et Booking à Grenoble oscille entre 75 € et 180 € selon la typologie et le niveau de prestation du logement. Le taux d'occupation annuel moyen des biens bien positionnés et professionnels se situe entre 72 % et 84 %."
         ],
-        callout: "Constat terrain SHOST : Un appartement géré avec notre [tarification dynamique algorithmique](/services) génère en moyenne 28 % de revenus supplémentaires par an comparé à un tarif fixe classique."
+        callout: "Constat terrain SHOST : [Tarification dynamique ajustée chaque jour selon la demande.](/services) Elle permet d'adapter vos nuitées aux salons professionnels, vacances scolaires et pics d'activité à Grenoble."
       },
       {
         sectionTitle: "2. Exemples concrets de rentabilité selon la typologie du bien",

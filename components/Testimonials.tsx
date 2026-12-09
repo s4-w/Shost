@@ -48,7 +48,7 @@ export default function Testimonials() {
               transition={{ delay: i * 0.1 }}
               className="bg-white border border-primary/10 rounded-2xl p-6 text-center shadow-sm hover:shadow-md transition-shadow"
             >
-              <div className="text-2xl sm:text-3xl font-serif font-bold text-accent mb-1">
+              <div className="text-2xl sm:text-3xl font-serif font-semibold text-accent mb-1">
                 {metric.value}
               </div>
               <div className="text-xs uppercase tracking-wider font-bold text-primary mb-1">
@@ -92,7 +92,7 @@ export default function Testimonials() {
                   </div>
 
                   <div className="pt-4 border-t border-primary/5">
-                    <h4 className="font-bold text-sm text-primary tracking-tight">{rev.author}</h4>
+                    <h4 className="font-semibold text-sm text-primary tracking-tight">{rev.author}</h4>
                     <p className="text-[11px] text-accent uppercase tracking-wider font-semibold">
                       {rev.role} · {rev.location}
                     </p>

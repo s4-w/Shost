@@ -148,7 +148,7 @@ export default function LegalPage({ slug }: LegalPageProps) {
             <span>Conformité LCEN (Loi n° 2004-575) & RGPD</span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-primary font-bold tracking-tight mb-3">
+          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-primary font-semibold tracking-tight mb-3">
             {doc.title}
           </h1>
 
@@ -194,7 +194,7 @@ export default function LegalPage({ slug }: LegalPageProps) {
                 <div className="w-9 h-9 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-3">
                   <Building2 className="w-5 h-5" />
                 </div>
-                <h3 className="text-xs uppercase tracking-wider text-accent font-bold mb-1">
+                <h3 className="text-xs uppercase tracking-wider text-accent font-semibold mb-1">
                   Éditeur du Site
                 </h3>
                 <p className="font-semibold text-primary text-sm mb-1">
@@ -217,7 +217,7 @@ export default function LegalPage({ slug }: LegalPageProps) {
                 <div className="w-9 h-9 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-3">
                   <UserCheck className="w-5 h-5" />
                 </div>
-                <h3 className="text-xs uppercase tracking-wider text-accent font-bold mb-1">
+                <h3 className="text-xs uppercase tracking-wider text-accent font-semibold mb-1">
                   Publication & Contact
                 </h3>
                 <p className="font-semibold text-primary text-sm mb-1">
@@ -244,7 +244,7 @@ export default function LegalPage({ slug }: LegalPageProps) {
                 <div className="w-9 h-9 rounded-xl bg-accent/10 flex items-center justify-center text-accent mb-3">
                   <Server className="w-5 h-5" />
                 </div>
-                <h3 className="text-xs uppercase tracking-wider text-accent font-bold mb-1">
+                <h3 className="text-xs uppercase tracking-wider text-accent font-semibold mb-1">
                   Hébergeur & Domaine
                 </h3>
                 <p className="font-semibold text-primary text-sm mb-1">
@@ -272,7 +272,7 @@ export default function LegalPage({ slug }: LegalPageProps) {
 
             return (
               <section key={idx} className="space-y-4 pb-8 border-b border-primary/10 last:border-b-0 last:pb-0">
-                <h2 className="text-lg sm:text-xl font-serif font-bold text-primary flex items-baseline gap-2">
+                <h2 className="text-lg sm:text-xl font-serif font-semibold text-primary flex items-baseline gap-2">
                   <span className="w-1.5 h-5 rounded-full bg-accent inline-block self-center shrink-0" />
                   <span>{section.title}</span>
                 </h2>
@@ -309,7 +309,7 @@ export default function LegalPage({ slug }: LegalPageProps) {
           {/* Contact Support Banner */}
           <div className="mt-10 p-6 rounded-2xl bg-gradient-to-r from-primary/5 via-accent/5 to-primary/5 border border-accent/20 flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="text-left">
-              <h4 className="font-serif font-bold text-primary text-base">
+              <h4 className="font-serif font-semibold text-primary text-base">
                 Une question relative à nos mentions légales ou au RGPD ?
               </h4>
               <p className="text-xs text-primary/70 mt-1 font-light">

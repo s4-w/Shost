@@ -68,20 +68,31 @@ async function startServer() {
         let html = fs.readFileSync(rootHtmlPath, "utf-8");
         html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${meta.title}</title>`);
         html = html.replace(/<meta\s+name="description"\s+content="[\s\S]*?"\s*\/?>/i, `<meta name="description" content="${meta.description}" />`);
-        html = html.replace(/<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>/i, `<link rel="canonical" href="${meta.canonical}" />`);
+        if (meta.canonical) {
+          html = html.replace(/<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>/i, `<link rel="canonical" href="${meta.canonical}" />`);
+          html = html.replace(/<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/?>/i, `<meta property="og:url" content="${meta.canonical}" />`);
+          html = html.replace(/<meta\s+(?:name|property)="twitter:url"\s+content="[\s\S]*?"\s*\/?>/i, `<meta name="twitter:url" content="${meta.canonical}" />`);
+        } else {
+          html = html.replace(/\s*<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>/i, "");
+          html = html.replace(/\s*<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/?>/i, "");
+          html = html.replace(/\s*<meta\s+(?:name|property)="twitter:url"\s+content="[\s\S]*?"\s*\/?>/i, "");
+          html = html.replace("</head>", `  <meta name="robots" content="noindex, nofollow" />\n</head>`);
+        }
         html = html.replace(/<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/?>/i, `<meta property="og:title" content="${meta.title}" />`);
         html = html.replace(/<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/?>/i, `<meta property="og:description" content="${meta.description}" />`);
-        html = html.replace(/<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/?>/i, `<meta property="og:url" content="${meta.canonical}" />`);
         html = html.replace(/<meta\s+(?:name|property)="twitter:title"\s+content="[\s\S]*?"\s*\/?>/i, `<meta name="twitter:title" content="${meta.title}" />`);
         html = html.replace(/<meta\s+(?:name|property)="twitter:description"\s+content="[\s\S]*?"\s*\/?>/i, `<meta name="twitter:description" content="${meta.description}" />`);
-        html = html.replace(/<meta\s+(?:name|property)="twitter:url"\s+content="[\s\S]*?"\s*\/?>/i, `<meta name="twitter:url" content="${meta.canonical}" />`);
         if (normalizedPath !== "/") {
+          html = html.replace(
+            /\s*<!-- Hero Preload \(Home only\) -->[\s\S]*?<!-- \/Hero Preload -->/i,
+            ""
+          );
           html = html.replace(
             /\s*<!-- Structured Data \(JSON-LD\) : WebSite \(Home only\) -->[\s\S]*?<!-- \/Structured Data \(JSON-LD\) : WebSite -->/i,
             ""
           );
         }
-        return res.send(html);
+        return res.status(meta === SEO_DATA["/404"] ? 404 : 200).send(html);
       }
 
       res.sendFile(rootHtmlPath);

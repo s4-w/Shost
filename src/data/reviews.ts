@@ -17,9 +17,9 @@ export interface MetricProof {
 
 export const PROOF_METRICS: MetricProof[] = [
   {
-    value: "+28%",
-    label: "Revenus moyens constatés",
-    detail: "Par rapport à une gestion en solo grâce à notre algorithme de tarification dynamique quotidienne."
+    value: "365 j/an",
+    label: "Revenus optimisés",
+    detail: "Tarification dynamique ajustée chaque jour selon la demande."
   },
   {
     value: "4.92 / 5",

@@ -38,8 +38,10 @@ export async function prerender() {
         html = html.replace("</head>", `  <meta name="description" content="${meta.description}" />\n</head>`);
       }
 
-      // 3. Canonical link
-      if (/<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>/i.test(html)) {
+      // 3. Canonical link (omitted on /404)
+      if (route === "/404" || !meta.canonical) {
+        html = html.replace(/\s*<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>/i, "");
+      } else if (/<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>/i.test(html)) {
         html = html.replace(
           /<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>/i,
           `<link rel="canonical" href="${meta.canonical}" />`
@@ -57,10 +59,14 @@ export async function prerender() {
         /<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/?>/i,
         `<meta property="og:description" content="${meta.description}" />`
       );
-      html = html.replace(
-        /<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/?>/i,
-        `<meta property="og:url" content="${meta.canonical}" />`
-      );
+      if (meta.canonical) {
+        html = html.replace(
+          /<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/?>/i,
+          `<meta property="og:url" content="${meta.canonical}" />`
+        );
+      } else {
+        html = html.replace(/\s*<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/?>/i, "");
+      }
 
       // 5. Twitter Card tags (title, description, url)
       if (/<meta\s+(?:name|property)="twitter:title"\s+content="[\s\S]*?"\s*\/?>/i.test(html)) {
@@ -81,7 +87,9 @@ export async function prerender() {
         html = html.replace("</head>", `  <meta name="twitter:description" content="${meta.description}" />\n</head>`);
       }
 
-      if (/<meta\s+(?:name|property)="twitter:url"\s+content="[\s\S]*?"\s*\/?>/i.test(html)) {
+      if (!meta.canonical) {
+        html = html.replace(/\s*<meta\s+(?:name|property)="twitter:url"\s+content="[\s\S]*?"\s*\/?>/i, "");
+      } else if (/<meta\s+(?:name|property)="twitter:url"\s+content="[\s\S]*?"\s*\/?>/i.test(html)) {
         html = html.replace(
           /<meta\s+(?:name|property)="twitter:url"\s+content="[\s\S]*?"\s*\/?>/i,
           `<meta name="twitter:url" content="${meta.canonical}" />`
@@ -90,8 +98,12 @@ export async function prerender() {
         html = html.replace("</head>", `  <meta name="twitter:url" content="${meta.canonical}" />\n</head>`);
       }
 
-      // Keep WebSite JSON-LD on home page (/) only
+      // Keep WebSite JSON-LD and hero preload on home page (/) only
       if (route !== "/") {
+        html = html.replace(
+          /\s*<!-- Hero Preload \(Home only\) -->[\s\S]*?<!-- \/Hero Preload -->/i,
+          ""
+        );
         html = html.replace(
           /\s*<!-- Structured Data \(JSON-LD\) : WebSite \(Home only\) -->[\s\S]*?<!-- \/Structured Data \(JSON-LD\) : WebSite -->/i,
           ""

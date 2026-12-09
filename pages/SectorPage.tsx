@@ -126,7 +126,7 @@ export default function SectorPage({ slug }: { slug: string }) {
 
       {/* Other Sectors Navigation */}
       <div className="container mx-auto px-6 max-w-5xl mb-24 text-left">
-        <h2 className="text-sm uppercase tracking-[0.2em] font-bold text-primary mb-6">
+        <h2 className="text-sm uppercase tracking-[0.2em] font-semibold text-primary mb-6">
           Nos autres secteurs
         </h2>
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">

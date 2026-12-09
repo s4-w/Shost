@@ -24,7 +24,7 @@ export default function CookieBanner() {
                 <div className="w-8 h-8 rounded-full bg-accent/15 flex items-center justify-center text-accent shrink-0">
                   <Cookie className="w-4 h-4" />
                 </div>
-                <h3 className="text-sm font-bold uppercase tracking-wider text-black">
+                <h3 className="text-sm font-semibold uppercase tracking-wider text-black">
                   Respect de votre vie privée & Cookies
                 </h3>
               </div>

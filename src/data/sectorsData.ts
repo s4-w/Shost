@@ -21,7 +21,7 @@ export const SECTORS_DATA: Record<string, SectorInfo> = {
     description: "Capitale des Alpes, pôle scientifique mondial et carrefour touristique majeur, Grenoble offre une demande locative courte durée soutenue 12 mois sur 12. De l'Europole au quartier Championnet en passant par l'Île Verte et la Presqu'île d'innovation, SHOST maximise vos revenus grâce à un positionnement hôtelier rigoureux et des annonces ultra-performantes.",
     marketHighlights: [
       { label: "Clientèle pro & tourisme", value: "Toute l'année" },
-      { label: "Surcroît de revenus SHOST", value: "+28% constaté" },
+      { label: "Optimisation des revenus", value: "Tarification dynamique ajustée chaque jour selon la demande." },
       { label: "Disponibilité conciergerie", value: "7j/7 - 24h/24" }
     ],
     neighborhoods: [

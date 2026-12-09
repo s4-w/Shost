@@ -321,7 +321,7 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
                   </div>
                   
                   <div className="mb-12">
-                    <h4 className="text-primary uppercase tracking-[0.4em] text-[10px] font-bold mb-4">Potentiel mensuel estimé</h4>
+                    <h4 className="text-primary uppercase tracking-[0.4em] text-[10px] font-semibold mb-4">Potentiel mensuel estimé</h4>
                     <p className="text-7xl font-serif text-primary mb-2">
                       {estimation.monthly.toLocaleString()}€
                     </p>

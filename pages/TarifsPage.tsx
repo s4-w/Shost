@@ -32,7 +32,7 @@ export default function TarifsPage() {
     },
     {
       feature: "Tarification dynamique quotidienne",
-      shost: "Algorithme continu (+28% CA)",
+      shost: "Tarification dynamique ajustée chaque jour selon la demande.",
       standardAgency: "Révision manuelle mensuelle",
       selfManagement: "Prix fixe souvent sous-évalué"
     },
@@ -51,7 +51,7 @@ export default function TarifsPage() {
           <span className="w-2 h-2 rounded-full bg-accent inline-block"></span>
           Transparence & Performance
         </span>
-        <h1 className="text-3xl md:text-5xl font-serif text-black mb-6 leading-tight font-bold">
+        <h1 className="text-3xl md:text-5xl font-serif text-black mb-6 leading-tight font-semibold">
           Tarifs & Commission de notre Conciergerie Airbnb
         </h1>
         <p className="text-black/85 text-base md:text-lg font-normal leading-relaxed max-w-3xl mb-8">
@@ -68,7 +68,7 @@ export default function TarifsPage() {
             <span className="w-2 h-2 rounded-full bg-accent inline-block"></span>
             Comparatif de Marché
           </span>
-          <h2 className="text-2xl sm:text-3xl font-serif text-black font-bold">
+          <h2 className="text-2xl sm:text-3xl font-serif text-black font-semibold">
             Pourquoi notre modèle est le plus rentable pour vous
           </h2>
         </div>

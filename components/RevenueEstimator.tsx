@@ -178,6 +178,8 @@ export default function RevenueEstimator() {
               <img 
                 src="/images/estimator-bg.webp" 
                 alt="Propriété moderne" 
+                width={1000}
+                height={667}
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-black/60" />
@@ -285,6 +287,8 @@ export default function RevenueEstimator() {
                             <img 
                               src={data.img} 
                               alt={`Secteur ${key === 'centre' ? 'Grenoble Centre' : key === 'montagne' ? 'Massifs Alpins' : 'Périphérie'}`} 
+                              width={600}
+                              height={400}
                               className={cn(
                                 "w-full h-full object-cover transition-transform duration-1000",
                                 zone === key ? "scale-120" : "scale-100 group-hover:scale-110"
@@ -505,7 +509,7 @@ export default function RevenueEstimator() {
                       <div className="flex items-center gap-3 text-[#111] text-[11px] uppercase tracking-widest mb-4 font-bold">
                         <TrendingUp size={14} className="text-[#111]" /> {language === 'fr' ? 'Revenu brut estimé' : 'Estimated gross revenue'}
                       </div>
-                      <div className="text-4xl font-serif text-[#111] font-bold">{formatCurrency(results.gross)}</div>
+                      <div className="text-4xl font-serif text-[#111] font-semibold">{formatCurrency(results.gross)}</div>
                       <p className="text-xs text-[#111] mt-2 font-medium">basé sur 365 jours</p>
                     </div>
 
@@ -513,7 +517,7 @@ export default function RevenueEstimator() {
                       <div className="flex items-center gap-3 text-primary text-[11px] uppercase tracking-widest mb-4 font-extrabold">
                         <Coins size={14} /> {language === 'fr' ? 'Net Propriétaire' : 'Owner Net'}
                       </div>
-                      <div className="text-4xl font-serif font-bold text-primary">{formatCurrency(results.net)}</div>
+                      <div className="text-4xl font-serif font-semibold text-primary">{formatCurrency(results.net)}</div>
                       <p className="text-xs text-primary mt-2 font-bold uppercase tracking-wider">Après tous frais de gestion</p>
                       <Sparkles className="absolute -bottom-2 -right-2 w-20 h-20 opacity-15 text-primary" />
                     </div>

@@ -128,7 +128,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
         <div className="bg-white p-8 sm:p-12 rounded-3xl border border-primary/10 shadow-sm space-y-10 text-primary/85 leading-relaxed font-light text-base">
           {post.content.map((sec, idx) => (
             <section key={idx} className="space-y-4">
-              <h2 className="text-2xl font-serif text-primary font-bold">{sec.sectionTitle}</h2>
+              <h2 className="text-2xl font-serif text-primary font-semibold">{sec.sectionTitle}</h2>
               {sec.paragraphs.map((p, pIdx) => (
                 <p key={pIdx} className="leading-relaxed">
                   {renderRichText(p)}
@@ -145,7 +145,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
           {/* Inline CTA box */}
           <div className="pt-8 border-t border-primary/10 mt-12 bg-slate-50 p-8 rounded-2xl flex flex-col sm:flex-row items-center justify-between gap-6">
             <div className="space-y-1">
-              <h3 className="text-lg font-serif text-primary font-bold">
+              <h3 className="text-lg font-serif text-primary font-semibold">
                 Vous souhaitez évaluer le potentiel de votre bien ?
               </h3>
               <p className="text-xs text-primary/70 font-light">
@@ -183,7 +183,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
                 <span className="text-[10px] uppercase font-bold text-accent tracking-wider block mb-2">
                   {other.category}
                 </span>
-                <h3 className="text-base font-serif text-primary group-hover:text-accent transition-colors font-bold mb-2">
+                <h3 className="text-base font-serif text-primary group-hover:text-accent transition-colors font-semibold mb-2">
                   {other.title}
                 </h3>
                 <p className="text-xs text-primary/60 font-light line-clamp-2">

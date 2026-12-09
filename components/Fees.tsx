@@ -17,7 +17,7 @@ export default function Fees() {
     {
       icon: TrendingUp,
       title: language === 'fr' ? "Revenus Maximisés" : "Maximized Income",
-      desc: language === 'fr' ? "Notre Dynamic Pricing augmente vos revenus de 28% en moyenne par rapport à une gestion seule." : "Our Dynamic Pricing increases your income by an average of 28% compared to self-management."
+      desc: language === 'fr' ? "Tarification dynamique ajustée chaque jour selon la demande." : "Dynamic pricing adjusted daily according to demand."
     },
     {
       icon: Shield,
@@ -86,7 +86,7 @@ export default function Fees() {
                     <benefit.icon className="w-5 h-5 text-accent" />
                   </div>
                   <div>
-                    <h3 className="font-bold text-sm uppercase tracking-wider mb-2 text-white">{benefit.title}</h3>
+                    <h3 className="font-semibold text-sm uppercase tracking-wider mb-2 text-white">{benefit.title}</h3>
                     <p className="text-white/80 text-xs leading-relaxed font-normal">{benefit.desc}</p>
                   </div>
                 </motion.div>
@@ -100,7 +100,7 @@ export default function Fees() {
               viewport={{ once: true }}
               className="border-t border-white/15 pt-12 mb-12"
             >
-              <h3 className="text-[10px] uppercase tracking-[0.4em] font-bold text-accent mb-8">
+              <h3 className="text-[10px] uppercase tracking-[0.4em] font-semibold text-accent mb-8">
                 {language === 'fr' ? "Frais Classiques" : "Classic Fees"}
               </h3>
               <div className="space-y-6">
@@ -118,7 +118,7 @@ export default function Fees() {
                        <button
                          type="button"
                          onClick={() => setShowSetupDetails(!showSetupDetails)}
-                         className={`inline-flex items-center justify-center w-5 h-5 rounded-full border text-[11px] font-serif font-extrabold italic transition-all cursor-pointer select-none focus:outline-none ${
+                         className={`inline-flex items-center justify-center w-5 h-5 rounded-full border text-[11px] font-serif font-normal italic transition-all cursor-pointer select-none focus:outline-none ${
                            showSetupDetails 
                              ? "bg-accent text-primary border-accent shadow-lg shadow-accent/35 scale-110" 
                              : "bg-accent/15 border-accent/40 text-accent hover:bg-accent hover:text-primary hover:border-accent hover:scale-115"
@@ -135,7 +135,7 @@ export default function Fees() {
                        className="text-sm font-bold text-accent hover:opacity-80 flex items-center gap-1.5 cursor-pointer focus:outline-none group/info-btn"
                      >
                        <span>{language === 'fr' ? "Dès 120€" : "From 120€"}</span>
-                       <span className={`inline-flex items-center justify-center w-4 h-4 rounded-full border text-[9px] font-serif font-extrabold italic transition-all ${
+                       <span className={`inline-flex items-center justify-center w-4 h-4 rounded-full border text-[9px] font-serif font-normal italic transition-all ${
                          showSetupDetails
                            ? "bg-accent text-primary border-accent"
                            : "bg-accent/15 border-accent/30 text-accent group-hover/info-btn:bg-accent group-hover/info-btn:text-primary group-hover/info-btn:border-accent"
@@ -161,7 +161,7 @@ export default function Fees() {
                        >
                          <div className="bg-white/[0.04] border border-accent/20 p-4 rounded-xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                            <div className="flex gap-2 text-left items-start">
-                             <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-accent/25 border border-accent/40 text-accent text-[10px] font-serif font-extrabold italic select-none shrink-0 mt-0.5">i</span>
+                             <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-accent/25 border border-accent/40 text-accent text-[10px] font-serif font-normal italic select-none shrink-0 mt-0.5">i</span>
                              <p className="text-xs text-white/85 leading-relaxed font-light">
                                {language === 'fr' 
                                  ? "Besoin de précisions ? Réservez un appel découverte avec notre équipe." 

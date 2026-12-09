@@ -11,7 +11,7 @@ export default function ServicesPage() {
           <span className="w-2 h-2 rounded-full bg-accent inline-block" />
           Gestion Locative Clé en Main
         </span>
-        <h1 className="text-3xl md:text-5xl font-serif text-black mb-6 leading-tight font-bold">
+        <h1 className="text-3xl md:text-5xl font-serif text-black mb-6 leading-tight font-semibold">
           Services de conciergerie Airbnb à Grenoble et en Isère
         </h1>
         <p className="text-black/85 text-base md:text-lg font-normal leading-relaxed max-w-3xl">

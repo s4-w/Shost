@@ -6,13 +6,13 @@ interface LogoProps {
 }
 
 export default function Logo({ className = "", light = false }: LogoProps) {
-  const [imgSrc, setImgSrc] = useState("/Logo-sans-fond.png");
+  const [imgSrc, setImgSrc] = useState("/Logo-sans-fond.webp");
   const [hasError, setHasError] = useState(false);
 
   if (hasError) {
     return (
       <div className={`flex items-center justify-center ${className}`}>
-        <span className={`font-serif tracking-[0.25em] text-sm md:text-md lg:text-lg font-bold transition-colors ${light ? 'text-white' : 'text-primary'}`}>
+        <span className={`font-serif tracking-[0.25em] text-sm md:text-md lg:text-lg font-semibold transition-colors ${light ? 'text-white' : 'text-primary'}`}>
           SHOST
         </span>
       </div>
@@ -24,14 +24,16 @@ export default function Logo({ className = "", light = false }: LogoProps) {
       <img 
         src={imgSrc} 
         alt="SHOST – Conciergerie Airbnb Grenoble" 
+        width={334}
+        height={353}
         className="w-auto h-full max-h-full object-contain object-left transition-all duration-300"
         style={{
           filter: light ? 'brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.3))' : 'brightness(0)',
         }}
         referrerPolicy="no-referrer"
         onError={() => {
-          if (imgSrc === "/Logo-sans-fond.png") {
-            setImgSrc("/Logo-original-500.png");
+          if (imgSrc === "/Logo-sans-fond.webp") {
+            setImgSrc("/Logo-sans-fond.png");
           } else {
             setHasError(true);
           }
