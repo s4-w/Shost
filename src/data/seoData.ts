@@ -45,50 +45,50 @@ export const SEO_DATA: Record<string, SeoPageMeta> = {
   },
   "/conciergerie-airbnb-grenoble": {
     path: "/conciergerie-airbnb-grenoble",
-    title: "Conciergerie Airbnb Grenoble | Gestion Locative 38",
-    description: "Conciergerie Airbnb à Grenoble (Centre, Europole, Championnet). Gestion clé en main. Tarification dynamique ajustée chaque jour selon la demande.",
+    title: "Conciergerie Airbnb Grenoble | Gestion courte durée | SHOST",
+    description: "Conciergerie Airbnb à Grenoble : hyper-centre, Europole, Presqu'île, Île Verte. Annonce, voyageurs, ménage hôtelier et revenus suivis. Estimation gratuite.",
     canonical: `${BASE_URL}/conciergerie-airbnb-grenoble`,
-    h1: "Conciergerie Airbnb à Grenoble : Hyper-Centre, Europole & Presqu'île",
+    h1: "Conciergerie Airbnb à Grenoble : hyper-centre, Europole & Presqu'île",
     type: "website"
   },
   "/secteur-voiron": {
     path: "/secteur-voiron",
-    title: "Conciergerie Airbnb Voiron | Gestion Locative SHOST",
-    description: "Gestion Airbnb complète à Voiron et Pays Voironnais. Accueil des voyageurs, ménage, blanchisserie et optimisation des revenus locatifs de votre bien.",
+    title: "Conciergerie Airbnb Voiron & Pays Voironnais | SHOST",
+    description: "Conciergerie Airbnb à Voiron et au lac de Paladru : Caves de la Chartreuse, Pays Voironnais. Gestion complète de votre location. Estimation gratuite.",
     canonical: `${BASE_URL}/secteur-voiron`,
     h1: "Conciergerie Airbnb à Voiron & dans le Pays Voironnais",
     type: "website"
   },
   "/secteur-echirolles": {
     path: "/secteur-echirolles",
-    title: "Conciergerie Airbnb Échirolles | Gestion SHOST",
-    description: "Conciergerie pour meublés de tourisme à Échirolles et sud grenoblois. Prise en charge 360° pour propriétaires et investisseurs. Estimation sans engagement.",
+    title: "Conciergerie Airbnb Échirolles & sud grenoblois | SHOST",
+    description: "Conciergerie Airbnb à Échirolles : CHU site Sud, Alpexpo, tram A, Grand'Place. Gestion complète de votre logement et de vos voyageurs. Estimation gratuite.",
     canonical: `${BASE_URL}/secteur-echirolles`,
-    h1: "Conciergerie Airbnb à Échirolles & Agglomération Sud",
+    h1: "Conciergerie Airbnb à Échirolles & dans l'agglomération sud",
     type: "website"
   },
   "/secteur-meylan": {
     path: "/secteur-meylan",
     title: "Conciergerie Airbnb Meylan & Inovallée | SHOST",
-    description: "Conciergerie de standing à Meylan et Grésivaudan. Clientèle d'affaires Inovallée et touristes alpins. Gestion haut de gamme et rentabilité maximale.",
+    description: "Conciergerie Airbnb à Meylan : Inovallée, Béalières, Haut-Meylan. Logements haut de gamme pour cadres et familles, gestion complète. Estimation gratuite.",
     canonical: `${BASE_URL}/secteur-meylan`,
     h1: "Conciergerie Airbnb à Meylan, Inovallée & Grésivaudan",
     type: "website"
   },
   "/secteur-saint-martin-d-heres": {
     path: "/secteur-saint-martin-d-heres",
-    title: "Conciergerie Airbnb Saint-Martin-d'Hères | SHOST",
-    description: "Gestion locative courte durée à Saint-Martin-d'Hères et campus universitaire. Accueil soigné, ménage rigoureux et suivi des réservations 24h/24.",
+    title: "Conciergerie Airbnb Saint-Martin-d'Hères & campus | SHOST",
+    description: "Conciergerie Airbnb à Saint-Martin-d'Hères : domaine universitaire, trams B et C, gare de Gières. Gestion complète de votre location. Estimation gratuite.",
     canonical: `${BASE_URL}/secteur-saint-martin-d-heres`,
-    h1: "Conciergerie Airbnb à Saint-Martin-d'Hères & Campus",
+    h1: "Conciergerie Airbnb à Saint-Martin-d'Hères & sur le campus",
     type: "website"
   },
   "/secteur-gresivaudan": {
     path: "/secteur-gresivaudan",
-    title: "Conciergerie Airbnb Grésivaudan | Gestion SHOST",
-    description: "Gestion locative de prestige dans la vallée du Grésivaudan (Corenc, Saint-Ismier, Crolles, Montbonnot). Service d'exception pour propriétés haut de gamme.",
+    title: "Conciergerie Airbnb Grésivaudan, 7 Laux & Allevard | SHOST",
+    description: "Conciergerie Airbnb dans le Grésivaudan : Crolles, 7 Laux, Collet d'Allevard, Allevard-les-Bains. Gestion complète de votre location. Estimation gratuite.",
     canonical: `${BASE_URL}/secteur-gresivaudan`,
-    h1: "Conciergerie Airbnb dans la Vallée du Grésivaudan",
+    h1: "Conciergerie Airbnb dans la vallée du Grésivaudan",
     type: "website"
   },
   "/blog": {
