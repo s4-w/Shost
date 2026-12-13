@@ -99,6 +99,22 @@ export const SEO_DATA: Record<string, SeoPageMeta> = {
     h1: "Blog SHOST : Conseils & Réglementation Airbnb en Isère",
     type: "website"
   },
+  "/blog/louer-residence-principale-airbnb-grenoble": {
+    path: "/blog/louer-residence-principale-airbnb-grenoble",
+    title: "Louer sa résidence principale sur Airbnb à Grenoble (2026)",
+    description: "120 nuits par an, numéro d'enregistrement, copropriété, sanctions : les règles pour louer sa résidence principale en meublé de tourisme à Grenoble.",
+    canonical: `${BASE_URL}/blog/louer-residence-principale-airbnb-grenoble`,
+    h1: "Louer sa résidence principale sur Airbnb à Grenoble : 120 nuits, déclaration et règles 2026",
+    type: "article"
+  },
+  "/blog/taxe-de-sejour-grenoble": {
+    path: "/blog/taxe-de-sejour-grenoble",
+    title: "Taxe de séjour à Grenoble : tarifs et calcul pour un meublé",
+    description: "5 % de la nuitée par personne, plafond de 4,18 €, 10 % pour le Département : le calcul de la taxe de séjour d'un meublé à Grenoble, avec un exemple.",
+    canonical: `${BASE_URL}/blog/taxe-de-sejour-grenoble`,
+    h1: "Taxe de séjour à Grenoble : combien paient vos voyageurs et qui la reverse",
+    type: "article"
+  },
   "/blog/combien-rapporte-un-airbnb-a-grenoble": {
     path: "/blog/combien-rapporte-un-airbnb-a-grenoble",
     title: "Combien Rapporte un Airbnb à Grenoble en 2026 ?",

@@ -86,7 +86,7 @@ export const SECTORS_DATA: Record<string, SectorInfo> = {
     },
     regulationSection: {
       title: "Réglementation à Grenoble : ce qu'il faut savoir",
-      body: "Louer en meublé de tourisme à Grenoble impose quelques règles. Si le logement est votre **résidence principale**, la location touristique est limitée à 120 nuits par an. Un **numéro d'enregistrement** doit apparaître sur toutes vos annonces. Pour une **résidence secondaire**, des démarches supplémentaires peuvent s'appliquer selon les règles de la commune : nous faisons le point avec vous avant la mise en ligne, pour que votre location soit conforme dès le premier jour.",
+      body: "Louer en meublé de tourisme à Grenoble impose quelques règles. Si le logement est votre **résidence principale**, la location touristique est limitée à 120 nuits par an. Un **numéro d'enregistrement** doit apparaître sur toutes vos annonces. Pour une **résidence secondaire**, des démarches supplémentaires peuvent s'appliquer selon les règles de la commune : nous faisons le point avec vous avant la mise en ligne, pour que votre location soit conforme dès le premier jour. Pour aller plus loin : [les règles pour louer sa résidence principale à Grenoble](/blog/louer-residence-principale-airbnb-grenoble) et [le calcul de la taxe de séjour](/blog/taxe-de-sejour-grenoble).",
     },
     tipsSection: {
       title: "Nos conseils pour réussir sa location à Grenoble",

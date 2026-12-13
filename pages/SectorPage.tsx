@@ -15,8 +15,23 @@ import {
 } from "lucide-react";
 
 function renderFormattedText(text: string) {
-  const parts = text.split(/(\*\*[^*]+\*\*)/g);
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*)/g);
   return parts.map((part, idx) => {
+    const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (linkMatch) {
+      const href = linkMatch[2];
+      const isExternal = href.startsWith("http://") || href.startsWith("https://");
+      return (
+        <a
+          key={idx}
+          href={href}
+          {...(isExternal ? { target: "_blank", rel: "noopener" } : {})}
+          className="text-accent hover:underline font-medium"
+        >
+          {linkMatch[1]}
+        </a>
+      );
+    }
     if (part.startsWith("**") && part.endsWith("**")) {
       return (
         <strong key={idx} className="font-semibold text-primary">

@@ -8,6 +8,7 @@ export interface BlogPost {
   category: string;
   excerpt: string;
   author: string;
+  introParagraphs?: string[];
   content: {
     sectionTitle: string;
     paragraphs: string[];
@@ -16,6 +17,127 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: Record<string, BlogPost> = {
+  "louer-residence-principale-airbnb-grenoble": {
+    slug: "louer-residence-principale-airbnb-grenoble",
+    title: "Louer sa résidence principale sur Airbnb à Grenoble : 120 nuits, déclaration et règles 2026",
+    metaTitle: "Louer sa résidence principale sur Airbnb à Grenoble (2026)",
+    metaDescription: "120 nuits par an, numéro d'enregistrement, copropriété, sanctions : les règles pour louer sa résidence principale en meublé de tourisme à Grenoble.",
+    publishedAt: "13 Décembre 2026",
+    readTime: "4 min de lecture",
+    category: "Législation & Fiscalité",
+    author: "Salah — Fondateur de SHOST Conciergerie",
+    excerpt: "120 nuits par an, numéro d'enregistrement, copropriété, sanctions : les règles pour louer sa résidence principale en meublé de tourisme à Grenoble.",
+    introParagraphs: [
+      "Vous partez trois semaines l'été et deux week-ends au ski, et votre appartement de l'Île Verte reste vide pendant ce temps. Le louer à des voyageurs est permis, à condition de respecter quelques règles. Les voici, telles qu'elles s'appliquent à Grenoble fin 2026."
+    ],
+    content: [
+      {
+        sectionTitle: "Qu'est-ce qu'une résidence principale ?",
+        paragraphs: [
+          "C'est le logement que vous occupez au moins huit mois par an. Mécaniquement, vous ne pouvez donc pas le louer plus de quatre mois par année civile comme meublé de tourisme, sauf à obtenir une autorisation de changement d'usage, auquel cas il cesse d'être votre résidence principale ([ministère de la Transition écologique](https://www.ecologie.gouv.fr/politiques-publiques/location-touristique-meublee)).",
+          "Si vous louez un logement où vous n'habitez pas (un studio acheté pour investir, un appartement hérité), les règles ne sont pas les mêmes : c'est une résidence secondaire, sans plafond de nuits, mais avec ses propres démarches."
+        ]
+      },
+      {
+        sectionTitle: "120 nuits par an, ou 90 si la commune le décide",
+        paragraphs: [
+          "Le plafond national est de 120 jours par année civile. Depuis la loi Le Meur du 19 novembre 2024, une commune peut l'abaisser jusqu'à 90 jours par une délibération motivée ([ministère de la Transition écologique](https://www.ecologie.gouv.fr/politiques-publiques/location-touristique-meublee)).",
+          "À Grenoble, nous n'avons trouvé aucune délibération du conseil municipal qui abaisse ce plafond : c'est donc la limite de 120 nuits qui s'applique à notre connaissance. La règle peut changer ; avant de vous engager pour l'année, vérifiez auprès du service urbanisme de la Ville de Grenoble.",
+          "Une autre limite s'ajoute, quelle que soit la commune : pas plus de 90 jours consécutifs avec un même client ([Service-Public.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F33175))."
+        ]
+      },
+      {
+        sectionTitle: "Le numéro d'enregistrement",
+        paragraphs: [
+          "Chaque meublé de tourisme déclaré reçoit un numéro d'enregistrement, que vous devez faire figurer sur chacune de vos annonces, y compris sur Airbnb et Booking ([Service-Public.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F33175)). Les plateformes ont l'obligation de déconnecter une annonce qui ne contient pas ce numéro ([entreprises.gouv.fr](https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/les-meubles-de-tourisme)).",
+          "L'État met en place un téléservice national d'enregistrement, relié à l'« API meublés », annoncé pour le quatrième trimestre 2026 ([entreprises.gouv.fr](https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/lapi-meubles-guichet-unique-de-centralisation)). Si vous avez déjà un numéro, surveillez les annonces de la Ville et de Service-Public : un nouvel enregistrement peut vous être demandé."
+        ]
+      },
+      {
+        sectionTitle: "Copropriété, locataire : deux cas particuliers",
+        paragraphs: [
+          "En copropriété, vous devez signaler votre numéro d'enregistrement au syndic. Si vous êtes locataire, il vous faut l'accord écrit de votre propriétaire, et la location touristique est interdite dans un logement social ([Service-Public.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F33175)).",
+          "Lisez aussi votre règlement de copropriété : pour les règlements établis à partir du 21 novembre 2024, il mentionne si les meublés de tourisme y sont autorisés."
+        ]
+      },
+      {
+        sectionTitle: "Les obligations à chaque séjour",
+        paragraphs: [
+          "- Collecter la taxe de séjour quand elle s'applique. À Grenoble, elle est perçue par Grenoble-Alpes Métropole ; Airbnb la collecte sur les réservations qu'il encaisse. Le détail est dans notre article sur [la taxe de séjour à Grenoble](/blog/taxe-de-sejour-grenoble).\n- Faire remplir une fiche de police aux voyageurs étrangers ([Service-Public.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F33175)).\n- Tenir le compte des nuits louées dans l'année, pour ne pas dépasser 120."
+        ]
+      },
+      {
+        sectionTitle: "Ce que vous risquez",
+        paragraphs: [
+          "Ne pas déclarer un meublé là où la déclaration est obligatoire expose à une amende civile pouvant aller jusqu'à 5 000 €. Dépasser le plafond annuel, ou ne pas transmettre le nombre de jours loués à la commune, expose à une amende civile de 10 000 € ([Service-Public.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F33175))."
+        ]
+      },
+      {
+        sectionTitle: "En résumé",
+        paragraphs: [
+          "| Règle | À Grenoble, fin 2026 |\n| --- | --- |\n| Nuits par an (résidence principale) | 120 (aucune baisse à 90 trouvée, à vérifier en mairie) |\n| Jours consécutifs avec un même client | 90 au maximum |\n| Numéro d'enregistrement | Obligatoire sur chaque annonce |\n| Copropriété | Signaler le numéro au syndic |\n| Taxe de séjour | Grenoble-Alpes Métropole |",
+          "Vous voulez savoir ce que votre logement rapporterait sur vos semaines d'absence ? [Demandez une estimation gratuite](/#estimateur) : nous la calculons à partir des logements comparables de votre quartier.",
+          "*Article mis à jour le 13 décembre 2026. Cet article donne une information générale et ne remplace pas l'avis de la mairie ou d'un professionnel du droit.*"
+        ]
+      }
+    ]
+  },
+  "taxe-de-sejour-grenoble": {
+    slug: "taxe-de-sejour-grenoble",
+    title: "Taxe de séjour à Grenoble : combien paient vos voyageurs et qui la reverse",
+    metaTitle: "Taxe de séjour à Grenoble : tarifs et calcul pour un meublé",
+    metaDescription: "5 % de la nuitée par personne, plafond de 4,18 €, 10 % pour le Département : le calcul de la taxe de séjour d'un meublé à Grenoble, avec un exemple.",
+    publishedAt: "13 Décembre 2026",
+    readTime: "4 min de lecture",
+    category: "Législation & Fiscalité",
+    author: "Salah — Fondateur de SHOST Conciergerie",
+    excerpt: "5 % de la nuitée par personne, plafond de 4,18 €, 10 % pour le Département : le calcul de la taxe de séjour d'un meublé à Grenoble, avec un exemple.",
+    introParagraphs: [
+      "Chaque nuit passée dans un meublé de tourisme à Grenoble donne lieu à une taxe de séjour. Ce sont les voyageurs qui la paient, et c'est Grenoble-Alpes Métropole qui la perçoit. Voici comment elle se calcule pour un appartement loué sur Airbnb ou Booking."
+    ],
+    content: [
+      {
+        sectionTitle: "Meublé non classé : 5 % de la nuitée par personne",
+        paragraphs: [
+          "La plupart des logements loués sur les plateformes ne sont pas classés en étoiles. Pour eux, la Métropole applique un taux de 5 % du prix de la nuitée par personne, avec un plafond de 4,18 € par personne et par nuit. La taxe additionnelle de 10 % au profit du Département de l'Isère s'ajoute ensuite ([grille de Grenoble-Alpes Métropole](https://www.grenoblealpesmetropole.fr/cms_viewFile.php?idtf=6972&path=Taxedesejour2027.pdf)).",
+          "**Exemple** : deux adultes louent un T2 à 60 € la nuit.",
+          "1. Prix par personne : 60 € ÷ 2 = 30 €\n2. Taxe de séjour : 5 % × 30 € = 1,50 € (sous le plafond de 4,18 €)\n3. Taxe départementale : 10 % × 1,50 € = 0,15 €\n4. Total : 1,65 € par personne et par nuit, soit 3,30 € par nuit pour les deux",
+          "Pour un séjour de 4 nuits, les voyageurs paient donc 13,20 € de taxe de séjour."
+        ]
+      },
+      {
+        sectionTitle: "Meublé classé : un tarif fixe par étoile",
+        paragraphs: [
+          "Si votre logement est classé, la taxe ne dépend plus du prix mais du nombre d'étoiles. Selon la grille de la Métropole, par personne et par nuit :",
+          "| Classement | Tarif par personne et par nuit |\n| --- | --- |\n| 1 étoile | 0,80 € |\n| 2 étoiles | 1,00 € |\n| 3 étoiles | 1,40 € |\n| 4 étoiles | 1,60 € |\n| 5 étoiles | 3,00 € |",
+          "Source : [Grenoble-Alpes Métropole](https://www.grenoblealpesmetropole.fr/cms_viewFile.php?idtf=6972&path=Taxedesejour2027.pdf).",
+          "Le classement est facultatif et payant. Il peut aussi ouvrir des avantages fiscaux ([Service-Public.fr](https://www.service-public.gouv.fr/particuliers/vosdroits/F33175)) : comparez avant de vous lancer."
+        ]
+      },
+      {
+        sectionTitle: "Qui ne paie pas",
+        paragraphs: [
+          "La grille de la Métropole exonère les personnes de moins de 18 ans, les personnes en hébergement d'urgence ou en relogement temporaire, les travailleurs saisonniers employés dans la commune, et les personnes dont le loyer est inférieur à 1 € par nuit et par personne.",
+          "Dans notre exemple, si le couple vient avec un enfant, l'enfant ne paie rien."
+        ]
+      },
+      {
+        sectionTitle: "Qui la collecte et la reverse",
+        paragraphs: [
+          "Quand le voyageur paie par une plateforme qui encaisse pour vous, comme Airbnb, c'est la plateforme qui collecte la taxe et la reverse, si vous louez en tant que particulier. Vérifiez dans votre espace hôte que la collecte est bien active pour Grenoble.",
+          "Pour une réservation en direct (un voyageur qui vous paie par virement, par exemple), c'est à vous de collecter la taxe, de la déclarer et de la reverser à Grenoble-Alpes Métropole. Renseignez-vous auprès de la Métropole sur les modalités de déclaration."
+        ]
+      },
+      {
+        sectionTitle: "À retenir",
+        paragraphs: [
+          "- Meublé non classé à Grenoble : 5 % de la nuitée par personne, plafonnés à 4,18 €, plus 10 % pour le Département.\n- Les mineurs ne paient pas.\n- Les plateformes s'en chargent pour les réservations qu'elles encaissent.\n- En direct, la déclaration et le paiement sont pour vous.",
+          "Pour les autres règles (120 nuits, numéro d'enregistrement), lisez notre article sur [la location de sa résidence principale à Grenoble](/blog/louer-residence-principale-airbnb-grenoble).",
+          "*Article mis à jour le 13 décembre 2026. Les tarifs sont votés par Grenoble-Alpes Métropole et peuvent évoluer : vérifiez la grille en vigueur sur le site de la Métropole.*"
+        ]
+      }
+    ]
+  },
   "combien-rapporte-un-airbnb-a-grenoble": {
     slug: "combien-rapporte-un-airbnb-a-grenoble",
     title: "Combien rapporte réellement un Airbnb à Grenoble en 2026 ?",

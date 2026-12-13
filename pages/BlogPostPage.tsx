@@ -25,12 +25,18 @@ export default function BlogPostPage({ slug }: { slug: string }) {
 
   // ISO dates mapping for published blog articles
   const isoDates: Record<string, string> = {
+    "louer-residence-principale-airbnb-grenoble": "2026-12-13T08:00:00+01:00",
+    "taxe-de-sejour-grenoble": "2026-12-13T08:00:00+01:00",
     "combien-rapporte-un-airbnb-a-grenoble": "2026-03-12T08:00:00+01:00",
     "reglementation-location-saisonniere-isere": "2026-02-24T08:00:00+01:00",
     "conciergerie-ou-gestion-solo": "2026-02-05T08:00:00+01:00",
   };
 
   const isoPublishedDate = isoDates[slug] || "2026-03-01T08:00:00+01:00";
+  const isoModifiedDate =
+    slug === "louer-residence-principale-airbnb-grenoble" || slug === "taxe-de-sejour-grenoble"
+      ? "2026-12-13T08:00:00+01:00"
+      : "2026-11-27T10:00:00+01:00";
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -39,7 +45,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
     "description": post.metaDescription || post.excerpt,
     "image": "https://shost-services.com/og-image-shost-2026.jpg",
     "datePublished": isoPublishedDate,
-    "dateModified": "2026-11-27T10:00:00+01:00",
+    "dateModified": isoModifiedDate,
     "author": {
       "@type": "Person",
       "name": "Salah",
@@ -63,22 +69,108 @@ export default function BlogPostPage({ slug }: { slug: string }) {
   };
 
   const renderRichText = (text: string) => {
-    const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+    const parts = text.split(/(\[[^\]]+\]\([^)]+\)|\*\*[^*]+\*\*|\*[^*]+\*)/g);
     return parts.map((part, i) => {
-      const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-      if (match) {
+      const linkMatch = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+      if (linkMatch) {
+        const href = linkMatch[2];
+        const isExternal = href.startsWith("http://") || href.startsWith("https://");
         return (
           <a
             key={i}
-            href={match[2]}
+            href={href}
+            {...(isExternal ? { target: "_blank", rel: "noopener" } : {})}
             className="text-accent hover:underline font-medium"
           >
-            {match[1]}
+            {linkMatch[1]}
           </a>
+        );
+      }
+      if (part.startsWith("**") && part.endsWith("**")) {
+        return (
+          <strong key={i} className="font-semibold text-primary">
+            {part.slice(2, -2)}
+          </strong>
+        );
+      }
+      if (part.startsWith("*") && part.endsWith("*") && part.length > 2) {
+        return (
+          <em key={i} className="italic text-primary/75">
+            {part.slice(1, -1)}
+          </em>
         );
       }
       return <React.Fragment key={i}>{part}</React.Fragment>;
     });
+  };
+
+  const renderParagraphBlock = (block: string, key: React.Key) => {
+    const lines = block.split("\n").map((l) => l.trim()).filter(Boolean);
+
+    // Markdown table
+    if (lines.length >= 2 && lines[0].startsWith("|") && lines[1].startsWith("|")) {
+      const parseCells = (line: string) =>
+        line
+          .split("|")
+          .slice(1, -1)
+          .map((c) => c.trim());
+      const headers = parseCells(lines[0]);
+      const rows = lines.slice(2).map(parseCells);
+      return (
+        <div key={key} className="overflow-x-auto my-4">
+          <table className="w-full text-left border-collapse text-sm border border-primary/15 rounded-xl overflow-hidden">
+            <thead className="bg-slate-50 text-primary font-semibold">
+              <tr>
+                {headers.map((h, hIdx) => (
+                  <th key={hIdx} className="py-3 px-4 border-b border-primary/15">
+                    {renderRichText(h)}
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-primary/10">
+              {rows.map((row, rIdx) => (
+                <tr key={rIdx} className="bg-white">
+                  {row.map((cell, cIdx) => (
+                    <td key={cIdx} className="py-3 px-4 text-primary/85">
+                      {renderRichText(cell)}
+                    </td>
+                  ))}
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      );
+    }
+
+    // Bullet list
+    if (lines.length >= 1 && lines.every((l) => l.startsWith("- "))) {
+      return (
+        <ul key={key} className="list-disc pl-6 space-y-2.5 leading-relaxed">
+          {lines.map((l, lIdx) => (
+            <li key={lIdx}>{renderRichText(l.slice(2))}</li>
+          ))}
+        </ul>
+      );
+    }
+
+    // Ordered list
+    if (lines.length >= 1 && lines.every((l) => /^\d+\.\s+/.test(l))) {
+      return (
+        <ol key={key} className="list-decimal pl-6 space-y-2 leading-relaxed">
+          {lines.map((l, lIdx) => (
+            <li key={lIdx}>{renderRichText(l.replace(/^\d+\.\s+/, ""))}</li>
+          ))}
+        </ol>
+      );
+    }
+
+    return (
+      <p key={key} className="leading-relaxed">
+        {renderRichText(block)}
+      </p>
+    );
   };
 
   return (
@@ -126,14 +218,16 @@ export default function BlogPostPage({ slug }: { slug: string }) {
 
         {/* Article Body */}
         <div className="bg-white p-8 sm:p-12 rounded-3xl border border-primary/10 shadow-sm space-y-10 text-primary/85 leading-relaxed font-light text-base">
+          {post.introParagraphs && post.introParagraphs.length > 0 && (
+            <div className="space-y-4">
+              {post.introParagraphs.map((p, pIdx) => renderParagraphBlock(p, `intro-${pIdx}`))}
+            </div>
+          )}
+
           {post.content.map((sec, idx) => (
             <section key={idx} className="space-y-4">
               <h2 className="text-2xl font-serif text-primary font-semibold">{sec.sectionTitle}</h2>
-              {sec.paragraphs.map((p, pIdx) => (
-                <p key={pIdx} className="leading-relaxed">
-                  {renderRichText(p)}
-                </p>
-              ))}
+              {sec.paragraphs.map((p, pIdx) => renderParagraphBlock(p, `${idx}-${pIdx}`))}
               {sec.callout && (
                 <div className="my-6 p-6 rounded-2xl bg-[#FAF5EC]/80 border border-accent/30 font-medium text-primary text-sm">
                   {renderRichText(sec.callout)}

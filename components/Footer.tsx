@@ -174,6 +174,24 @@ export default function Footer() {
             <div className="space-y-3.5 text-xs text-white/85 font-light">
               <div>
                 <a
+                  href="/blog/louer-residence-principale-airbnb-grenoble"
+                  className="hover:text-accent transition-colors font-medium text-white block leading-snug"
+                >
+                  Louer sa résidence principale sur Airbnb à Grenoble
+                </a>
+                <span className="text-[10px] text-white/70">120 nuits, déclaration et règles 2026</span>
+              </div>
+              <div>
+                <a
+                  href="/blog/taxe-de-sejour-grenoble"
+                  className="hover:text-accent transition-colors font-medium text-white block leading-snug"
+                >
+                  Taxe de séjour à Grenoble : tarifs et calcul
+                </a>
+                <span className="text-[10px] text-white/70">5 % de la nuitée, plafond 4,18 €</span>
+              </div>
+              <div>
+                <a
                   href="/blog/combien-rapporte-un-airbnb-a-grenoble"
                   className="hover:text-accent transition-colors font-medium text-white block leading-snug"
                 >
