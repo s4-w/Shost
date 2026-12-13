@@ -102,7 +102,7 @@ export default function FAQ({ isStandalonePage = false }: { isStandalonePage?: b
                 <span>Une question spécifique ?</span>
               </div>
               <p className="text-xs text-[#111] font-normal leading-relaxed">
-                Appelez-moi au 06 26 29 06 49 pour en parler de votre projet.
+                Appelez-moi au 06 26 29 06 49 pour parler de votre projet.
               </p>
               <a
                 href="tel:0626290649"
