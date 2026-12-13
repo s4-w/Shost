@@ -42,7 +42,7 @@ export default function Hero() {
             className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif leading-[1.08] mb-6 tracking-tight text-white"
           >
             Conciergerie Airbnb à Grenoble : <br className="hidden sm:inline" />
-            <span className="italic text-accent">maximisez vos revenus locatifs</span>
+            <span className="italic text-accent">je gère votre logement, vous touchez les loyers</span>
           </motion.h1>
 
           {/* Value Proposition Subtitle */}
@@ -52,7 +52,7 @@ export default function Hero() {
             transition={{ duration: 0.8, delay: 0.2 }}
             className="text-white/90 text-base sm:text-lg md:text-xl mb-10 leading-relaxed font-light max-w-2xl"
           >
-            SHOST prend en charge l'intégralité de votre bien en location courte durée en Isère : shooting photo HDR, sélection des voyageurs, accueil 24/7, ménage hôtelier et tarification dynamique. Profitez d'une rentabilité boostée sans aucune contrainte de temps.
+            Annonce, voyageurs, ménage, prix et entretien : SHOST s'occupe de tout. Un seul interlocuteur, Salah, qui connaît votre logement et répond lui-même.
           </motion.p>
 
           {/* CTA Actions */}
@@ -67,7 +67,7 @@ export default function Hero() {
               className="inline-flex items-center justify-center gap-3 bg-accent hover:bg-white text-primary px-8 py-4.5 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-xl hover:shadow-accent/30 text-center"
             >
               <Calculator className="w-4 h-4" />
-              <span>Estimer mes revenus</span>
+              <span>Recevoir mon estimation gratuite</span>
               <ArrowRight className="w-4 h-4" />
             </a>
 
@@ -85,6 +85,22 @@ export default function Hero() {
               className="inline-flex items-center justify-center text-xs font-semibold uppercase tracking-[0.15em] text-white/80 hover:text-white underline underline-offset-4 py-2 px-3 transition-colors text-center"
             >
               Découvrir nos services
+            </a>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.8, delay: 0.35 }}
+            className="mt-4"
+          >
+            <a
+              href="https://maps.google.com/?cid=13610921795752019555"
+              target="_blank"
+              rel="noopener"
+              className="inline-block text-xs text-white/75 hover:text-white underline underline-offset-4 transition-colors"
+            >
+              Lire les avis Google
             </a>
           </motion.div>
 

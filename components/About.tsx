@@ -53,7 +53,9 @@ export default function About({ isStandalonePage = false }: { isStandalonePage?:
               </p>
 
               <p>
-                En tant que spécialiste de la gestion locative courte durée en Isère, nous prenons en charge l'ensemble de l'expérience de location. De la création et l'optimisation de votre annonce (photos de qualité, tarification ajustée selon la demande) à la communication chaleureuse et réactive avec les voyageurs, je suis attentif à chaque détail. Nous assurons un accueil soigné avec remise de clés autonome, un ménage hôtelier méticuleux et une blanchisserie professionnelle, pour que chaque séjour se passe dans les meilleures conditions.
+                {isStandalonePage
+                  ? "En tant que spécialiste de la gestion locative courte durée en Isère, nous prenons en charge l'ensemble de l'expérience de location. De la création et l'optimisation de votre annonce (photos de qualité, tarification ajustée selon la demande) à la communication chaleureuse et réactive avec les voyageurs, je suis attentif à chaque détail. Nous assurons un accueil soigné avec remise de clés autonome, un ménage hôtelier méticuleux et une blanchisserie professionnelle, pour que chaque séjour se passe dans les meilleures conditions."
+                  : "Je m'appelle Salah et j'ai créé SHOST à Grenoble. Je m'occupe moi-même de chaque logement : je prends les photos, je réponds aux voyageurs, je coordonne le ménage et je vous envoie chaque mois le détail de vos revenus. Vous avez mon numéro, et c'est moi qui décroche."}
               </p>
 
               <p>
