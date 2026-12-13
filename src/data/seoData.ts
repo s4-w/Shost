@@ -30,7 +30,7 @@ export const SEO_DATA: Record<string, SeoPageMeta> = {
   "/tarifs": {
     path: "/tarifs",
     title: "Tarifs & Commission Conciergerie Grenoble | SHOST",
-    description: "Commission transparente de 20% TTC sur les nuitées, sans frais cachés ni abonnement. Ménage facturé aux voyageurs. Rentabilité maximale garantie.",
+    description: "Commission de 20 % TTC sur les nuitées, sans abonnement ni frais cachés. Ménage facturé aux voyageurs. Estimation de vos revenus gratuite.",
     canonical: `${BASE_URL}/tarifs`,
     h1: "Tarifs & Commission de notre Conciergerie Airbnb",
     type: "website"
@@ -38,7 +38,7 @@ export const SEO_DATA: Record<string, SeoPageMeta> = {
   "/qui-sommes-nous": {
     path: "/qui-sommes-nous",
     title: "Qui Sommes-Nous ? Conciergerie SHOST Grenoble",
-    description: "L'équipe locale SHOST à Grenoble. Experts en gestion locative courte durée, passionnés par l'hospitalité alpine et la valorisation de votre bien immobilier.",
+    description: "SHOST, conciergerie Airbnb fondée à Grenoble par Salah : un interlocuteur unique pour gérer votre location courte durée en Isère.",
     canonical: `${BASE_URL}/qui-sommes-nous`,
     h1: "Qui Sommes-Nous ? L'Excellence Alpine par SHOST",
     type: "website"
@@ -94,7 +94,7 @@ export const SEO_DATA: Record<string, SeoPageMeta> = {
   "/blog": {
     path: "/blog",
     title: "Blog Gestion Locative & Airbnb Grenoble | SHOST",
-    description: "Guides pratiques, analyses de rentabilité et réglementation de la location saisonnière à Grenoble et en Isère. Conseils d'experts conciergerie.",
+    description: "Guides pratiques, rentabilité et réglementation de la location saisonnière à Grenoble et en Isère, par une conciergerie locale.",
     canonical: `${BASE_URL}/blog`,
     h1: "Blog SHOST : Conseils & Réglementation Airbnb en Isère",
     type: "website"

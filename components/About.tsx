@@ -53,7 +53,7 @@ export default function About({ isStandalonePage = false }: { isStandalonePage?:
               </p>
 
               <p>
-                En tant que spécialiste de la gestion locative courte durée en Isère, nous prenons en charge l'ensemble de l'expérience de location. De la création et l'optimisation de votre annonce (photos de qualité, tarification ajustée selon la demande) à la communication chaleureuse et réactive avec les voyageurs, notre équipe est attentive à chaque détail. Nous assurons un accueil soigné avec remise de clés autonome, un ménage hôtelier méticuleux et une blanchisserie professionnelle, pour que chaque séjour se passe dans les meilleures conditions.
+                En tant que spécialiste de la gestion locative courte durée en Isère, nous prenons en charge l'ensemble de l'expérience de location. De la création et l'optimisation de votre annonce (photos de qualité, tarification ajustée selon la demande) à la communication chaleureuse et réactive avec les voyageurs, je suis attentif à chaque détail. Nous assurons un accueil soigné avec remise de clés autonome, un ménage hôtelier méticuleux et une blanchisserie professionnelle, pour que chaque séjour se passe dans les meilleures conditions.
               </p>
 
               <p>

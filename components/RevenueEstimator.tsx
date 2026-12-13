@@ -155,8 +155,8 @@ export default function RevenueEstimator() {
                 </p>
                 <p className="text-sm font-light text-primary leading-relaxed">
                   {language === 'fr'
-                    ? "Bien que performant, notre simulateur en ligne n'égale pas l'analyse sur-mesure d'un expert local. Pour obtenir un rapport de revenus 100% fiable, précis et adapté aux particularités de votre bien, contactez un conseiller."
-                    : "While highly useful, our online tool cannot replace a custom expert evaluation of your property. For a 100% accurate projection tailored to your asset's finest details, get in touch with an advisor."}
+                    ? "Le simulateur donne un ordre de grandeur. Pour une estimation adaptée à votre bien (surface, quartier, équipement), demandez une analyse personnalisée gratuite."
+                    : "The simulator gives an order of magnitude. For an estimate tailored to your property (area, neighborhood, amenities), request a free personalized analysis."}
                 </p>
               </div>
               <a 

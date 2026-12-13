@@ -140,8 +140,8 @@ export default function Contact() {
                 </h2>
                 <p className="text-white/80 leading-relaxed text-sm mb-8 text-left font-light">
                   {language === "fr"
-                    ? "Vous souhaitez déléguer la gestion de votre bien à Grenoble ou en Isère ? Notre équipe locale vous répond sous 24h avec une estimation détaillée."
-                    : "Looking to delegate the management of your property in Grenoble or Isère? Our local team gets back to you within 24 hours with a detailed projection."}
+                    ? "Vous souhaitez déléguer la gestion de votre bien à Grenoble ou en Isère ? Je vous rappelle sous 24 h avec une estimation détaillée de vos revenus."
+                    : "Looking to delegate the management of your property in Grenoble or Isère? I will call you back within 24 hours with a detailed revenue estimate."}
                 </p>
 
                 {/* Compact Info List */}

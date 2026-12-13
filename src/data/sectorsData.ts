@@ -232,7 +232,7 @@ export const SECTORS_DATA: Record<string, SectorInfo> = {
     },
     managementSection: {
       title: "Ce que SHOST gère pour vous à Échirolles",
-      body: "Nous mettons en avant ce qui rassure ces voyageurs : la distance à pied ou en tram jusqu'à l'hôpital et à Alpexpo, le stationnement, la cuisine équipée pour les séjours longs, le calme de la nuit. Nous adaptons les prix aux grands événements de l'agglomération et nous proposons des tarifs dégressifs à la semaine pour les familles de patients. Accueil, remise des clés, ménage hôtelier et entretien : tout est géré par notre équipe locale.",
+      body: "Nous mettons en avant ce qui rassure ces voyageurs : la distance à pied ou en tram jusqu'à l'hôpital et à Alpexpo, le stationnement, la cuisine équipée pour les séjours longs, le calme de la nuit. Nous adaptons les prix aux grands événements de l'agglomération et nous proposons des tarifs dégressifs à la semaine pour les familles de patients. Accueil, remise des clés, ménage hôtelier et entretien : SHOST gère tout.",
     },
     regulationSection: {
       title: "Réglementation : les points à vérifier",
@@ -382,7 +382,7 @@ export const SECTORS_DATA: Record<string, SectorInfo> = {
     },
     managementSection: {
       title: "Ce que SHOST gère pour vous à Saint-Martin-d'Hères",
-      body: "Nous calons la stratégie de prix sur le calendrier universitaire : tarifs plus élevés à la rentrée, lors des remises de diplômes et des grands colloques, offres attractives pour les séjours d'un mois pendant l'année. Nous présentons votre logement avec les informations qui comptent pour ces voyageurs : temps de trajet jusqu'au campus, arrêt de tram le plus proche, espace de travail, connexion. Accueil, ménage hôtelier, linge et maintenance : notre équipe s'occupe de tout.",
+      body: "Nous calons la stratégie de prix sur le calendrier universitaire : tarifs plus élevés à la rentrée, lors des remises de diplômes et des grands colloques, offres attractives pour les séjours d'un mois pendant l'année. Nous présentons votre logement avec les informations qui comptent pour ces voyageurs : temps de trajet jusqu'au campus, arrêt de tram le plus proche, espace de travail, connexion. Accueil, ménage hôtelier, linge et maintenance : SHOST s'occupe de tout.",
     },
     regulationSection: {
       title: "Réglementation : les points à vérifier",

@@ -16,7 +16,7 @@ export default function FAQ({ isStandalonePage = false }: { isStandalonePage?: b
   const faqs = [
     {
       question: "Comment sont gérés les dégâts éventuels et les cautions des voyageurs ?",
-      answer: "Chaque réservation est sécurisée par une empreinte bancaire obligatoire ou la garantie intégrée AirCover (couverture dommage jusqu'à 3 millions de dollars sur Airbnb). En amont, nous opérons une sélection rigoureuse des profils (pièces d'identité vérifiées, avis positifs antérieurs). Après chaque départ, notre équipe de ménage effectue un état des lieux photo systématique. En cas de dégradation constatée, nous montons et gérons le dossier de réclamation de A à Z auprès de la plateforme et de l'assurance sans frais de gestion supplémentaires pour vous."
+      answer: "Chaque réservation est sécurisée par une empreinte bancaire obligatoire ou la garantie intégrée AirCover (couverture dommage jusqu'à 3 millions de dollars sur Airbnb). En amont, nous opérons une sélection rigoureuse des profils (pièces d'identité vérifiées, avis positifs antérieurs). Après chaque départ, un état des lieux photo est réalisé systématiquement. En cas de dégradation constatée, nous montons et gérons le dossier de réclamation de A à Z auprès de la plateforme et de l'assurance sans frais de gestion supplémentaires pour vous."
     },
     {
       question: "Quelle est la politique en cas d'annulation de réservation ou d'imprévu ?",
@@ -24,7 +24,7 @@ export default function FAQ({ isStandalonePage = false }: { isStandalonePage?: b
     },
     {
       question: "Comment gérez-vous les plaintes et réclamations des voyageurs pendant le séjour ?",
-      answer: "Notre équipe locale basée à Grenoble assure une conciergerie et un support réactif 24 heures sur 24 et 7 jours sur 7. Qu'il s'agisse d'une interrogation sur le fonctionnement du chauffage, d'un problème de wifi ou d'une demande de recommandation de restaurant grenoblois, nous répondons en moins de 15 minutes. En cas de souci matériel urgent (plomberie, serrure), un technicien partenaire de notre réseau intervient rapidement sur place pour préserver la satisfaction du voyageur et votre note 5 étoiles."
+      answer: "Basé à Grenoble, je reste joignable par les voyageurs pendant tout leur séjour. Qu'il s'agisse d'une interrogation sur le fonctionnement du chauffage, d'un problème de wifi ou d'une demande de recommandation de restaurant grenoblois, je réponds rapidement. En cas de souci matériel urgent (plomberie, serrure), je fais intervenir un artisan local au plus vite pour préserver la satisfaction du voyageur et votre note 5 étoiles."
     },
     {
       question: "Quelle assurance protège mon bien immobilier ?",
@@ -32,7 +32,7 @@ export default function FAQ({ isStandalonePage = false }: { isStandalonePage?: b
     },
     {
       question: "Quelle est la réglementation pour la location courte durée à Grenoble ?",
-      answer: "À Grenoble (Isère), la location de votre résidence principale est autorisée jusqu'à 120 jours par an après une simple déclaration en ligne en mairie pour obtenir un numéro d'enregistrement officiel à 13 chiffres. Pour les résidences secondaires et investissements locatifs purs, des règles de changement d'usage spécifiques s'appliquent selon les secteurs. SHOST vous guide gratuitement pour garantir la totale conformité juridique de votre dossier."
+      answer: "À Grenoble (Isère), la location de votre résidence principale est autorisée jusqu'à 120 jours par an après une simple déclaration en ligne en mairie pour obtenir un numéro d'enregistrement officiel à 13 chiffres. Pour les résidences secondaires et investissements locatifs purs, des règles de changement d'usage spécifiques s'appliquent selon les secteurs. SHOST vous guide gratuitement dans les démarches de déclaration et d'enregistrement."
     },
     {
       question: "Dans quelles zones ou communes d'Isère intervenez-vous ?",
@@ -102,7 +102,7 @@ export default function FAQ({ isStandalonePage = false }: { isStandalonePage?: b
                 <span>Une question spécifique ?</span>
               </div>
               <p className="text-xs text-[#111] font-normal leading-relaxed">
-                Notre équipe est à votre écoute au téléphone pour étudier votre projet particulier.
+                Appelez-moi au 06 26 29 06 49 pour en parler de votre projet.
               </p>
               <a
                 href="tel:0626290649"

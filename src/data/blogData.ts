@@ -67,7 +67,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
       {
         sectionTitle: "1. La déclaration obligatoire et le numéro d'enregistrement à Grenoble",
         paragraphs: [
-          "Depuis l'application des décrets encadrant les meublés de tourisme, la ville de Grenoble a mis en place une procédure d'enregistrement obligatoire par télédéclaration. Tout propriétaire (ou locataire dûment autorisé par son bailleur) souhaitant louer son logement pour de courtes durées doit obtenir un numéro à 13 chiffres délivré par la mairie. Notre équipe de [conciergerie Airbnb à Grenoble](/conciergerie-airbnb-grenoble) vous accompagne dès le lancement pour sécuriser cette démarche.",
+          "Depuis l'application des décrets encadrant les meublés de tourisme, la ville de Grenoble a mis en place une procédure d'enregistrement obligatoire par télédéclaration. Tout propriétaire (ou locataire dûment autorisé par son bailleur) souhaitant louer son logement pour de courtes durées doit obtenir un numéro à 13 chiffres délivré par la mairie. SHOST vous accompagne dès le lancement pour réaliser cette démarche.",
           "Ce numéro d'enregistrement doit figurer obligatoirement sur chaque annonce publiée (Airbnb, Abritel, Booking, etc.). L'absence de mention du numéro expose le propriétaire à une amende pouvant atteindre jusqu'à 5 000 € par annonce."
         ],
         callout: "Bonne nouvelle : grâce à [nos services de gestion complète](/services), SHOST vous guide pas à pas dans toutes les démarches administratives pour garantir la stricte conformité légale de votre bien dès le premier jour."
@@ -114,7 +114,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
           "L'erreur classique consiste à croire que payer [20% de commission selon nos tarifs transparents](/tarifs) réduit votre revenu final de 20%. En pratique, une conciergerie d'élite comme SHOST actionne plusieurs leviers majeurs qui augmentent le chiffre d'affaires global :",
           "• Des photographies professionnelles grand angle HDR et une annonce optimisée SEO qui multiplient par 2 le taux de clic sur la plateforme.",
           "• Une tarification dynamique en temps réel ajustée aux salons professionnels d'Alpexpo (très porteurs entre [Grenoble](/conciergerie-airbnb-grenoble) et [Échirolles](/secteur-echirolles)), aux vacances scolaires, à l'enneigement et aux pics de demande locaux.",
-          "• Le statut convoité de Superhost / Perle Rare qui garantit un taux d'occupation de 15 à 25% supérieur à la moyenne.",
+          "• Le statut Superhost, qui rend l'annonce plus visible et rassure les voyageurs.",
           "Résultat : Même après déduction des 20% d'honoraires, les propriétaires SHOST perçoivent généralement un revenu net supérieur ou équivalent à une gestion en solo, tout en n'ayant plus aucune charge de travail."
         ]
       },
@@ -122,9 +122,9 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         sectionTitle: "3. Tableau comparatif : Gestion Seul vs Conciergerie SHOST",
         paragraphs: [
           "Temps passé : 6 à 8h / semaine (Gestion Seul) vs 0h / semaine (SHOST).",
-          "Réactivité messages voyageurs : Variable selon votre disponibilité vs Réponse garantie en moins de 15 minutes 24h/24 et 7j/7.",
+          "Réactivité messages voyageurs : Variable selon votre disponibilité vs Réponse rapide aux voyageurs, 7j/7.",
           "Ménage et blanchisserie : À votre charge ou avec prestataire indépendant vs Normes hôtelières strictes avec contrôle qualité photo avant chaque arrivée.",
-          "Gestion des imprévus et maintenance : Vous devez vous déplacer en urgence vs Équipe technique locale et astreinte d'urgence 7j/7."
+          "Gestion des imprévus et maintenance : Vous devez vous déplacer en urgence vs Un interlocuteur sur place qui gère l'urgence et fait intervenir un artisan."
         ]
       }
     ]

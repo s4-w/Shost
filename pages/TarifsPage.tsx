@@ -38,7 +38,7 @@ export default function TarifsPage() {
     },
     {
       feature: "Support et accueil voyageurs",
-      shost: "24/7 en moins de 15 min",
+      shost: "Réponse rapide 7j/7",
       standardAgency: "Heures de bureau (9h-18h)",
       selfManagement: "Vous-même jour et nuit"
     }
