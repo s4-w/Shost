@@ -115,7 +115,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
           "• Des photographies professionnelles grand angle HDR et une annonce optimisée SEO qui multiplient par 2 le taux de clic sur la plateforme.",
           "• Une tarification dynamique en temps réel ajustée aux salons professionnels d'Alpexpo (très porteurs entre [Grenoble](/conciergerie-airbnb-grenoble) et [Échirolles](/secteur-echirolles)), aux vacances scolaires, à l'enneigement et aux pics de demande locaux.",
           "• Le statut Superhost, qui rend l'annonce plus visible et rassure les voyageurs.",
-          "Résultat : Même après déduction des 20% d'honoraires, les propriétaires SHOST perçoivent généralement un revenu net supérieur ou équivalent à une gestion en solo, tout en n'ayant plus aucune charge de travail."
+          "Avec une conciergerie, l'objectif est qu'après les 20 % d'honoraires, votre revenu net reste au moins égal à celui d'une gestion en solo, grâce à un meilleur taux d'occupation et à des prix ajustés."
         ]
       },
       {
