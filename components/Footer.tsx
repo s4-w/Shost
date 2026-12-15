@@ -174,6 +174,15 @@ export default function Footer() {
             <div className="space-y-3.5 text-xs text-white/85 font-light">
               <div>
                 <a
+                  href="/blog/classement-meuble-de-tourisme-grenoble"
+                  className="hover:text-accent transition-colors font-medium text-white block leading-snug"
+                >
+                  Classer son meublé de tourisme à Grenoble
+                </a>
+                <span className="text-[10px] text-white/85">Démarche, coût et abattement 50 %</span>
+              </div>
+              <div>
+                <a
                   href="/blog/heriter-appartement-grenoble-vendre-ou-louer"
                   className="hover:text-accent transition-colors font-medium text-white block leading-snug"
                 >

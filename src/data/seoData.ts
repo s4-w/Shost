@@ -99,6 +99,14 @@ export const SEO_DATA: Record<string, SeoPageMeta> = {
     h1: "Blog SHOST : Conseils & Réglementation Airbnb en Isère",
     type: "website"
   },
+  "/blog/classement-meuble-de-tourisme-grenoble": {
+    path: "/blog/classement-meuble-de-tourisme-grenoble",
+    title: "Classer son meublé de tourisme à Grenoble : démarche et fiscalité",
+    description: "Classement en étoiles d'un meublé de tourisme à Grenoble et en Isère : démarche, durée, coût de la visite et impact sur l'impôt depuis 2025 (abattement 50 % contre 30 %).",
+    canonical: `${BASE_URL}/blog/classement-meuble-de-tourisme-grenoble`,
+    h1: "Classer son meublé de tourisme à Grenoble : démarche, coût et avantage fiscal",
+    type: "article"
+  },
   "/blog/heriter-appartement-grenoble-vendre-ou-louer": {
     path: "/blog/heriter-appartement-grenoble-vendre-ou-louer",
     title: "Appartement hérité à Grenoble : vendre ou louer ?",

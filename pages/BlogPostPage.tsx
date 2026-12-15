@@ -25,6 +25,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
 
   // ISO dates mapping for published blog articles
   const isoDates: Record<string, string> = {
+    "classement-meuble-de-tourisme-grenoble": "2026-12-15T08:00:00+01:00",
     "heriter-appartement-grenoble-vendre-ou-louer": "2026-12-15T08:00:00+01:00",
     "louer-residence-principale-airbnb-grenoble": "2026-12-13T08:00:00+01:00",
     "taxe-de-sejour-grenoble": "2026-12-13T08:00:00+01:00",
@@ -35,7 +36,8 @@ export default function BlogPostPage({ slug }: { slug: string }) {
 
   const isoPublishedDate = isoDates[slug] || "2026-03-01T08:00:00+01:00";
   const isoModifiedDate =
-    slug === "heriter-appartement-grenoble-vendre-ou-louer"
+    slug === "heriter-appartement-grenoble-vendre-ou-louer" ||
+    slug === "classement-meuble-de-tourisme-grenoble"
       ? "2026-12-15T08:00:00+01:00"
       : slug === "louer-residence-principale-airbnb-grenoble" || slug === "taxe-de-sejour-grenoble"
         ? "2026-12-13T08:00:00+01:00"

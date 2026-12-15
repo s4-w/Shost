@@ -17,6 +17,68 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: Record<string, BlogPost> = {
+  "classement-meuble-de-tourisme-grenoble": {
+    slug: "classement-meuble-de-tourisme-grenoble",
+    title: "Classer son meublé de tourisme à Grenoble : démarche, coût et avantage fiscal",
+    metaTitle: "Classer son meublé de tourisme à Grenoble : démarche et fiscalité",
+    metaDescription: "Classement en étoiles d'un meublé de tourisme à Grenoble et en Isère : démarche, durée, coût de la visite et impact sur l'impôt depuis 2025 (abattement 50 % contre 30 %).",
+    publishedAt: "15 Décembre 2026",
+    readTime: "7 min de lecture",
+    category: "Législation & Fiscalité",
+    author: "Salah — Fondateur de SHOST Conciergerie",
+    excerpt: "Classement en étoiles d'un meublé de tourisme à Grenoble et en Isère : démarche, durée, coût de la visite et impact sur l'impôt depuis 2025 (abattement 50 % contre 30 %).",
+    introParagraphs: [
+      "Depuis les revenus 2025, un logement loué sur Airbnb n'est plus imposé de la même façon selon qu'il est classé ou non. Pour un propriétaire grenoblois, la différence peut représenter plusieurs centaines d'euros d'impôt par an. Le classement reste pourtant une démarche peu connue. Voici comment il fonctionne et dans quels cas il est intéressant."
+    ],
+    content: [
+      {
+        sectionTitle: "Qu'est-ce que le classement d'un meublé de tourisme ?",
+        paragraphs: [
+          "Le classement attribue au logement une catégorie de 1 à 5 étoiles selon son niveau de confort et d'équipement. Il est **facultatif** et reste **valable 5 ans** ([entreprises.gouv.fr](https://www.entreprises.gouv.fr/espace-entreprises/s-informer-sur-la-reglementation/les-meubles-de-tourisme)).",
+          "Il ne remplace pas les obligations habituelles : la déclaration en mairie et le numéro d'enregistrement restent nécessaires, que le logement soit classé ou non. Ces règles sont détaillées dans notre [guide de la réglementation en Isère](/blog/reglementation-location-saisonniere-isere)."
+        ]
+      },
+      {
+        sectionTitle: "Ce que le classement change sur vos impôts depuis 2025",
+        paragraphs: [
+          "La loi Le Meur a durci la fiscalité des meublés de tourisme non classés. Pour les revenus perçus à partir de 2025, au régime micro-BIC ([impots.gouv.fr](https://www.impots.gouv.fr/particulier/questions/je-suis-proprietaire-dune-location-meublee-de-tourisme-quel-est-le-nouveau)) :",
+          "| | Meublé non classé | Meublé classé |\n|---|---|---|\n| Plafond de recettes du régime micro | 15 000 € | 77 700 € |\n| Abattement forfaitaire pour charges | 30 % | 50 % |",
+          "**Exemple simplifié :** un studio grenoblois qui encaisse 12 000 € de recettes sur l'année.",
+          "- Non classé : 30 % d'abattement, la base imposable est de 8 400 €.\n- Classé : 50 % d'abattement, la base imposable est de 6 000 €.",
+          "Soit 2 400 € de revenu imposable en moins, sur lesquels s'appliquent votre taux d'imposition et les prélèvements sociaux.",
+          "Le plafond compte aussi. Au-delà de 15 000 € de recettes, un meublé non classé sort du régime micro et passe au régime réel, avec une comptabilité plus lourde. Un meublé classé peut rester au micro-BIC jusqu'à 77 700 €. Les règles de bascule tiennent compte des recettes des années précédentes : vérifiez votre situation sur [service-public.gouv.fr](https://entreprendre.service-public.gouv.fr/vosdroits/F39451) ou auprès de votre comptable."
+        ]
+      },
+      {
+        sectionTitle: "Les autres avantages du classement",
+        paragraphs: [
+          "- **Une taxe de séjour à tarif fixe**, selon le nombre d'étoiles, au lieu du pourcentage appliqué aux logements non classés. Le détail pour Grenoble figure dans notre article sur la [taxe de séjour à Grenoble](/blog/taxe-de-sejour-grenoble).\n- **Un repère de qualité pour les voyageurs**, notamment la clientèle étrangère et professionnelle, nombreuse à Grenoble."
+        ]
+      },
+      {
+        sectionTitle: "Comment faire classer son logement, étape par étape",
+        paragraphs: [
+          "1. **Choisir un organisme** accrédité par le COFRAC ou agréé. La liste officielle est publiée par Atout France sur [classement.atout-france.fr](https://www.classement.atout-france.fr/le-classement-des-meubles-de-tourisme). En Isère, la Fédération départementale des offices de tourisme (FDOT Isère, à Grenoble) fait partie des organismes agréés.\n2. **Consulter la grille de critères** d'Atout France pour viser la bonne catégorie : surface, literie, équipements de cuisine, rangements, connexion internet, accessibilité, services proposés.\n3. **Recevoir l'évaluateur** lors d'une visite sur place, en présence du propriétaire ou de son mandataire. Le logement doit être présenté prêt à louer.\n4. **Accepter ou refuser** la proposition de classement remise après la visite. Une fois acceptée, la décision vaut pour 5 ans.",
+          "La visite est payante et son prix est fixé librement par chaque organisme. Il est généralement compris entre 100 et 250 € selon la surface. Demandez un devis à plusieurs organismes."
+        ]
+      },
+      {
+        sectionTitle: "Le classement est-il intéressant pour votre logement ?",
+        paragraphs: [
+          "Il l'est presque toujours si vous louez régulièrement en courte durée. Le gain fiscal dépasse vite le coût de la visite, et le classement vous permet de rester au régime micro au-delà de 15 000 € de recettes.",
+          "Il l'est moins si vous louez seulement quelques nuits par an votre résidence principale : les recettes restent loin du plafond de 15 000 € et le gain d'abattement reste modeste. Notre article sur la [location de la résidence principale à Grenoble](/blog/louer-residence-principale-airbnb-grenoble) fait le point sur ce cas."
+        ]
+      },
+      {
+        sectionTitle: "En résumé",
+        paragraphs: [
+          "- Le classement est facultatif, valable 5 ans, et va de 1 à 5 étoiles.\n- Depuis 2025, il fait passer l'abattement de 30 % à 50 % et le plafond du micro-BIC de 15 000 € à 77 700 €.\n- La démarche tient en une visite d'un organisme accrédité ou agréé, à commander soi-même.",
+          "Vous souhaitez savoir ce que votre logement pourrait rapporter en location courte durée à Grenoble ? [Demandez une estimation gratuite](/#estimateur).",
+          "*Article mis à jour le 15 décembre 2026. Cet article donne une information générale et ne remplace pas l'avis d'un expert-comptable.*"
+        ]
+      }
+    ]
+  },
   "heriter-appartement-grenoble-vendre-ou-louer": {
     slug: "heriter-appartement-grenoble-vendre-ou-louer",
     title: "Hériter d'un appartement à Grenoble : le vendre, le louer à l'année ou en courte durée ?",
@@ -223,7 +285,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         sectionTitle: "3. Calcul du revenu net réel dans la poche du propriétaire",
         paragraphs: [
           "Pour évaluer votre rentabilité réelle, il ne faut jamais se fier au seul chiffre d'affaires brut. Il est indispensable de déduire : la commission des plateformes (environ 3% à 15% selon le mode de refacturation), les frais de ménage (généralement refacturés à 100% au voyageur), la [commission de conciergerie à 20% TTC sans abonnement](/tarifs) détaillée dans nos honoraires, et les charges d'exploitation (consommables, assurance PNO, fiscalité LMNP).",
-          "Grâce au régime fiscal LMNP (Loueur en Meublé Non Professionnel) au réel avec amortissement, la majorité des propriétaires ne paient aucun impôt sur leurs revenus locatifs pendant les 8 à 12 premières années d'exploitation."
+          "Grâce au régime fiscal LMNP (Loueur en Meublé Non Professionnel) au réel avec amortissement, la majorité des propriétaires ne paient aucun impôt sur leurs revenus locatifs pendant les 8 à 12 premières années d'exploitation. Pour les logements imposés au régime micro-BIC, l'[avantage fiscal du classement](/blog/classement-meuble-de-tourisme-grenoble) est également à prendre en compte."
         ],
         callout: "Envie de connaître le potentiel de votre adresse exacte ? Utilisez notre estimateur de revenus en ligne ou découvrez [nos services de gestion complète](/services) pour une étude gratuite sur site."
       }
@@ -260,7 +322,8 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         paragraphs: [
           "Taxe de séjour : Sur Airbnb et la plupart des plateformes majeures, la taxe de séjour de la Métropole de Grenoble (Grenoble-Alpes Métropole) est collectée automatiquement auprès des voyageurs lors de la réservation et reversée directement à la collectivité.",
           "Assurance : Une assurance PNO (Propriétaire Non Occupant) avec extension villégiature / location meublée courte durée est indispensable pour compléter la garantie AirCover d'Airbnb.",
-          "Copropriété : Il est fondamental de vérifier le règlement de copropriété de votre immeuble. La clause d'habitation bourgeoise stricte peut limiter ou interdire les locations saisonnières répétées, alors qu'une clause d'habitation bourgeoise simple autorise l'exercice d'une activité meublée dès lors qu'elle ne crée aucun trouble anormal de voisinage. Consultez également [nos tarifs de gestion locative](/tarifs) pour estimer votre rentabilité nette en toute transparence."
+          "Copropriété : Il est fondamental de vérifier le règlement de copropriété de votre immeuble. La clause d'habitation bourgeoise stricte peut limiter ou interdire les locations saisonnières répétées, alors qu'une clause d'habitation bourgeoise simple autorise l'exercice d'une activité meublée dès lors qu'elle ne crée aucun trouble anormal de voisinage. Consultez également [nos tarifs de gestion locative](/tarifs) pour estimer votre rentabilité nette en toute transparence.",
+          "À lire aussi : [classer son meublé de tourisme](/blog/classement-meuble-de-tourisme-grenoble) pour réduire son impôt."
         ]
       }
     ]
