@@ -163,7 +163,7 @@ export default function RevenueEstimator() {
                 href="#contact" 
                 className="bg-primary hover:bg-accent text-white hover:text-primary border border-primary/20 hover:border-accent font-bold px-6 py-4.5 text-[10px] uppercase tracking-widest transition-all duration-300 rounded-lg shrink-0 w-full md:w-auto text-center"
               >
-                {language === 'fr' ? "Contacter un conseiller" : "Contact an advisor"}
+                {language === 'fr' ? "Contacter SHOST" : "Contact SHOST"}
               </a>
             </motion.div>
           </motion.div>
@@ -257,8 +257,8 @@ export default function RevenueEstimator() {
                           </p>
                           <p className="text-xs text-[#111] font-normal leading-relaxed">
                             {language === 'fr' 
-                              ? "Évitez les estimations algorithmiques standards. Obtenez une étude de revenus approfondie et gratuite par un conseiller local."
-                              : "Skip standard algorithm guesswork. Secure an in-depth, complimentary study by our local property expert."}
+                              ? "Évitez les estimations algorithmiques standards. Obtenez une étude de revenus approfondie et gratuite réalisée par SHOST."
+                              : "Skip standard algorithm guesswork. Secure an in-depth, complimentary study by SHOST."}
                           </p>
                         </div>
                       </div>
@@ -575,12 +575,12 @@ export default function RevenueEstimator() {
                     <Info className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                     <div className="space-y-1">
                       <p className="text-xs font-bold uppercase tracking-wider text-[#111]">
-                        {language === 'fr' ? "Faire estimer réellement par nos experts" : "Get a real-world expert estimate"}
+                        {language === 'fr' ? "Obtenir une estimation personnalisée" : "Get a personalized estimate"}
                       </p>
                       <p className="text-xs text-[#111] leading-relaxed font-normal text-left">
                         {language === 'fr' 
-                          ? "Cet outil fournit une projection algorithmique générale. Pour obtenir une étude personnalisée, beaucoup plus poussée, réaliste et adaptée à l'état précis, à l'orientation et au cachet de votre bien, nous vous conseillons vivement de faire réaliser une estimation physique ou sur dossier par notre équipe."
-                          : "This tool provides a general algorithmic projection. To obtain a highly advanced, realistic study specific to your property's precise condition, orientation, and unique charm, we strongly advise request a customized valuation by our expert team."}
+                          ? "Cet outil fournit une projection algorithmique générale. Pour obtenir une étude personnalisée, beaucoup plus poussée, réaliste et adaptée à l'état précis, à l'orientation et au cachet de votre bien, SHOST vous recommande vivement de faire réaliser une estimation physique ou sur dossier par la conciergerie."
+                          : "This tool provides a general algorithmic projection. To obtain a highly advanced, realistic study specific to your property's precise condition, orientation, and unique charm, SHOST strongly recommends requesting a customized valuation by the concierge service."}
                       </p>
                       <div className="pt-2 text-left">
                         <a 

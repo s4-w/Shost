@@ -115,7 +115,7 @@ export default function Testimonials() {
             href="#contact"
             className="inline-flex items-center gap-2 bg-primary hover:bg-black text-white px-8 py-3.5 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all shadow-md"
           >
-            Discuter avec notre équipe
+            Contacter SHOST
           </a>
         </div>
 

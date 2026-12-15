@@ -140,8 +140,8 @@ export default function Contact() {
                 </h2>
                 <p className="text-white/80 leading-relaxed text-sm mb-8 text-left font-light">
                   {language === "fr"
-                    ? "Vous souhaitez déléguer la gestion de votre bien à Grenoble ou en Isère ? Je vous rappelle sous 24 h avec une estimation détaillée de vos revenus."
-                    : "Looking to delegate the management of your property in Grenoble or Isère? I will call you back within 24 hours with a detailed revenue estimate."}
+                    ? "Vous souhaitez déléguer la gestion de votre bien à Grenoble ou en Isère ? SHOST vous rappelle sous 24 h avec une estimation détaillée de vos revenus."
+                    : "Looking to delegate the management of your property in Grenoble or Isère? SHOST will call you back within 24 hours with a detailed revenue estimate."}
                 </p>
 
                 {/* Compact Info List */}
@@ -374,8 +374,8 @@ export default function Contact() {
                       </p>
                       <p className="text-xs text-emerald-800 font-light mt-0.5">
                         {language === "fr"
-                          ? "Notre conseiller local vous contactera sous 24h avec une étude détaillée de rentabilité."
-                          : "Our local advisor will contact you within 24h with your detailed revenue study."}
+                          ? "SHOST vous recontactera sous 24 h avec une étude détaillée de rentabilité."
+                          : "SHOST will contact you within 24 hours with your detailed revenue study."}
                       </p>
                     </div>
                   </motion.div>

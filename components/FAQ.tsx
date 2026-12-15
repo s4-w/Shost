@@ -24,7 +24,7 @@ export default function FAQ({ isStandalonePage = false }: { isStandalonePage?: b
     },
     {
       question: "Comment gérez-vous les plaintes et réclamations des voyageurs pendant le séjour ?",
-      answer: "Basé à Grenoble, je reste joignable par les voyageurs pendant tout leur séjour. Qu'il s'agisse d'une interrogation sur le fonctionnement du chauffage, d'un problème de wifi ou d'une demande de recommandation de restaurant grenoblois, je réponds rapidement. En cas de souci matériel urgent (plomberie, serrure), je fais intervenir un artisan local au plus vite pour préserver la satisfaction du voyageur et votre note 5 étoiles."
+      answer: "Basée à Grenoble, la conciergerie reste joignable par les voyageurs pendant tout leur séjour. Qu'il s'agisse d'une interrogation sur le fonctionnement du chauffage, d'un problème de wifi ou d'une demande de recommandation de restaurant grenoblois, SHOST répond rapidement. En cas de souci matériel urgent (plomberie, serrure), SHOST fait intervenir un artisan local au plus vite pour préserver la satisfaction du voyageur et votre note 5 étoiles."
     },
     {
       question: "Quelle assurance protège mon bien immobilier ?",
@@ -102,7 +102,7 @@ export default function FAQ({ isStandalonePage = false }: { isStandalonePage?: b
                 <span>Une question spécifique ?</span>
               </div>
               <p className="text-xs text-[#111] font-normal leading-relaxed">
-                Appelez-moi au 06 26 29 06 49 pour parler de votre projet.
+                Contactez SHOST au 06 26 29 06 49 pour parler de votre projet.
               </p>
               <a
                 href="tel:0626290649"

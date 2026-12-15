@@ -43,7 +43,7 @@ export default function HomePage() {
               Combien rapporterait votre logement ?
             </h2>
             <p className="text-white/85 text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto">
-              Donnez l'adresse et la surface : je vous envoie une estimation écrite sous 24 h, gratuite et sans engagement.
+              Indiquez l'adresse et la surface : vous recevez une estimation écrite sous 24 h, gratuite et sans engagement.
             </p>
             <div className="pt-2">
               <a

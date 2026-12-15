@@ -164,8 +164,8 @@ export default function Fees() {
                              <span className="inline-flex items-center justify-center w-5 h-5 rounded-full bg-accent/25 border border-accent/40 text-accent text-[10px] font-serif font-normal italic select-none shrink-0 mt-0.5">i</span>
                              <p className="text-xs text-white/85 leading-relaxed font-light">
                                {language === 'fr' 
-                                 ? "Besoin de précisions ? Réservez un appel découverte avec notre équipe." 
-                                 : "Need details? Book a discovery call with our team."}
+                                 ? "Besoin de précisions ? Réservez un appel découverte avec SHOST." 
+                                 : "Need details? Book a discovery call with SHOST."}
                              </p>
                            </div>
                            <a 

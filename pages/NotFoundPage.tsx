@@ -12,7 +12,7 @@ export default function NotFoundPage() {
           Page non trouvée
         </h1>
         <p className="text-primary/70 text-base font-light mb-10 leading-relaxed">
-          La page que vous recherchez n'existe pas ou a été déplacée. Retrouvez tous nos services de conciergerie Airbnb ou contactez directement notre équipe locale.
+          La page que vous recherchez n'existe pas ou a été déplacée. Retrouvez les services de conciergerie Airbnb ou contactez directement SHOST.
         </p>
 
         <div className="flex flex-col sm:flex-row justify-center gap-4">

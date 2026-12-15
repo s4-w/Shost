@@ -35,7 +35,7 @@ export default function Hero() {
           {/* Single H1 per page */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif leading-[1.08] mb-6 tracking-tight text-white">
             Conciergerie Airbnb à Grenoble : <br className="hidden sm:inline" />
-            <span className="italic text-accent">je gère votre logement, vous touchez les loyers</span>
+            <span className="italic text-accent">SHOST gère votre logement, vous percevez les loyers</span>
           </h1>
 
           {/* Value Proposition Subtitle */}

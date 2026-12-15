@@ -87,7 +87,7 @@ const translations = {
     "method.shost.title": "Optimisation SHOST",
     "method.shost.desc": "L'estimation inclut notre stratégie de 'Dynamic Pricing' qui ajuste vos tarifs quotidiennement pour maximiser l'occupation.",
     "method.note": "Note importante",
-    "method.note.desc": "Cette simulation est un indicateur de potentiel. Pour une étude contractuelle, nos experts réalisent une visite physique de votre bien.",
+    "method.note.desc": "Cette simulation est un indicateur de potentiel. Pour une étude contractuelle, SHOST réalise une visite physique de votre bien.",
     "method.close": "J'ai compris",
   },
   en: {
@@ -168,7 +168,7 @@ const translations = {
     "method.shost.title": "SHOST Optimization",
     "method.shost.desc": "The estimate includes our 'Dynamic Pricing' strategy that adjusts your rates daily to maximize occupancy.",
     "method.note": "Important note",
-    "method.note.desc": "This simulation is a potential indicator. For a contractual study, our experts perform a physical visit of your property.",
+    "method.note.desc": "This simulation is a potential indicator. For a contractual study, SHOST performs a physical visit of your property.",
     "method.close": "I understand",
   }
 };
