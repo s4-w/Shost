@@ -188,7 +188,7 @@ export default function SectorPage({ slug }: { slug: string }) {
 
       {/* Tips Section */}
       <div className="container mx-auto px-6 max-w-5xl mb-16 text-left">
-        <div className="bg-[#FAF5EC]/70 border border-accent/40 p-8 sm:p-10 rounded-3xl space-y-5">
+        <div className="bg-neutral-100 border border-black/15 p-8 sm:p-10 rounded-3xl space-y-5">
           <h2 className="text-xl sm:text-2xl font-serif text-primary flex items-center gap-2.5">
             <Lightbulb className="w-5 h-5 text-accent shrink-0" />
             <span>{sector.tipsSection.title}</span>

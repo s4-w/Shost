@@ -30,7 +30,7 @@ export default function BlogIndexPage() {
                 <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider font-bold text-accent mb-4">
                   <span>{post.category}</span>
                   <span>·</span>
-                  <span className="flex items-center gap-1 font-normal text-primary/50">
+                  <span className="flex items-center gap-1 font-normal text-primary/75">
                     <Clock className="w-3 h-3" /> {post.readTime}
                   </span>
                 </div>
@@ -39,13 +39,13 @@ export default function BlogIndexPage() {
                   <a href={`/blog/${post.slug}`}>{post.title}</a>
                 </h2>
 
-                <p className="text-xs sm:text-sm text-primary/70 leading-relaxed font-light mb-6">
+                <p className="text-xs sm:text-sm text-primary/80 leading-relaxed font-light mb-6">
                   {post.excerpt}
                 </p>
               </div>
 
               <div className="px-8 pb-8 pt-4 border-t border-primary/5 flex items-center justify-between">
-                <span className="text-[11px] text-primary/50 font-light">{post.publishedAt}</span>
+                <span className="text-[11px] text-primary/75 font-light">{post.publishedAt}</span>
                 <a
                   href={`/blog/${post.slug}`}
                   className="text-xs font-bold text-primary hover:text-accent uppercase tracking-wider flex items-center gap-1 transition-colors"

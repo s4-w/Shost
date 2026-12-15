@@ -24,7 +24,7 @@ export default function SectionFooterNav({
   return (
     <div
       className={`mt-16 pt-8 border-t flex flex-wrap items-center justify-between gap-4 text-xs font-medium ${
-        isDark ? "border-white/10 text-white/70" : "border-primary/10 text-primary/70"
+        isDark ? "border-white/10 text-white/85" : "border-primary/10 text-primary/80"
       } ${className}`}
     >
       {/* Previous Section link */}
@@ -41,7 +41,7 @@ export default function SectionFooterNav({
           >
             <ChevronUp className="w-3.5 h-3.5 text-accent" />
             <span>
-              <span className="opacity-60 text-[10px] uppercase tracking-wider block text-left">Précédent</span>
+              <span className="opacity-85 text-[10px] uppercase tracking-wider block text-left">Précédent</span>
               {prevLabel}
             </span>
           </button>
@@ -63,7 +63,7 @@ export default function SectionFooterNav({
             }`}
           >
             <span className="text-right">
-              <span className="opacity-60 text-[10px] uppercase tracking-wider block">Suivant</span>
+              <span className="opacity-85 text-[10px] uppercase tracking-wider block">Suivant</span>
               {nextLabel}
             </span>
             <ChevronDown className="w-3.5 h-3.5 text-accent" />

@@ -3,9 +3,10 @@ import React, { useState } from 'react';
 interface LogoProps {
   className?: string;
   light?: boolean;
+  eager?: boolean;
 }
 
-export default function Logo({ className = "", light = false }: LogoProps) {
+export default function Logo({ className = "", light = false, eager = false }: LogoProps) {
   const [imgSrc, setImgSrc] = useState("/Logo-sans-fond.webp");
   const [hasError, setHasError] = useState(false);
 
@@ -24,8 +25,10 @@ export default function Logo({ className = "", light = false }: LogoProps) {
       <img 
         src={imgSrc} 
         alt="SHOST – Conciergerie Airbnb Grenoble" 
-        width={334}
-        height={353}
+        width={240}
+        height={254}
+        loading={eager ? "eager" : "lazy"}
+        decoding="async"
         className="w-auto h-full max-h-full object-contain object-left transition-all duration-300"
         style={{
           filter: light ? 'brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.3))' : 'brightness(0)',

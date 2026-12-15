@@ -64,7 +64,7 @@ export default function CookieBanner() {
               <button
                 type="button"
                 onClick={openPreferencesModal}
-                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-primary/70 hover:text-accent text-xs font-medium transition-colors text-center cursor-pointer"
+                className="inline-flex items-center justify-center gap-1.5 px-4 py-3 rounded-xl text-primary/80 hover:text-accent text-xs font-medium transition-colors text-center cursor-pointer"
               >
                 <SlidersHorizontal className="w-3.5 h-3.5" />
                 <span>Personnaliser</span>

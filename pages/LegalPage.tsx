@@ -134,7 +134,7 @@ export default function LegalPage({ slug }: LegalPageProps) {
               e.preventDefault();
               navigate("/");
             }}
-            className="inline-flex items-center gap-2 text-xs font-medium text-primary/60 hover:text-accent transition-colors"
+            className="inline-flex items-center gap-2 text-xs font-medium text-primary/75 hover:text-accent transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Retour à l'accueil SHOST</span>
@@ -152,7 +152,7 @@ export default function LegalPage({ slug }: LegalPageProps) {
             {doc.title}
           </h1>
 
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-primary/60 font-light">
+          <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-primary/75 font-light">
             <span>Site officiel : <strong className="font-medium text-primary">shost-services.com</strong></span>
             <span>•</span>
             <span>Dernière mise à jour : {doc.lastUpdated}</span>
@@ -175,10 +175,10 @@ export default function LegalPage({ slug }: LegalPageProps) {
                 className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-medium transition-all ${
                   isActive
                     ? "bg-primary text-white shadow-sm font-semibold"
-                    : "bg-white text-primary/70 hover:text-primary hover:bg-primary/5 border border-primary/10"
+                    : "bg-white text-primary/80 hover:text-primary hover:bg-primary/5 border border-primary/10"
                 }`}
               >
-                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-accent" : "text-primary/50"}`} />
+                <Icon className={`w-3.5 h-3.5 ${isActive ? "text-accent" : "text-primary/75"}`} />
                 <span>{tab.label}</span>
               </a>
             );
@@ -206,7 +206,7 @@ export default function LegalPage({ slug }: LegalPageProps) {
                   NAF : 68.20B (Location de biens)
                 </p>
               </div>
-              <div className="mt-3 pt-3 border-t border-primary/5 text-[11px] text-primary/60">
+              <div className="mt-3 pt-3 border-t border-primary/5 text-[11px] text-primary/75">
                 Créé le 18/01/2025
               </div>
             </div>
@@ -233,7 +233,7 @@ export default function LegalPage({ slug }: LegalPageProps) {
                   </a>
                 </p>
               </div>
-              <div className="mt-3 pt-3 border-t border-primary/5 text-[11px] text-primary/60">
+              <div className="mt-3 pt-3 border-t border-primary/5 text-[11px] text-primary/75">
                 Grenoble & Isère (38)
               </div>
             </div>
@@ -256,7 +256,7 @@ export default function LegalPage({ slug }: LegalPageProps) {
                   Domaine : Hostinger (Chypre)
                 </p>
               </div>
-              <div className="mt-3 pt-3 border-t border-primary/5 text-[11px] text-primary/60">
+              <div className="mt-3 pt-3 border-t border-primary/5 text-[11px] text-primary/75">
                 Protection anti-DDoS & CDN
               </div>
             </div>
@@ -293,7 +293,7 @@ export default function LegalPage({ slug }: LegalPageProps) {
             <div className="pt-6 border-t border-primary/10 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
               <div>
                 <h3 className="font-semibold text-sm text-primary">Préférences de consentement</h3>
-                <p className="text-xs text-primary/60">Vous pouvez revoir vos choix à tout moment.</p>
+                <p className="text-xs text-primary/75">Vous pouvez revoir vos choix à tout moment.</p>
               </div>
               <button
                 type="button"

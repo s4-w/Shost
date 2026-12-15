@@ -1,5 +1,4 @@
-import { useState } from "react";
-import { motion } from "motion/react";
+import { lazy, Suspense, useState } from "react";
 import { 
   Camera, 
   Users, 
@@ -9,9 +8,10 @@ import {
   CalendarCheck 
 } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
-import ServiceModal from "./ServiceModal";
 import SectionFooterNav from "./SectionFooterNav";
 import { useLanguage } from "@/src/context/LanguageContext";
+
+const ServiceModal = lazy(() => import("./ServiceModal"));
 
 export default function Services() {
   const { t, language } = useLanguage();
@@ -124,59 +124,28 @@ export default function Services() {
     >
       <div className="container mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-20">
-          <motion.span 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="text-[#111] uppercase tracking-[0.4em] text-xs font-bold mb-4 block"
-          >
+          <span className="text-[#111] uppercase tracking-[0.4em] text-xs font-bold mb-4 block">
             {language === 'fr' ? 'Notre Expertise' : 'Our Expertise'}
-          </motion.span>
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            className="text-4xl md:text-5xl font-serif mb-6 text-[#111]"
-          >
+          </span>
+          <h2 className="text-4xl md:text-5xl font-serif mb-6 text-[#111]">
             {language === 'fr' ? 'Une gestion complète pour votre sérénité' : 'Complete management for your peace of mind'}
-          </motion.h2>
-          <motion.div 
-            initial={{ scaleX: 0 }}
-            whileInView={{ scaleX: 1 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.8 }}
-            className="h-[1px] bg-accent w-24 mx-auto"
-          />
+          </h2>
+          <div className="h-[1px] bg-accent w-24 mx-auto" />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {services.map((service, index) => (
-            <motion.div
+          {services.map((service) => (
+            <div
               key={service.title}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              whileHover="hover"
-              transition={{ delay: index * 0.1 }}
               onClick={() => setSelectedService(service)}
-              className="cursor-pointer"
+              className="cursor-pointer transition-transform duration-300 hover:-translate-y-1"
             >
               <Card className="border border-black/10 shadow-[0_4px_20px_rgba(0,0,0,0.04)] bg-surface hover:bg-white hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:border-black/20 transition-all duration-500 group h-full rounded-3xl overflow-hidden">
                 <CardContent className="p-10">
                   <div className="w-16 h-16 bg-secondary border border-black/5 flex items-center justify-center mb-8 rounded-2xl group-hover:bg-[#111] transition-colors">
-                    <motion.div
-                      variants={{
-                        hover: { 
-                          scale: 1.2, 
-                          rotate: 8,
-                          y: -2
-                        }
-                      }}
-                      transition={{ type: "spring", stiffness: 400, damping: 10 }}
-                    >
+                    <div className="transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:-translate-y-0.5">
                       <service.icon className="text-[#111] group-hover:text-white transition-colors w-7 h-7" />
-                    </motion.div>
+                    </div>
                   </div>
                   <h3 className="text-2xl font-serif mb-4 text-[#111]">{service.title}</h3>
                   <p className="text-[#111] leading-relaxed text-sm font-normal">
@@ -187,7 +156,7 @@ export default function Services() {
                   </div>
                 </CardContent>
               </Card>
-            </motion.div>
+            </div>
           ))}
         </div>
 
@@ -200,11 +169,15 @@ export default function Services() {
         />
       </div>
 
-      <ServiceModal 
-        isOpen={!!selectedService} 
-        onClose={() => setSelectedService(null)} 
-        service={selectedService} 
-      />
+      {selectedService && (
+        <Suspense fallback={null}>
+          <ServiceModal 
+            isOpen={!!selectedService} 
+            onClose={() => setSelectedService(null)} 
+            service={selectedService} 
+          />
+        </Suspense>
+      )}
     </section>
   );
 }

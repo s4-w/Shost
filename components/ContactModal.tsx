@@ -134,7 +134,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
           {/* Close Button */}
           <button
             onClick={onClose}
-            className="absolute top-6 right-6 p-2 text-primary/40 hover:text-primary transition-colors cursor-pointer"
+            className="absolute top-6 right-6 p-2 text-primary/75 hover:text-primary transition-colors cursor-pointer"
             aria-label="Fermer"
           >
             <X className="w-6 h-6" />

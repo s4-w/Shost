@@ -1,5 +1,4 @@
 import React from "react";
-import { motion } from "motion/react";
 import SectionFooterNav from "./SectionFooterNav";
 
 export default function About({ isStandalonePage = false }: { isStandalonePage?: boolean }) {
@@ -23,8 +22,9 @@ export default function About({ isStandalonePage = false }: { isStandalonePage?:
                   alt="Intérieur moderne d'un appartement à Grenoble, en noir et blanc"
                   className="w-full h-[400px] sm:h-[480px] lg:h-[560px] object-cover object-center rounded-xl filter grayscale contrast-[1.08] transition-transform duration-700 hover:scale-[1.02]"
                   loading="lazy"
-                  width="1000"
-                  height="750"
+                  decoding="async"
+                  width={800}
+                  height={600}
                 />
               </div>
             </div>

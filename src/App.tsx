@@ -1,24 +1,26 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import { RouterProvider, useRouter } from "@/src/context/RouterContext";
 import { LanguageProvider } from "@/src/context/LanguageContext";
 import { CookieProvider } from "@/src/context/CookieContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CookieBanner from "@/components/CookieBanner";
-import CookiePreferencesModal from "@/components/CookiePreferencesModal";
 import MobileFloatingBar from "@/components/MobileFloatingBar";
 import SectionNavigator from "@/components/SectionNavigator";
 
 import HomePage from "@/pages/HomePage";
-import ServicesPage from "@/pages/ServicesPage";
-import TarifsPage from "@/pages/TarifsPage";
-import AboutPage from "@/pages/AboutPage";
-import SectorPage from "@/pages/SectorPage";
-import BlogIndexPage from "@/pages/BlogIndexPage";
-import BlogPostPage from "@/pages/BlogPostPage";
-import LegalPage from "@/pages/LegalPage";
-import NotFoundPage from "@/pages/NotFoundPage";
-import BreadcrumbSchema from "@/components/BreadcrumbSchema";
+
+const BreadcrumbSchema = lazy(() => import("@/components/BreadcrumbSchema"));
+
+const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
+const TarifsPage = lazy(() => import("@/pages/TarifsPage"));
+const AboutPage = lazy(() => import("@/pages/AboutPage"));
+const SectorPage = lazy(() => import("@/pages/SectorPage"));
+const BlogIndexPage = lazy(() => import("@/pages/BlogIndexPage"));
+const BlogPostPage = lazy(() => import("@/pages/BlogPostPage"));
+const LegalPage = lazy(() => import("@/pages/LegalPage"));
+const NotFoundPage = lazy(() => import("@/pages/NotFoundPage"));
+const CookieBanner = lazy(() => import("@/components/CookieBanner"));
+const CookiePreferencesModal = lazy(() => import("@/components/CookiePreferencesModal"));
 
 function PageRouter() {
   const { path } = useRouter();
@@ -65,16 +67,26 @@ function PageRouter() {
     pageContent = <NotFoundPage />;
   }
 
+  const showBreadcrumb = cleanPath !== "/" && cleanPath !== "" && cleanPath !== "/404";
+
   return (
-    <div className="min-h-screen selection:bg-accent selection:text-white flex flex-col justify-between pb-14 md:pb-0">
-      <BreadcrumbSchema path={cleanPath} />
+    <div className="min-h-screen selection:bg-accent selection:text-primary flex flex-col justify-between pb-14 md:pb-0">
+      {showBreadcrumb && (
+        <Suspense fallback={null}>
+          <BreadcrumbSchema path={cleanPath} />
+        </Suspense>
+      )}
       <Navbar />
       <main id="main-content" className="flex-grow">
-        {pageContent}
+        <Suspense fallback={<div className="min-h-[60vh]" aria-hidden="true" />}>
+          {pageContent}
+        </Suspense>
       </main>
       <Footer />
-      <CookieBanner />
-      <CookiePreferencesModal />
+      <Suspense fallback={null}>
+        <CookieBanner />
+        <CookiePreferencesModal />
+      </Suspense>
       <MobileFloatingBar />
       <SectionNavigator />
     </div>

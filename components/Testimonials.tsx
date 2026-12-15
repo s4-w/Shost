@@ -54,7 +54,7 @@ export default function Testimonials() {
               <div className="text-xs uppercase tracking-wider font-bold text-primary mb-1">
                 {metric.label}
               </div>
-              <p className="text-[11px] text-primary/60 font-light leading-snug">
+              <p className="text-[11px] text-primary/75 font-light leading-snug">
                 {metric.detail}
               </p>
             </motion.div>
@@ -76,9 +76,9 @@ export default function Testimonials() {
                   <div>
                     {/* Stars & Verification badge */}
                     <div className="flex items-center justify-between mb-4">
-                      <div className="flex text-amber-500 gap-1">
+                      <div className="flex text-neutral-900 gap-1">
                         {[...Array(rev.rating)].map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-amber-400 text-amber-400" />
+                          <Star key={i} className="w-4 h-4 fill-neutral-900 text-neutral-900" />
                         ))}
                       </div>
                       <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">
@@ -96,7 +96,7 @@ export default function Testimonials() {
                     <p className="text-[11px] text-accent uppercase tracking-wider font-semibold">
                       {rev.role} · {rev.location}
                     </p>
-                    <p className="text-[10px] text-primary/40 font-light mt-0.5">
+                    <p className="text-[10px] text-primary/75 font-light mt-0.5">
                       {rev.propertyType}
                     </p>
                   </div>

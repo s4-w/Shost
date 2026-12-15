@@ -45,7 +45,7 @@ export default function ServiceModal({ isOpen, onClose, service }: ServiceModalP
                 e.stopPropagation();
                 onClose();
               }}
-              className="absolute top-6 right-6 z-[110] text-primary/40 hover:text-primary transition-colors p-2 hover:bg-primary/5 rounded-full"
+              className="absolute top-6 right-6 z-[110] text-primary/75 hover:text-primary transition-colors p-2 hover:bg-primary/5 rounded-full"
               aria-label={language === 'fr' ? "Fermer" : "Close"}
             >
               <X className="w-6 h-6" />
@@ -89,7 +89,7 @@ export default function ServiceModal({ isOpen, onClose, service }: ServiceModalP
                 whileTap={{ scale: 0.95 }}
                 className={cn(
                   buttonVariants({ variant: "default" }),
-                  "bg-primary hover:bg-accent text-white rounded-xl px-10 py-6 uppercase tracking-[0.2em] text-[10px] transition-all h-auto"
+                  "bg-primary hover:bg-accent text-white hover:text-primary rounded-xl px-10 py-6 uppercase tracking-[0.2em] text-[10px] transition-all h-auto"
                 )}
               >
                 {language === 'fr' ? 'En savoir plus' : 'Learn more'}

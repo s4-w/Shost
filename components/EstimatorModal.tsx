@@ -85,7 +85,7 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
           >
             <button 
               onClick={onClose}
-              className="absolute top-6 right-6 z-50 text-primary/40 hover:text-primary transition-colors bg-white/80 backdrop-blur p-2 rounded-full"
+              className="absolute top-6 right-6 z-50 text-primary/75 hover:text-primary transition-colors bg-white/80 backdrop-blur p-2 rounded-full"
             >
               <X className="w-5 h-5" />
             </button>
@@ -99,10 +99,10 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
 
               <div className="relative z-10">
                 <div className="w-12 h-12 bg-accent flex items-center justify-center mb-8">
-                  <Calculator className="w-6 h-6 text-white" />
+                  <Calculator className="w-6 h-6 text-primary" />
                 </div>
                 <h3 className="text-3xl font-serif mb-4">Estimateur de Prestige</h3>
-                <p className="text-white/70 text-sm leading-relaxed mb-12">
+                <p className="text-white/85 text-sm leading-relaxed mb-12">
                   Obtenez une analyse précise du potentiel locatif de votre propriété en quelques étapes.
                 </p>
 
@@ -110,13 +110,13 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
                   {[1, 2, 3].map((s) => (
                     <div key={s} className="flex items-center gap-4">
                       <div className={`w-8 h-8 rounded-full border flex items-center justify-center text-xs font-bold transition-all ${
-                        step === s ? "bg-accent border-accent text-white" : 
-                        step > s ? "bg-white border-white text-primary" : "border-white/20 text-white/40"
+                        step === s ? "bg-accent border-accent text-primary" : 
+                        step > s ? "bg-white border-white text-primary" : "border-white/30 text-white/85"
                       }`}>
                         {step > s ? <Check className="w-4 h-4" /> : s}
                       </div>
                       <span className={`text-[10px] uppercase tracking-[0.2em] font-bold ${
-                        step === s ? "text-white" : "text-white/40"
+                        step === s ? "text-white" : "text-white/85"
                       }`}>
                         {s === 1 ? "Localisation" : s === 2 ? "Caractéristiques" : "Prestations"}
                       </span>
@@ -126,7 +126,7 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
               </div>
 
               <div className="relative z-10 pt-10 border-t border-white/10">
-                <p className="text-[10px] text-white/40 uppercase tracking-widest">Confidentialité garantie</p>
+                <p className="text-[10px] text-white/85 uppercase tracking-widest">Confidentialité garantie</p>
               </div>
             </div>
 
@@ -166,7 +166,7 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
                                 key={type}
                                 onClick={() => setPropertyType(type)}
                                 className={`py-6 border flex flex-col items-center gap-2 transition-all rounded-xl ${
-                                  propertyType === type ? "bg-primary text-white border-primary shadow-lg" : "bg-white border-primary/5 text-primary/60 hover:border-accent"
+                                  propertyType === type ? "bg-primary text-white border-primary shadow-lg" : "bg-white border-primary/10 text-primary/75 hover:border-accent"
                                 }`}
                               >
                                 <span className="text-xs font-bold uppercase tracking-tighter">
@@ -180,7 +180,7 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
                         <Button 
                           disabled={!city}
                           onClick={() => setStep(2)}
-                          className="w-full bg-primary hover:bg-accent text-white rounded-xl py-8 uppercase tracking-[0.2em] text-xs font-bold transition-all group"
+                          className="w-full bg-primary hover:bg-accent text-white hover:text-primary rounded-xl py-8 uppercase tracking-[0.2em] text-xs font-bold transition-all group"
                         >
                           Continuer
                           <ChevronRight className="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform" />
@@ -206,14 +206,14 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
                                 key={s}
                                 onClick={() => setStanding(s)}
                                 className={`w-full p-5 border flex items-center justify-between transition-all rounded-xl ${
-                                  standing === s ? "bg-primary text-white border-primary shadow-md" : "bg-white border-primary/5 text-primary/60 hover:border-accent"
+                                  standing === s ? "bg-primary text-white border-primary shadow-md" : "bg-white border-primary/10 text-primary/75 hover:border-accent"
                                 }`}
                               >
                                 <div className="text-left">
                                   <p className="text-xs font-bold uppercase tracking-widest mb-1">
                                     {s === "standard" ? "Standard" : s === "premium" ? "Premium" : "Ultra Luxe"}
                                   </p>
-                                  <p className={`text-[10px] ${standing === s ? "text-white/60" : "text-primary/40"}`}>
+                                  <p className={`text-[10px] ${standing === s ? "text-white/85" : "text-primary/75"}`}>
                                     {s === "standard" ? "Confortable et moderne" : s === "premium" ? "Prestations haut de gamme" : "Exceptionnel, design & services"}
                                   </p>
                                 </div>
@@ -235,7 +235,7 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
                                 className={`flex-1 py-4 border transition-all text-sm font-bold rounded-xl ${
                                   (typeof num === 'number' ? rooms === num : rooms >= 5)
                                     ? "bg-primary text-white border-primary"
-                                    : "bg-white border-primary/5 text-primary/60 hover:border-accent"
+                                    : "bg-white border-primary/10 text-primary/75 hover:border-accent"
                                 }`}
                               >
                                 {num}
@@ -254,7 +254,7 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
                           </Button>
                           <Button 
                             onClick={() => setStep(3)}
-                            className="flex-1 bg-primary hover:bg-accent text-white rounded-xl py-8 uppercase tracking-[0.2em] text-xs font-bold transition-all"
+                            className="flex-1 bg-primary hover:bg-accent text-white hover:text-primary rounded-xl py-8 uppercase tracking-[0.2em] text-xs font-bold transition-all"
                           >
                             Suivant
                           </Button>
@@ -280,7 +280,7 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
                                 key={item.id}
                                 onClick={() => toggleAmenity(item.id)}
                                 className={`p-4 border flex items-center gap-3 transition-all rounded-xl ${
-                                  amenities.includes(item.id) ? "bg-primary text-white border-primary shadow-sm" : "bg-white border-primary/5 text-primary/60 hover:border-accent"
+                                  amenities.includes(item.id) ? "bg-primary text-white border-primary shadow-sm" : "bg-white border-primary/10 text-primary/75 hover:border-accent"
                                 }`}
                               >
                                 <span className="text-lg">{item.icon}</span>
@@ -301,7 +301,7 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
                           <Button 
                             onClick={calculateRevenue}
                             disabled={isCalculating}
-                            className="flex-1 bg-accent hover:bg-primary text-white rounded-xl py-8 uppercase tracking-[0.2em] text-xs font-bold transition-all shadow-xl shadow-accent/20"
+                            className="flex-1 bg-accent hover:bg-primary text-primary hover:text-white rounded-xl py-8 uppercase tracking-[0.2em] text-xs font-bold transition-all shadow-xl shadow-accent/20"
                           >
                             {isCalculating ? "Analyse..." : "Voir l'estimation"}
                           </Button>
@@ -326,13 +326,13 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
                       {estimation.monthly.toLocaleString()}€
                     </p>
                     <div className="h-[1px] w-24 bg-accent mx-auto mb-6" />
-                    <p className="text-primary/40 uppercase tracking-[0.2em] text-[10px] font-bold">
+                    <p className="text-primary/75 uppercase tracking-[0.2em] text-[10px] font-bold">
                       Soit environ <span className="text-primary">{estimation.annual.toLocaleString()}€</span> par an
                     </p>
                   </div>
 
                   <div className="bg-secondary/50 p-8 mb-10 border border-primary/5 rounded-2xl">
-                    <p className="text-sm text-primary/70 leading-relaxed italic">
+                    <p className="text-sm text-primary/80 leading-relaxed italic">
                       "Cette estimation est basée sur les données du marché à {city} pour un bien de standing {standing === "luxury" ? "Ultra Luxe" : standing === "premium" ? "Premium" : "Standard"}."
                     </p>
                   </div>
@@ -343,14 +343,14 @@ export default function EstimatorModal({ isOpen, onClose }: EstimatorModalProps)
                         onClose();
                         document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
                       }}
-                      className="w-full bg-primary hover:bg-accent text-white rounded-xl py-8 uppercase tracking-[0.2em] text-xs font-bold transition-all"
+                      className="w-full bg-primary hover:bg-accent text-white hover:text-primary rounded-xl py-8 uppercase tracking-[0.2em] text-xs font-bold transition-all"
                     >
                       Recevoir l'étude complète
                     </Button>
                     <Button 
                       onClick={reset}
                       variant="link"
-                      className="text-primary/40 hover:text-primary uppercase tracking-[0.2em] text-[10px] font-bold"
+                      className="text-primary/75 hover:text-primary uppercase tracking-[0.2em] text-[10px] font-bold"
                     >
                       Refaire une simulation
                     </Button>

@@ -17,6 +17,60 @@ export interface BlogPost {
 }
 
 export const BLOG_POSTS: Record<string, BlogPost> = {
+  "heriter-appartement-grenoble-vendre-ou-louer": {
+    slug: "heriter-appartement-grenoble-vendre-ou-louer",
+    title: "Hériter d'un appartement à Grenoble : le vendre, le louer à l'année ou en courte durée ?",
+    metaTitle: "Appartement hérité à Grenoble : vendre ou louer ?",
+    metaDescription: "Vendre, louer à l'année ou louer en courte durée un appartement hérité à Grenoble : les trois options, les règles de l'indivision et les démarches.",
+    publishedAt: "15 Décembre 2026",
+    readTime: "4 min de lecture",
+    category: "Législation & Fiscalité",
+    author: "Salah — Fondateur de SHOST Conciergerie",
+    excerpt: "Vendre, louer à l'année ou louer en courte durée un appartement hérité à Grenoble : les trois options, les règles de l'indivision et les démarches.",
+    introParagraphs: [
+      "Quand un appartement entre dans une succession, la même question revient dans presque toutes les familles : qu'est-ce qu'on en fait ? Pendant qu'on réfléchit, les charges de copropriété, l'assurance et la taxe foncière continuent d'arriver. Voici les trois options possibles, et ce qu'il faut savoir avant de choisir."
+    ],
+    content: [
+      {
+        sectionTitle: "Option 1 : vendre",
+        paragraphs: [
+          "C'est la solution la plus simple quand les héritiers veulent récupérer leur part rapidement, ou quand personne ne peut s'occuper du logement. La vente se prépare avec le notaire chargé de la succession.",
+          "Point de vigilance : vendre un bien détenu à plusieurs demande en principe l'accord de tous les héritiers ([Assemblée nationale](https://questions.assemblee-nationale.fr/dyn/14/questions/QANR5L14QE91843.pdf)). Si un seul s'y oppose, la procédure devient plus longue."
+        ]
+      },
+      {
+        sectionTitle: "Option 2 : louer à l'année",
+        paragraphs: [
+          "Un bail d'habitation classique apporte un loyer régulier, avec peu de gestion au quotidien. En contrepartie, le logement est occupé pour plusieurs années : un bail meublé dure au minimum un an, un bail vide trois ans pour un propriétaire particulier. Si la famille envisage de vendre dans un ou deux ans, ce n'est pas le choix le plus souple."
+        ]
+      },
+      {
+        sectionTitle: "Option 3 : louer en courte durée en attendant de décider",
+        paragraphs: [
+          "La location meublée de tourisme permet de louer le logement quelques nuits ou quelques semaines à la fois. Elle convient bien à une famille qui n'a pas encore tranché :",
+          "- les revenus des locations peuvent couvrir les charges, l'assurance et la taxe foncière pendant la réflexion ;\n- le logement se libère entre deux séjours, ce qui laisse la possibilité de le vendre ou de le récupérer ;\n- un logement entretenu et occupé se dégrade moins qu'un logement vide pendant des mois.",
+          "Elle demande en revanche une vraie organisation : annonce, messages aux voyageurs, arrivées, ménage entre chaque séjour. C'est le travail d'une conciergerie, si aucun héritier n'a le temps de s'en charger."
+        ]
+      },
+      {
+        sectionTitle: "Les règles à connaître avant de louer",
+        paragraphs: [
+          "**Décider à plusieurs**. Tant que la succession n'est pas partagée, les héritiers sont en indivision. Louer le bien fait partie des actes d'administration, qui se décident à la majorité des deux tiers des droits indivis, en informant les autres héritiers ([Actu-Juridique](https://www.actu-juridique.fr/fiscalite/fiscal-finances/indivision-une-reforme-pour-sortir-les-successions-de-limpasse/)). Une réforme de l'indivision successorale est en discussion au Parlement : demandez au notaire la règle applicable au moment de votre décision.",
+          "**Déclarer le meublé**. Un appartement hérité n'est la résidence principale d'aucun des héritiers dans la plupart des cas. Il ne relève donc pas du plafond de 120 nuits par an, mais il doit être déclaré comme meublé de tourisme et son numéro d'enregistrement doit apparaître sur chaque annonce. Nous détaillons ces règles dans notre article sur [la location courte durée à Grenoble](/blog/louer-residence-principale-airbnb-grenoble).",
+          "**Vérifier la copropriété**. Le règlement de copropriété peut encadrer les meublés de tourisme, et le syndic doit être informé du numéro d'enregistrement.",
+          "**Collecter la taxe de séjour**. Elle est due par les voyageurs et perçue par Grenoble-Alpes Métropole. Le calcul est expliqué dans notre article sur [la taxe de séjour à Grenoble](/blog/taxe-de-sejour-grenoble)."
+        ]
+      },
+      {
+        sectionTitle: "Comment choisir",
+        paragraphs: [
+          "| Situation de la famille | Option la plus adaptée |\n| --- | --- |\n| Tout le monde veut vendre rapidement | Vendre |\n| Personne ne veut vendre, mais personne ne peut gérer | Louer à l'année |\n| La famille hésite, ou prévoit de vendre plus tard | Louer en courte durée |\n| Un héritier veut récupérer le logement dans quelques mois | Louer en courte durée |",
+          "Pour décider avec des chiffres, [demandez une estimation gratuite](/#estimateur) de ce que le logement rapporterait en courte durée : nous la calculons à partir des logements comparables du quartier.",
+          "*Article mis à jour le 15 décembre 2026. Cet article donne une information générale et ne remplace pas l'avis du notaire chargé de la succession.*"
+        ]
+      }
+    ]
+  },
   "louer-residence-principale-airbnb-grenoble": {
     slug: "louer-residence-principale-airbnb-grenoble",
     title: "Louer sa résidence principale sur Airbnb à Grenoble : 120 nuits, déclaration et règles 2026",
@@ -35,7 +89,7 @@ export const BLOG_POSTS: Record<string, BlogPost> = {
         sectionTitle: "Qu'est-ce qu'une résidence principale ?",
         paragraphs: [
           "C'est le logement que vous occupez au moins huit mois par an. Mécaniquement, vous ne pouvez donc pas le louer plus de quatre mois par année civile comme meublé de tourisme, sauf à obtenir une autorisation de changement d'usage, auquel cas il cesse d'être votre résidence principale ([ministère de la Transition écologique](https://www.ecologie.gouv.fr/politiques-publiques/location-touristique-meublee)).",
-          "Si vous louez un logement où vous n'habitez pas (un studio acheté pour investir, un appartement hérité), les règles ne sont pas les mêmes : c'est une résidence secondaire, sans plafond de nuits, mais avec ses propres démarches."
+          "Si vous louez un logement où vous n'habitez pas (un studio acheté pour investir, [un appartement hérité](/blog/heriter-appartement-grenoble-vendre-ou-louer)), les règles ne sont pas les mêmes : c'est une résidence secondaire, sans plafond de nuits, mais avec ses propres démarches."
         ]
       },
       {

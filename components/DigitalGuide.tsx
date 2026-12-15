@@ -80,7 +80,7 @@ export default function DigitalGuide() {
                 ? "Un livret d'accueil digital pour vos voyageurs" 
                 : "A digital welcome booklet for your guests"}
             </motion.h2>
-            <p className="text-primary/60 text-lg mb-12 leading-relaxed">
+            <p className="text-primary/75 text-lg mb-12 leading-relaxed">
               {language === 'fr' 
                 ? "Fini les livrets papier poussiéreux. Nous offrons à chaque voyageur un guide numérique interactif regroupant toutes les informations nécessaires à leur séjour, accessible sur smartphone dès leur réservation."
                 : "No more dusty paper booklets. We offer every guest an interactive digital guide containing all the information needed for their stay, accessible on smartphone right from their booking."}
@@ -114,7 +114,7 @@ export default function DigitalGuide() {
               <div className="w-12 h-12 rounded-full border border-white/20 flex items-center justify-center">
                 <Smartphone className="w-5 h-5 text-accent" />
               </div>
-              <p className="text-sm font-medium leading-relaxed italic opacity-80">
+              <p className="text-sm font-medium leading-relaxed italic opacity-90">
                 {language === 'fr' 
                   ? "Moins de questions pour vous, une meilleure expérience pour eux, et de meilleures notes pour votre bien."
                   : "Fewer questions for you, a better experience for them, and better ratings for your property."}

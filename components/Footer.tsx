@@ -174,12 +174,21 @@ export default function Footer() {
             <div className="space-y-3.5 text-xs text-white/85 font-light">
               <div>
                 <a
+                  href="/blog/heriter-appartement-grenoble-vendre-ou-louer"
+                  className="hover:text-accent transition-colors font-medium text-white block leading-snug"
+                >
+                  Appartement hérité à Grenoble : vendre ou louer ?
+                </a>
+                <span className="text-[10px] text-white/85">Indivision, vente, location à l'année ou courte durée</span>
+              </div>
+              <div>
+                <a
                   href="/blog/louer-residence-principale-airbnb-grenoble"
                   className="hover:text-accent transition-colors font-medium text-white block leading-snug"
                 >
                   Louer sa résidence principale sur Airbnb à Grenoble
                 </a>
-                <span className="text-[10px] text-white/70">120 nuits, déclaration et règles 2026</span>
+                <span className="text-[10px] text-white/85">120 nuits, déclaration et règles 2026</span>
               </div>
               <div>
                 <a
@@ -188,7 +197,7 @@ export default function Footer() {
                 >
                   Taxe de séjour à Grenoble : tarifs et calcul
                 </a>
-                <span className="text-[10px] text-white/70">5 % de la nuitée, plafond 4,18 €</span>
+                <span className="text-[10px] text-white/85">5 % de la nuitée, plafond 4,18 €</span>
               </div>
               <div>
                 <a
@@ -197,7 +206,7 @@ export default function Footer() {
                 >
                   Combien rapporte un Airbnb à Grenoble en 2026 ?
                 </a>
-                <span className="text-[10px] text-white/70">Analyse de rentabilité réelle</span>
+                <span className="text-[10px] text-white/85">Analyse de rentabilité réelle</span>
               </div>
               <div>
                 <a
@@ -206,7 +215,7 @@ export default function Footer() {
                 >
                   Réglementation de la location saisonnière en Isère
                 </a>
-                <span className="text-[10px] text-white/70">120 jours, numéro d'enregistrement</span>
+                <span className="text-[10px] text-white/85">120 jours, numéro d'enregistrement</span>
               </div>
               <div>
                 <a
@@ -215,7 +224,7 @@ export default function Footer() {
                 >
                   Conciergerie ou gestion solo ? Le comparatif
                 </a>
-                <span className="text-[10px] text-white/70">Temps, revenus nets et avis</span>
+                <span className="text-[10px] text-white/85">Temps, revenus nets et avis</span>
               </div>
             </div>
           </div>

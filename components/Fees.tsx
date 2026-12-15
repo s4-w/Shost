@@ -231,7 +231,7 @@ export default function Fees() {
                   <div className="w-full h-[1px] bg-white/5 mb-10"></div>
                   
                   <div className="space-y-5 mb-14 w-full max-w-xs mx-auto">
-                    <div className="flex items-center gap-3 text-white/50 group/check">
+                    <div className="flex items-center gap-3 text-white/85 group/check">
                       <div className="w-5 h-5 rounded-full border border-accent/20 flex items-center justify-center group-hover/check:border-accent group-hover/check:bg-accent transition-all">
                         <Check className="w-3 h-3 text-accent group-hover/check:text-primary" />
                       </div>
@@ -239,7 +239,7 @@ export default function Fees() {
                         {language === 'fr' ? "Ménage & Blanchisserie (Facturés voyageurs)" : "Cleaning & Laundry (Billed to guests)"}
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 text-white/50 group/check">
+                    <div className="flex items-center gap-3 text-white/85 group/check">
                       <div className="w-5 h-5 rounded-full border border-accent/20 flex items-center justify-center group-hover/check:border-accent group-hover/check:bg-accent transition-all">
                         <Check className="w-3 h-3 text-accent group-hover/check:text-primary" />
                       </div>
@@ -247,7 +247,7 @@ export default function Fees() {
                         {language === 'fr' ? "Maintenance & Entretien technique" : "Maintenance & Technical support"}
                       </span>
                     </div>
-                    <div className="flex items-center gap-3 text-white/50 group/check">
+                    <div className="flex items-center gap-3 text-white/85 group/check">
                       <div className="w-5 h-5 rounded-full border border-accent/20 flex items-center justify-center group-hover/check:border-accent group-hover/check:bg-accent transition-all">
                         <Check className="w-3 h-3 text-accent group-hover/check:text-primary" />
                       </div>
@@ -266,7 +266,7 @@ export default function Fees() {
                     {language === 'fr' ? "Confier mon bien" : "Entrust my property"}
                   </motion.a>
                   
-                  <p className="mt-8 text-[9px] uppercase tracking-[0.2em] font-bold text-white/20">
+                  <p className="mt-8 text-[9px] uppercase tracking-[0.2em] font-bold text-white/80">
                     * {language === 'fr' ? "Commission calculée sur le montant brut des nuitées" : "Commission calculated on gross night rates"}
                   </p>
                 </div>

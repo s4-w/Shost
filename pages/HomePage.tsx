@@ -1,23 +1,36 @@
-import React from "react";
+import React, { lazy, Suspense } from "react";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
-import Fees from "@/components/Fees";
-import RevenueEstimator from "@/components/RevenueEstimator";
-import Process from "@/components/Process";
-import FAQ from "@/components/FAQ";
-import About from "@/components/About";
-import Contact from "@/components/Contact";
+
+const Fees = lazy(() => import("@/components/Fees"));
+const RevenueEstimator = lazy(() => import("@/components/RevenueEstimator"));
+const Process = lazy(() => import("@/components/Process"));
+const FAQ = lazy(() => import("@/components/FAQ"));
+const About = lazy(() => import("@/components/About"));
+const Contact = lazy(() => import("@/components/Contact"));
+
+const SectionFallback = () => <div className="min-h-[300px]" aria-hidden="true" />;
 
 export default function HomePage() {
   return (
     <>
       <Hero />
       <Services />
-      <Fees />
-      <RevenueEstimator />
-      <Process />
-      <FAQ />
-      <About />
+      <Suspense fallback={<SectionFallback />}>
+        <Fees />
+      </Suspense>
+      <Suspense fallback={<SectionFallback />}>
+        <RevenueEstimator />
+      </Suspense>
+      <Suspense fallback={<SectionFallback />}>
+        <Process />
+      </Suspense>
+      <Suspense fallback={<SectionFallback />}>
+        <FAQ />
+      </Suspense>
+      <Suspense fallback={<SectionFallback />}>
+        <About />
+      </Suspense>
       <section
         data-header-theme="dark"
         className="pt-20 pb-28 md:pt-24 md:pb-32 bg-primary text-white rounded-t-[2.5rem] md:rounded-t-[4rem] -mt-10 md:-mt-16 relative z-10"
@@ -41,7 +54,9 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <Contact />
+      <Suspense fallback={<SectionFallback />}>
+        <Contact />
+      </Suspense>
     </>
   );
 }

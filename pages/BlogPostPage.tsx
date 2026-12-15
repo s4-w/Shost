@@ -12,7 +12,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
     return (
       <div className="pt-32 pb-24 container mx-auto px-6 text-center">
         <h1 className="text-3xl font-serif text-primary mb-4">Article introuvable</h1>
-        <p className="text-primary/60 mb-6">L'article demandé n'existe pas ou a été déplacé.</p>
+        <p className="text-primary/75 mb-6">L'article demandé n'existe pas ou a été déplacé.</p>
         <a href="/blog" className="text-xs uppercase tracking-wider font-bold text-accent underline">
           Retour au blog
         </a>
@@ -25,6 +25,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
 
   // ISO dates mapping for published blog articles
   const isoDates: Record<string, string> = {
+    "heriter-appartement-grenoble-vendre-ou-louer": "2026-12-15T08:00:00+01:00",
     "louer-residence-principale-airbnb-grenoble": "2026-12-13T08:00:00+01:00",
     "taxe-de-sejour-grenoble": "2026-12-13T08:00:00+01:00",
     "combien-rapporte-un-airbnb-a-grenoble": "2026-03-12T08:00:00+01:00",
@@ -34,9 +35,11 @@ export default function BlogPostPage({ slug }: { slug: string }) {
 
   const isoPublishedDate = isoDates[slug] || "2026-03-01T08:00:00+01:00";
   const isoModifiedDate =
-    slug === "louer-residence-principale-airbnb-grenoble" || slug === "taxe-de-sejour-grenoble"
-      ? "2026-12-13T08:00:00+01:00"
-      : "2026-11-27T10:00:00+01:00";
+    slug === "heriter-appartement-grenoble-vendre-ou-louer"
+      ? "2026-12-15T08:00:00+01:00"
+      : slug === "louer-residence-principale-airbnb-grenoble" || slug === "taxe-de-sejour-grenoble"
+        ? "2026-12-13T08:00:00+01:00"
+        : "2026-11-27T10:00:00+01:00";
 
   const articleJsonLd = {
     "@context": "https://schema.org",
@@ -182,7 +185,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
       />
       <div className="container mx-auto px-6 max-w-4xl text-left">
         {/* Breadcrumb */}
-        <div className="mb-6 flex items-center gap-2 text-xs text-primary/60">
+        <div className="mb-6 flex items-center gap-2 text-xs text-primary/75">
           <a href="/blog" className="hover:text-accent flex items-center gap-1">
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Tous les articles</span>
@@ -193,7 +196,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
 
         {/* Header */}
         <div className="mb-12">
-          <div className="flex flex-wrap items-center gap-3 text-xs text-primary/60 mb-4 font-light">
+          <div className="flex flex-wrap items-center gap-3 text-xs text-primary/75 mb-4 font-light">
             <span className="bg-accent/15 text-accent px-3 py-1 rounded-full font-bold uppercase text-[10px] tracking-wider">
               {post.category}
             </span>
@@ -229,7 +232,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
               <h2 className="text-2xl font-serif text-primary font-semibold">{sec.sectionTitle}</h2>
               {sec.paragraphs.map((p, pIdx) => renderParagraphBlock(p, `${idx}-${pIdx}`))}
               {sec.callout && (
-                <div className="my-6 p-6 rounded-2xl bg-[#FAF5EC]/80 border border-accent/30 font-medium text-primary text-sm">
+                <div className="my-6 p-6 rounded-2xl bg-neutral-100 border border-black/15 font-medium text-primary text-sm">
                   {renderRichText(sec.callout)}
                 </div>
               )}
@@ -280,7 +283,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
                 <h3 className="text-base font-serif text-primary group-hover:text-accent transition-colors font-semibold mb-2">
                   {other.title}
                 </h3>
-                <p className="text-xs text-primary/60 font-light line-clamp-2">
+                <p className="text-xs text-primary/75 font-light line-clamp-2">
                   {other.excerpt}
                 </p>
               </a>

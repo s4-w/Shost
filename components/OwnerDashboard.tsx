@@ -83,7 +83,7 @@ export default function OwnerDashboard() {
             >
               Votre patrimoine <br />au bout des doigts
             </motion.h2>
-            <p className="text-primary/60 text-lg mb-12 leading-relaxed">
+            <p className="text-primary/75 text-lg mb-12 leading-relaxed">
               Nous mettons à votre disposition un espace propriétaire exclusif et sécurisé. Suivez l'activité de votre bien en toute simplicité, où que vous soyez.
             </p>
 
@@ -137,7 +137,7 @@ export default function OwnerDashboard() {
               <div className="bg-primary p-6 flex items-center justify-between text-white">
                 <div className="flex items-center gap-3">
                   <div className="w-8 h-8 bg-accent rounded-lg flex items-center justify-center">
-                    <LayoutDashboard className="w-4 h-4 text-white" />
+                    <LayoutDashboard className="w-4 h-4 text-primary" />
                   </div>
                   <span className="font-serif text-lg tracking-tight">SHOST Portal</span>
                 </div>
@@ -156,7 +156,7 @@ export default function OwnerDashboard() {
                     { label: "Note", val: "4.9/5", color: "text-primary" }
                   ].map((stat, i) => (
                     <div key={i} className="bg-white p-4 border border-primary/5 shadow-sm">
-                      <p className="text-[9px] uppercase tracking-widest text-primary/40 mb-1">{stat.label}</p>
+                      <p className="text-[9px] uppercase tracking-widest text-primary/75 mb-1">{stat.label}</p>
                       <p className={`text-xl font-serif ${stat.color}`}>{stat.val}</p>
                     </div>
                   ))}
@@ -166,14 +166,14 @@ export default function OwnerDashboard() {
                 <div className="bg-white p-6 border border-primary/5 shadow-sm h-64">
                   <div className="flex items-center justify-between mb-6">
                     <h4 className="text-[10px] uppercase tracking-widest font-semibold text-primary">Évolution des revenus</h4>
-                    <span className="text-[9px] text-primary/40">6 derniers mois</span>
+                    <span className="text-[9px] text-primary/75">6 derniers mois</span>
                   </div>
                   <ResponsiveContainer width="100%" height="100%">
                     <AreaChart data={data}>
                       <defs>
                         <linearGradient id="colorRev" x1="0" y1="0" x2="0" y2="1">
-                          <stop offset="5%" stopColor="#c5a059" stopOpacity={0.3}/>
-                          <stop offset="95%" stopColor="#c5a059" stopOpacity={0}/>
+                          <stop offset="5%" stopColor="#111111" stopOpacity={0.25}/>
+                          <stop offset="95%" stopColor="#111111" stopOpacity={0}/>
                         </linearGradient>
                       </defs>
                       <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#f0f0f0" />
@@ -181,7 +181,7 @@ export default function OwnerDashboard() {
                         dataKey="name" 
                         axisLine={false} 
                         tickLine={false} 
-                        tick={{fontSize: 10, fill: '#999'}} 
+                        tick={{fontSize: 10, fill: '#525252'}} 
                         dy={10}
                       />
                       <YAxis hide />
@@ -191,7 +191,7 @@ export default function OwnerDashboard() {
                       <Area 
                         type="monotone" 
                         dataKey="revenue" 
-                        stroke="#c5a059" 
+                        stroke="#111111" 
                         strokeWidth={3}
                         fillOpacity={1} 
                         fill="url(#colorRev)" 
@@ -212,7 +212,7 @@ export default function OwnerDashboard() {
                         <item.icon className="w-4 h-4 text-accent" />
                         <span className="text-xs text-primary/70">{item.msg}</span>
                       </div>
-                      <span className="text-[10px] text-primary/30">{item.time}</span>
+                      <span className="text-[10px] text-primary/75">{item.time}</span>
                     </div>
                   ))}
                 </div>

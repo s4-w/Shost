@@ -187,7 +187,7 @@ export default function Contact() {
                   <Calendar className="w-4 h-4 shrink-0" />
                   <span>{language === "fr" ? "Réserver un appel découverte" : "Book a discovery call"}</span>
                 </a>
-                <p className="text-[11px] text-white/60 text-center font-light">
+                <p className="text-[11px] text-white/85 text-center font-light">
                   Échange direct de 15 minutes sans engagement
                 </p>
               </div>
@@ -325,7 +325,7 @@ export default function Contact() {
                     }
                     className="w-full bg-white border border-black/20 focus:border-black focus:ring-1 focus:ring-black text-black placeholder:text-neutral-500 focus:outline-none rounded-xl py-3 px-4 text-base sm:text-sm resize-none transition-all shadow-sm"
                   />
-                  <div className="text-[10px] text-right text-black/60 mt-1">
+                  <div className="text-[10px] text-right text-black/75 mt-1">
                     {message.length} / 2000 caractères
                   </div>
                 </div>

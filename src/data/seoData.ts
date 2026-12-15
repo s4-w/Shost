@@ -99,6 +99,14 @@ export const SEO_DATA: Record<string, SeoPageMeta> = {
     h1: "Blog SHOST : Conseils & Réglementation Airbnb en Isère",
     type: "website"
   },
+  "/blog/heriter-appartement-grenoble-vendre-ou-louer": {
+    path: "/blog/heriter-appartement-grenoble-vendre-ou-louer",
+    title: "Appartement hérité à Grenoble : vendre ou louer ?",
+    description: "Vendre, louer à l'année ou louer en courte durée un appartement hérité à Grenoble : les trois options, les règles de l'indivision et les démarches.",
+    canonical: `${BASE_URL}/blog/heriter-appartement-grenoble-vendre-ou-louer`,
+    h1: "Hériter d'un appartement à Grenoble : le vendre, le louer à l'année ou en courte durée ?",
+    type: "article"
+  },
   "/blog/louer-residence-principale-airbnb-grenoble": {
     path: "/blog/louer-residence-principale-airbnb-grenoble",
     title: "Louer sa résidence principale sur Airbnb à Grenoble (2026)",

@@ -136,7 +136,7 @@ export default function RevenueEstimator() {
             <h2 className="text-4xl md:text-5xl font-serif italic mb-6">
               {language === 'fr' ? 'Estimez vos revenus' : 'Estimate your revenue'}
             </h2>
-            <p className="text-primary/60 font-light text-lg">
+            <p className="text-primary/75 font-light text-lg">
               {language === 'fr' 
                 ? 'Découvrez le potentiel locatif de votre bien grâce à notre algorithme basé sur les données réelles du marché grenoblois.' 
                 : 'Discover your property\'s rental potential with our algorithm based on real Grenoble market data.'}
@@ -146,7 +146,7 @@ export default function RevenueEstimator() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: 0.1 }}
-              className="mt-8 p-6 md:p-8 bg-[#FAF5EC]/70 border border-accent/40 rounded-2xl max-w-2xl mx-auto flex flex-col md:flex-row items-center md:justify-between text-left gap-6 shadow-md"
+              className="mt-8 p-6 md:p-8 bg-neutral-100 border border-black/15 rounded-2xl max-w-2xl mx-auto flex flex-col md:flex-row items-center md:justify-between text-left gap-6 shadow-md"
             >
               <div className="space-y-2 flex-grow">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent flex items-center gap-2">
@@ -178,8 +178,10 @@ export default function RevenueEstimator() {
               <img 
                 src="/images/estimator-bg.webp" 
                 alt="Propriété moderne" 
-                width={1000}
-                height={667}
+                width={640}
+                height={427}
+                loading="lazy"
+                decoding="async"
                 className="w-full h-full object-cover"
               />
               <div className="absolute inset-0 bg-black/60" />
@@ -205,7 +207,7 @@ export default function RevenueEstimator() {
                     <div className={cn(
                       "w-10 h-10 rounded-full border flex items-center justify-center text-sm transition-all duration-500",
                       step === s ? "bg-accent border-accent text-primary scale-110 shadow-lg font-bold" : 
-                      step > s ? "bg-white/20 border-white/60 text-white" : "border-white/40 text-white/80"
+                      step > s ? "bg-white/20 border-white/60 text-white" : "border-white/40 text-white/85"
                     )}>
                       {step > s ? <Check className="w-5 h-5" /> : s}
                     </div>
@@ -246,7 +248,7 @@ export default function RevenueEstimator() {
                     <h3 className="text-3xl font-serif mb-4 italic text-[#111]">{language === 'fr' ? 'Secteur géographique' : 'Geographic Sector'}</h3>
                     <p className="text-[#111] text-sm font-normal mb-6 leading-relaxed">{language === 'fr' ? "Grenoble et sa métropole offrent des dynamiques de loyers variées selon la zone." : "Grenoble and its metropolitan area offer varied rent dynamics depending on the zone."}</p>
                     
-                    <div className="bg-[#FAF5EC]/70 border border-accent/30 p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <div className="bg-neutral-100 border border-black/15 p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4">
                       <div className="flex gap-3 items-start text-left">
                         <Sparkles className="w-5 h-5 text-accent shrink-0 mt-0.5" />
                         <div className="space-y-1">
@@ -287,8 +289,10 @@ export default function RevenueEstimator() {
                             <img 
                               src={data.img} 
                               alt={`Secteur ${key === 'centre' ? 'Grenoble Centre' : key === 'montagne' ? 'Massifs Alpins' : 'Périphérie'}`} 
-                              width={600}
-                              height={400}
+                              width={480}
+                              height={320}
+                              loading="lazy"
+                              decoding="async"
                               className={cn(
                                 "w-full h-full object-cover transition-transform duration-1000",
                                 zone === key ? "scale-120" : "scale-100 group-hover:scale-110"
@@ -338,7 +342,7 @@ export default function RevenueEstimator() {
                       onClick={() => setStep(2)} 
                       className={cn(
                         "transition-all font-light tracking-widest uppercase text-[10px] px-12",
-                        !zone ? "bg-primary/10 text-primary/30 cursor-not-allowed" : "bg-primary text-white hover:bg-black"
+                        !zone ? "bg-primary/10 text-primary/70 cursor-not-allowed" : "bg-primary text-white hover:bg-black"
                       )}
                     >
                       {language === 'fr' ? 'Suivant' : 'Next'} <ChevronRight className="ml-2 w-4 h-4" />
@@ -467,7 +471,7 @@ export default function RevenueEstimator() {
                           onClick={() => toggleAmenity(id)}
                           className={cn(
                             "p-4 border flex items-center gap-4 transition-all text-left rounded-xl",
-                            amenities.includes(id) ? "bg-emerald-500 border-emerald-500 text-white shadow-lg" : "bg-white border-black/5 text-primary hover:border-black/10"
+                            amenities.includes(id) ? "bg-black border-black text-white shadow-lg" : "bg-white border-black/5 text-primary hover:border-black/10"
                           )}
                         >
                           <Icon size={20} strokeWidth={1.5} />
@@ -532,9 +536,9 @@ export default function RevenueEstimator() {
                       <p className="text-[10px] text-[#111] uppercase tracking-widest mb-2 font-bold">Tarif moyen nuit</p>
                       <p className="text-xl font-bold text-[#111]">{results.adr}€</p>
                     </div>
-                    <div className="bg-orange-50 border border-orange-200 p-5 text-center rounded-xl">
-                      <p className="text-[10px] text-orange-950 uppercase tracking-widest mb-2 font-bold">Net mensuel moy.</p>
-                      <p className="text-xl font-bold text-orange-700">{formatCurrency(results.net / 12)}</p>
+                    <div className="bg-neutral-100 border border-black/15 p-5 text-center rounded-xl">
+                      <p className="text-[10px] text-[#111] uppercase tracking-widest mb-2 font-bold">Net mensuel moy.</p>
+                      <p className="text-xl font-bold text-black">{formatCurrency(results.net / 12)}</p>
                     </div>
                   </div>
 
