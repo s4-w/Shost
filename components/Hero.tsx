@@ -35,12 +35,12 @@ export default function Hero() {
           {/* Single H1 per page */}
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif leading-[1.08] mb-6 tracking-tight text-white">
             Conciergerie Airbnb à Grenoble : <br className="hidden sm:inline" />
-            <span className="italic text-accent">SHOST gère votre logement, vous percevez les loyers</span>
+            <span className="italic text-accent">maximisez vos revenus locatifs</span>
           </h1>
 
           {/* Value Proposition Subtitle */}
           <p className="text-white/95 text-base sm:text-lg md:text-xl mb-10 leading-relaxed font-light max-w-2xl">
-            Annonce, voyageurs, ménage, prix et entretien : SHOST s'occupe de tout. Un seul interlocuteur, Salah, qui connaît votre logement et répond lui-même.
+            SHOST prend en charge l'intégralité de votre bien en location courte durée en Isère : shooting photo HDR, sélection des voyageurs, accueil 24/7, ménage hôtelier et tarification dynamique. Profitez d'une rentabilité boostée sans aucune contrainte de temps.
           </p>
 
           {/* CTA Actions */}
