@@ -15,8 +15,8 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16 text-left">
           {/* Col 1: Identity & Contact */}
           <div className="space-y-6">
-            <a href="/" className="inline-block max-w-[125px]" aria-label="SHOST Conciergerie">
-              <Logo className="w-full" light={true} />
+            <a href="/" className="inline-block w-[125px] aspect-[240/254]" aria-label="SHOST Conciergerie">
+              <Logo className="w-full h-full" light={true} />
             </a>
             <p className="text-white/90 leading-relaxed text-xs font-light">
               Votre partenaire de référence pour la gestion locative courte durée à Grenoble et en Isère. Prestations hôtelières haut de gamme, rentabilité optimisée et sérénité absolue pour propriétaires exigeants.

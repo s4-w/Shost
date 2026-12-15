@@ -2,14 +2,14 @@ import React, { lazy, Suspense } from "react";
 import { RouterProvider, useRouter } from "@/src/context/RouterContext";
 import { LanguageProvider } from "@/src/context/LanguageContext";
 import { CookieProvider } from "@/src/context/CookieContext";
+import { SSRProvider, SSRComponentMap, useSSRComponent } from "@/src/context/SSRContext";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import MobileFloatingBar from "@/components/MobileFloatingBar";
 import SectionNavigator from "@/components/SectionNavigator";
 
 import HomePage from "@/pages/HomePage";
-
-const BreadcrumbSchema = lazy(() => import("@/components/BreadcrumbSchema"));
+import BreadcrumbSchema from "@/components/BreadcrumbSchema";
 
 const ServicesPage = lazy(() => import("@/pages/ServicesPage"));
 const TarifsPage = lazy(() => import("@/pages/TarifsPage"));
@@ -28,64 +28,71 @@ function PageRouter() {
   // Normalize path by removing trailing slash if not root
   const cleanPath = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
 
+  const ActiveServicesPage = useSSRComponent("ServicesPage", ServicesPage);
+  const ActiveTarifsPage = useSSRComponent("TarifsPage", TarifsPage);
+  const ActiveAboutPage = useSSRComponent("AboutPage", AboutPage);
+  const ActiveSectorPage = useSSRComponent("SectorPage", SectorPage);
+  const ActiveBlogIndexPage = useSSRComponent("BlogIndexPage", BlogIndexPage);
+  const ActiveBlogPostPage = useSSRComponent("BlogPostPage", BlogPostPage);
+  const ActiveLegalPage = useSSRComponent("LegalPage", LegalPage);
+  const ActiveNotFoundPage = useSSRComponent("NotFoundPage", NotFoundPage);
+  const ActiveCookieBanner = useSSRComponent("CookieBanner", CookieBanner);
+  const ActiveCookiePreferencesModal = useSSRComponent("CookiePreferencesModal", CookiePreferencesModal);
+
   let pageContent = <HomePage />;
 
   if (cleanPath === "/" || cleanPath === "") {
     pageContent = <HomePage />;
   } else if (cleanPath === "/services") {
-    pageContent = <ServicesPage />;
+    pageContent = <ActiveServicesPage />;
   } else if (cleanPath === "/tarifs") {
-    pageContent = <TarifsPage />;
+    pageContent = <ActiveTarifsPage />;
   } else if (cleanPath === "/qui-sommes-nous") {
-    pageContent = <AboutPage />;
+    pageContent = <ActiveAboutPage />;
   } else if (cleanPath === "/conciergerie-airbnb-grenoble") {
-    pageContent = <SectorPage slug="conciergerie-airbnb-grenoble" />;
+    pageContent = <ActiveSectorPage slug="conciergerie-airbnb-grenoble" />;
   } else if (cleanPath === "/secteur-voiron") {
-    pageContent = <SectorPage slug="secteur-voiron" />;
+    pageContent = <ActiveSectorPage slug="secteur-voiron" />;
   } else if (cleanPath === "/secteur-echirolles") {
-    pageContent = <SectorPage slug="secteur-echirolles" />;
+    pageContent = <ActiveSectorPage slug="secteur-echirolles" />;
   } else if (cleanPath === "/secteur-meylan") {
-    pageContent = <SectorPage slug="secteur-meylan" />;
+    pageContent = <ActiveSectorPage slug="secteur-meylan" />;
   } else if (cleanPath === "/secteur-saint-martin-d-heres") {
-    pageContent = <SectorPage slug="secteur-saint-martin-d-heres" />;
+    pageContent = <ActiveSectorPage slug="secteur-saint-martin-d-heres" />;
   } else if (cleanPath === "/secteur-gresivaudan") {
-    pageContent = <SectorPage slug="secteur-gresivaudan" />;
+    pageContent = <ActiveSectorPage slug="secteur-gresivaudan" />;
   } else if (cleanPath === "/blog") {
-    pageContent = <BlogIndexPage />;
+    pageContent = <ActiveBlogIndexPage />;
   } else if (cleanPath.startsWith("/blog/")) {
     const slug = cleanPath.replace("/blog/", "");
-    pageContent = <BlogPostPage slug={slug} />;
+    pageContent = <ActiveBlogPostPage slug={slug} />;
   } else if (cleanPath === "/mentions-legales") {
-    pageContent = <LegalPage slug="mentions-legales" />;
+    pageContent = <ActiveLegalPage slug="mentions-legales" />;
   } else if (cleanPath === "/politique-de-confidentialite") {
-    pageContent = <LegalPage slug="politique-de-confidentialite" />;
+    pageContent = <ActiveLegalPage slug="politique-de-confidentialite" />;
   } else if (cleanPath === "/politique-cookies") {
-    pageContent = <LegalPage slug="politique-cookies" />;
+    pageContent = <ActiveLegalPage slug="politique-cookies" />;
   } else if (cleanPath === "/cgv") {
-    pageContent = <LegalPage slug="cgv" />;
+    pageContent = <ActiveLegalPage slug="cgv" />;
   } else {
-    pageContent = <NotFoundPage />;
+    pageContent = <ActiveNotFoundPage />;
   }
 
   const showBreadcrumb = cleanPath !== "/" && cleanPath !== "" && cleanPath !== "/404";
 
   return (
     <div className="min-h-screen selection:bg-accent selection:text-primary flex flex-col justify-between pb-14 md:pb-0">
-      {showBreadcrumb && (
-        <Suspense fallback={null}>
-          <BreadcrumbSchema path={cleanPath} />
-        </Suspense>
-      )}
+      {showBreadcrumb && <BreadcrumbSchema path={cleanPath} />}
       <Navbar />
       <main id="main-content" className="flex-grow">
-        <Suspense fallback={<div className="min-h-[60vh]" aria-hidden="true" />}>
+        <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
           {pageContent}
         </Suspense>
       </main>
       <Footer />
       <Suspense fallback={null}>
-        <CookieBanner />
-        <CookiePreferencesModal />
+        <ActiveCookieBanner />
+        <ActiveCookiePreferencesModal />
       </Suspense>
       <MobileFloatingBar />
       <SectionNavigator />
@@ -93,14 +100,22 @@ function PageRouter() {
   );
 }
 
-export default function App({ initialPath }: { initialPath?: string }) {
+export default function App({
+  initialPath,
+  ssrComponents,
+}: {
+  initialPath?: string;
+  ssrComponents?: SSRComponentMap;
+}) {
   return (
-    <LanguageProvider>
-      <RouterProvider initialPath={initialPath}>
-        <CookieProvider>
-          <PageRouter />
-        </CookieProvider>
-      </RouterProvider>
-    </LanguageProvider>
+    <SSRProvider value={ssrComponents ?? null}>
+      <LanguageProvider>
+        <RouterProvider initialPath={initialPath}>
+          <CookieProvider>
+            <PageRouter />
+          </CookieProvider>
+        </RouterProvider>
+      </LanguageProvider>
+    </SSRProvider>
   );
 }

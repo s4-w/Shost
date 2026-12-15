@@ -1,36 +1,38 @@
 import React, { lazy, Suspense } from "react";
 import Hero from "@/components/Hero";
 import Services from "@/components/Services";
+import Fees from "@/components/Fees";
+import Process from "@/components/Process";
+import FAQ from "@/components/FAQ";
+import About from "@/components/About";
+import Contact from "@/components/Contact";
+import { useSSRComponent } from "@/src/context/SSRContext";
 
-const Fees = lazy(() => import("@/components/Fees"));
 const RevenueEstimator = lazy(() => import("@/components/RevenueEstimator"));
-const Process = lazy(() => import("@/components/Process"));
-const FAQ = lazy(() => import("@/components/FAQ"));
-const About = lazy(() => import("@/components/About"));
-const Contact = lazy(() => import("@/components/Contact"));
 
-const SectionFallback = () => <div className="min-h-[300px]" aria-hidden="true" />;
+const EstimatorFallback = () => (
+  <section
+    id="estimateur"
+    data-header-theme="light"
+    className="py-32 bg-[#F8F9FA] rounded-t-[2.5rem] md:rounded-t-[4rem] -mt-10 md:-mt-16 relative z-10 min-h-[1750px] lg:min-h-[1200px]"
+    aria-hidden="true"
+  />
+);
 
 export default function HomePage() {
+  const ActiveRevenueEstimator = useSSRComponent("RevenueEstimator", RevenueEstimator);
+
   return (
     <>
       <Hero />
       <Services />
-      <Suspense fallback={<SectionFallback />}>
-        <Fees />
+      <Fees />
+      <Suspense fallback={<EstimatorFallback />}>
+        <ActiveRevenueEstimator />
       </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <RevenueEstimator />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <Process />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <FAQ />
-      </Suspense>
-      <Suspense fallback={<SectionFallback />}>
-        <About />
-      </Suspense>
+      <Process />
+      <FAQ />
+      <About />
       <section
         data-header-theme="dark"
         className="pt-20 pb-28 md:pt-24 md:pb-32 bg-primary text-white rounded-t-[2.5rem] md:rounded-t-[4rem] -mt-10 md:-mt-16 relative z-10"
@@ -54,9 +56,7 @@ export default function HomePage() {
           </div>
         </div>
       </section>
-      <Suspense fallback={<SectionFallback />}>
-        <Contact />
-      </Suspense>
+      <Contact />
     </>
   );
 }

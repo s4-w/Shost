@@ -21,7 +21,7 @@ export default function Logo({ className = "", light = false, eager = false }: L
   }
 
   return (
-    <div className={`flex items-center justify-start ${className}`}>
+    <div className={`flex items-center justify-start aspect-[240/254] ${className}`}>
       <img 
         src={imgSrc} 
         alt="SHOST – Conciergerie Airbnb Grenoble" 
@@ -29,8 +29,9 @@ export default function Logo({ className = "", light = false, eager = false }: L
         height={254}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
-        className="w-auto h-full max-h-full object-contain object-left transition-all duration-300"
+        className="w-full h-full object-contain object-left transition-all duration-300"
         style={{
+          aspectRatio: '240 / 254',
           filter: light ? 'brightness(0) invert(1) drop-shadow(0 2px 4px rgba(0,0,0,0.3))' : 'brightness(0)',
         }}
         referrerPolicy="no-referrer"

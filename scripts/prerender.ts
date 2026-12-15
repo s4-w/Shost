@@ -1,43 +1,39 @@
 import fs from "fs";
 import path from "path";
-import { Writable } from "stream";
 import React from "react";
-import { renderToPipeableStream } from "react-dom/server";
+import { renderToString } from "react-dom/server";
 import App from "../src/App";
 import { SEO_DATA } from "../src/data/seoData";
+import type { SSRComponentMap } from "../src/context/SSRContext";
+
+import ServicesPage from "../pages/ServicesPage";
+import TarifsPage from "../pages/TarifsPage";
+import AboutPage from "../pages/AboutPage";
+import SectorPage from "../pages/SectorPage";
+import BlogIndexPage from "../pages/BlogIndexPage";
+import BlogPostPage from "../pages/BlogPostPage";
+import LegalPage from "../pages/LegalPage";
+import NotFoundPage from "../pages/NotFoundPage";
+import RevenueEstimator from "../components/RevenueEstimator";
+import CookieBanner from "../components/CookieBanner";
+import CookiePreferencesModal from "../components/CookiePreferencesModal";
+
+const ssrComponents: SSRComponentMap = {
+  ServicesPage,
+  TarifsPage,
+  AboutPage,
+  SectorPage,
+  BlogIndexPage,
+  BlogPostPage,
+  LegalPage,
+  NotFoundPage,
+  RevenueEstimator,
+  CookieBanner,
+  CookiePreferencesModal,
+};
 
 const distDir = path.join(process.cwd(), "dist");
 const templatePath = path.join(distDir, "index.html");
-
-function renderAppToString(route: string): Promise<string> {
-  return new Promise((resolve, reject) => {
-    const chunks: Buffer[] = [];
-    const writable = new Writable({
-      write(chunk, _encoding, callback) {
-        chunks.push(Buffer.isBuffer(chunk) ? chunk : Buffer.from(chunk));
-        callback();
-      },
-    });
-
-    const { pipe } = renderToPipeableStream(
-      React.createElement(App, { initialPath: route }),
-      {
-        onAllReady() {
-          pipe(writable);
-        },
-        onShellError(err) {
-          reject(err);
-        },
-        onError(err) {
-          console.error(`SSR error on route ${route}:`, err);
-        },
-      }
-    );
-
-    writable.on("finish", () => resolve(Buffer.concat(chunks).toString("utf-8")));
-    writable.on("error", reject);
-  });
-}
 
 export async function prerender() {
   if (!fs.existsSync(templatePath)) {
@@ -47,19 +43,33 @@ export async function prerender() {
 
   let template = fs.readFileSync(templatePath, "utf-8");
 
-  // Preload only the above-the-fold heading font (Cormorant Garamond 400 normal)
+  // Preload only fonts used above the fold
   const assetsDir = path.join(distDir, "assets");
+  let commonFontPreloads = "";
+  let homeItalicPreload = "";
   if (fs.existsSync(assetsDir)) {
     const assetFiles = fs.readdirSync(assetsDir);
-    const cormorantFont = assetFiles.find(
-      (f) => f.startsWith("cormorant-garamond-latin-400-normal-") && f.endsWith(".woff2")
-    );
-    if (cormorantFont) {
-      const preloadTag = `<link rel="preload" as="font" type="font/woff2" href="/assets/${cormorantFont}" crossorigin />`;
-      template = template.replace("<!-- Font Preload -->", () => preloadTag);
-      console.log(`✓ Added font preload: /assets/${cormorantFont}`);
-    } else {
-      template = template.replace(/\s*<!-- Font Preload -->/i, "");
+    const findFont = (prefix: string) =>
+      assetFiles.find((f) => f.startsWith(prefix) && f.endsWith(".woff2"));
+
+    const coreFonts = [
+      findFont("cormorant-garamond-latin-400-normal-"),
+      findFont("montserrat-latin-300-normal-"),
+      findFont("montserrat-latin-400-normal-"),
+      findFont("montserrat-latin-700-normal-"),
+    ].filter(Boolean) as string[];
+
+    commonFontPreloads = coreFonts
+      .map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/${f}" crossorigin />`)
+      .join("\n    ");
+
+    const italicFont = findFont("cormorant-garamond-latin-400-italic-");
+    if (italicFont) {
+      homeItalicPreload = `\n    <link rel="preload" as="font" type="font/woff2" href="/assets/${italicFont}" crossorigin />`;
+    }
+
+    if (coreFonts.length > 0) {
+      console.log(`✓ Added font preloads: ${coreFonts.join(", ")}`);
     }
   }
 
@@ -80,11 +90,22 @@ export async function prerender() {
 
   for (const [route, meta] of Object.entries(SEO_DATA)) {
     try {
-      // Render React component tree (including React.lazy boundaries) to HTML
-      const appHtml = await renderAppToString(route);
+      // Synchronous SSR render: full HTML in-place with zero <template> or inline $RC/$RB scripts
+      const appHtml = renderToString(
+        React.createElement(App, { initialPath: route, ssrComponents })
+      );
 
       // Customize metadata in the template for this specific route
       let html = template;
+
+      // 0. Inject font preloads (include italic heading font on Home only)
+      const routeFontPreloads =
+        route === "/" ? `${commonFontPreloads}${homeItalicPreload}` : commonFontPreloads;
+      if (routeFontPreloads) {
+        html = html.replace("<!-- Font Preload -->", () => routeFontPreloads);
+      } else {
+        html = html.replace(/\s*<!-- Font Preload -->/i, "");
+      }
 
       // 1. Title
       html = html.replace(/<title>[\s\S]*?<\/title>/i, () => `<title>${meta.title}</title>`);
