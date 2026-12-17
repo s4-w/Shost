@@ -192,9 +192,9 @@ export async function prerender() {
         );
       }
 
-      // Add noindex on 404 page
+      // Add noindex, follow on 404 page
       if (route === "/404") {
-        html = html.replace("</head>", `  <meta name="robots" content="noindex, nofollow" />\n</head>`);
+        html = html.replace("</head>", `  <meta name="robots" content="noindex, follow" />\n</head>`);
       }
 
       // Inject rendered app HTML into root div

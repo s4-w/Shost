@@ -120,12 +120,12 @@ export const RouterProvider: React.FC<{ initialPath?: string; children: React.Re
       // 2. Meta description
       setMetaTag(['meta[name="description"]'], "name", "description", currentMeta.description);
 
-      // 3. Canonical link & robots (no canonical on 404, keep noindex)
+      // 3. Canonical link & robots (no canonical on 404, set noindex, follow)
       const is404 = !SEO_DATA[cleanPath] || cleanPath === "/404" || !currentMeta.canonical;
       let canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
       if (is404) {
         if (canonical) canonical.remove();
-        setMetaTag(['meta[name="robots"]'], "name", "robots", "noindex, nofollow");
+        setMetaTag(['meta[name="robots"]'], "name", "robots", "noindex, follow");
       } else {
         if (!canonical) {
           canonical = document.createElement("link");
@@ -134,7 +134,7 @@ export const RouterProvider: React.FC<{ initialPath?: string; children: React.Re
         }
         canonical.setAttribute("href", currentMeta.canonical);
         const robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
-        if (robots && robots.getAttribute("content") === "noindex, nofollow") {
+        if (robots && robots.getAttribute("content")?.includes("noindex")) {
           robots.remove();
         }
       }
@@ -144,6 +144,8 @@ export const RouterProvider: React.FC<{ initialPath?: string; children: React.Re
       setMetaTag(['meta[property="og:description"]', 'meta[name="og:description"]'], "property", "og:description", currentMeta.description);
       if (currentMeta.canonical) {
         setMetaTag(['meta[property="og:url"]', 'meta[name="og:url"]'], "property", "og:url", currentMeta.canonical);
+      } else {
+        document.querySelector('meta[property="og:url"]')?.remove();
       }
 
       // 5. Twitter Card tags
@@ -151,6 +153,8 @@ export const RouterProvider: React.FC<{ initialPath?: string; children: React.Re
       setMetaTag(['meta[name="twitter:description"]', 'meta[property="twitter:description"]'], "name", "twitter:description", currentMeta.description);
       if (currentMeta.canonical) {
         setMetaTag(['meta[name="twitter:url"]', 'meta[property="twitter:url"]'], "name", "twitter:url", currentMeta.canonical);
+      } else {
+        document.querySelector('meta[name="twitter:url"]')?.remove();
       }
     }
   }, [path]);

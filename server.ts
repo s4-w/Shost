@@ -64,6 +64,11 @@ async function startServer() {
       const normalizedPath = "/" + cleanUrl;
       const meta = SEO_DATA[normalizedPath] || SEO_DATA["/404"];
 
+      const notFoundHtmlPath = path.join(distPath, "404.html");
+      if ((!SEO_DATA[normalizedPath] || normalizedPath === "/404") && fs.existsSync(notFoundHtmlPath)) {
+        return res.status(404).sendFile(notFoundHtmlPath);
+      }
+
       if (meta && fs.existsSync(rootHtmlPath)) {
         let html = fs.readFileSync(rootHtmlPath, "utf-8");
         html = html.replace(/<title>[\s\S]*?<\/title>/i, `<title>${meta.title}</title>`);
@@ -76,7 +81,7 @@ async function startServer() {
           html = html.replace(/\s*<link\s+rel="canonical"\s+href="[\s\S]*?"\s*\/?>/i, "");
           html = html.replace(/\s*<meta\s+property="og:url"\s+content="[\s\S]*?"\s*\/?>/i, "");
           html = html.replace(/\s*<meta\s+(?:name|property)="twitter:url"\s+content="[\s\S]*?"\s*\/?>/i, "");
-          html = html.replace("</head>", `  <meta name="robots" content="noindex, nofollow" />\n</head>`);
+          html = html.replace("</head>", `  <meta name="robots" content="noindex, follow" />\n</head>`);
         }
         html = html.replace(/<meta\s+property="og:title"\s+content="[\s\S]*?"\s*\/?>/i, `<meta property="og:title" content="${meta.title}" />`);
         html = html.replace(/<meta\s+property="og:description"\s+content="[\s\S]*?"\s*\/?>/i, `<meta property="og:description" content="${meta.description}" />`);
