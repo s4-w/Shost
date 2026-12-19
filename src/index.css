@@ -252,3 +252,255 @@
     height: auto;
   }
 }
+
+/* =========================================================
+   Smooth anchor scrolling (respects prefers-reduced-motion)
+   ========================================================= */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+/* =========================================================
+   Reading Progress Bar (2px gold, GPU-composited scaleX)
+   ========================================================= */
+.reading-progress-bar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background-color: #c5a059;
+  transform-origin: left center;
+  transform: scaleX(0);
+  z-index: 200;
+  pointer-events: none;
+  will-change: transform;
+}
+
+/* =========================================================
+   Hero LCP-Safe CSS Entrance (NO opacity: 0 start on H1)
+   ========================================================= */
+@keyframes heroRiseShort {
+  from {
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes drawGoldUnderline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.hero-h1-enter {
+  animation: heroRiseShort 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-p-enter {
+  animation: heroRiseShort 0.45s cubic-bezier(0.22, 1, 0.36, 1) 0.08s both;
+}
+
+.hero-gold-underline {
+  position: relative;
+  display: inline-block;
+}
+
+.hero-gold-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0.06em;
+  height: 2px;
+  background-color: #c5a059;
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  animation: drawGoldUnderline 0.55s cubic-bezier(0.22, 1, 0.36, 1) 0.18s forwards;
+}
+
+/* Hero parallax container (desktop only, transform driven by JS) */
+.hero-parallax-media {
+  transform: translate3d(0, 0, 0);
+}
+
+@media (min-width: 768px) {
+  .hero-parallax-media {
+    transform: translate3d(0, 0, 0) scale(1.06);
+  }
+}
+
+/* =========================================================
+   Scroll Reveal System (ONLY hidden when .js-anim is active)
+   Prerendered HTML & no-JS remain 100% visible.
+   ========================================================= */
+.js-anim [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+.js-anim [data-reveal="fade"] {
+  opacity: 0;
+  transform: translate3d(0, 0, 0);
+}
+
+.js-anim [data-reveal].is-revealing {
+  will-change: transform, opacity;
+}
+
+.js-anim [data-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+  transition:
+    opacity 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.js-anim [data-reveal].is-settled {
+  will-change: auto;
+}
+
+/* =========================================================
+   Hover Micro-Interactions (transform, opacity, box-shadow)
+   ========================================================= */
+.anim-card {
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+.anim-card:hover {
+  transform: translate3d(0, -6px, 0);
+  box-shadow: 0 22px 48px -12px rgba(0, 0, 0, 0.14);
+}
+
+.anim-img-zoom {
+  overflow: hidden;
+}
+
+.anim-img-zoom img {
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-img-zoom:hover img {
+  transform: scale(1.04);
+}
+
+.anim-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.anim-btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-color: currentColor;
+  opacity: 0;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+  z-index: -1;
+}
+
+.anim-btn:hover::before,
+.anim-btn:focus-visible::before {
+  transform: scaleX(1);
+  opacity: 0.08;
+}
+
+.anim-btn .lucide-arrow-right,
+.anim-btn .anim-arrow {
+  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.anim-btn:hover .lucide-arrow-right,
+.anim-btn:hover .anim-arrow,
+.anim-btn:focus-visible .lucide-arrow-right,
+.anim-btn:focus-visible .anim-arrow {
+  transform: translate3d(4px, 0, 0);
+}
+
+.anim-nav-link {
+  position: relative;
+}
+
+.anim-nav-link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 1.5px;
+  background-color: currentColor;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.anim-nav-link:hover::after,
+.anim-nav-link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+/* =========================================================
+   Accessibility: Reduced Motion
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto !important;
+  }
+
+  .js-anim [data-reveal],
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .hero-h1-enter,
+  .hero-p-enter,
+  .hero-gold-underline::after {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .hero-gold-underline::after {
+    transform: scaleX(1) !important;
+  }
+
+  .hero-parallax-media {
+    transform: none !important;
+    will-change: auto !important;
+  }
+
+  .anim-card,
+  .anim-img-zoom img,
+  .anim-btn,
+  .anim-btn::before,
+  .anim-btn .lucide-arrow-right,
+  .anim-btn .anim-arrow,
+  .anim-nav-link::after {
+    transition: none !important;
+    transform: none !important;
+  }
+
+  .reading-progress-bar {
+    display: none !important;
+  }
+}

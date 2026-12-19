@@ -1,4 +1,3 @@
-import { motion } from "motion/react";
 import { Search, Camera, Key, Wallet } from "lucide-react";
 import { useLanguage } from "@/src/context/LanguageContext";
 import SectionFooterNav from "./SectionFooterNav";
@@ -37,36 +36,29 @@ export default function Process() {
     >
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto mb-20">
-          <motion.span 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <span
+            data-reveal
             className="text-[#111] uppercase tracking-[0.3em] text-[10px] font-bold mb-4 block"
           >
             {language === 'fr' ? 'Simplicité & Transparence' : 'Simplicity & Transparency'}
-          </motion.span>
-          <motion.h2 
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
+          </span>
+          <h2
+            data-reveal
+            data-reveal-delay="80"
             className="text-4xl md:text-5xl font-serif text-[#111]"
           >
             {language === 'fr' ? 'Votre projet en 4 étapes' : 'Your project in 4 steps'}
-          </motion.h2>
+          </h2>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative">
+        <div data-reveal-stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative">
           {/* Connecting Line (Desktop) */}
           <div className="hidden lg:block absolute top-1/4 left-0 right-0 h-[1px] bg-black/10 -z-10" />
           
           {steps.map((step, index) => (
-            <motion.div
+            <div
               key={index}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: index * 0.1 }}
+              data-reveal
               className="flex flex-col items-center text-center group"
             >
               <div className="w-20 h-20 bg-surface flex items-center justify-center mb-8 relative transition-all duration-500 group-hover:bg-black">
@@ -79,7 +71,7 @@ export default function Process() {
               <p className="text-[#111] text-sm leading-relaxed max-w-[250px] font-normal">
                 {step.description}
               </p>
-            </motion.div>
+            </div>
           ))}
         </div>
 

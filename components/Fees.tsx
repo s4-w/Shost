@@ -41,45 +41,36 @@ export default function Fees() {
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col lg:flex-row gap-20 items-center">
           <div className="lg:w-1/2">
-            <motion.span 
-              initial={{ opacity: 0, y: 10 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+            <span
+              data-reveal
               className="text-accent uppercase tracking-[0.4em] text-xs font-bold mb-6 block"
             >
               {language === 'fr' ? 'Transparence Totale' : 'Full Transparency'}
-            </motion.span>
-            <motion.h2 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
+            </span>
+            <h2
+              data-reveal
+              data-reveal-delay="80"
               className="text-4xl md:text-5xl lg:text-6xl font-serif mb-8 leading-tight text-white"
             >
               {language === 'fr' 
                 ? <>Une gestion basée <br />sur la performance</>
                 : <>Performance-based <br />management</>}
-            </motion.h2>
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.2 }}
+            </h2>
+            <p
+              data-reveal
+              data-reveal-delay="160"
               className="text-white/90 text-lg md:text-xl max-w-xl leading-relaxed mb-12 font-normal"
             >
               {language === 'fr'
                 ? "Chez SHOST, nous alignons nos intérêts sur les vôtres. Notre succès dépend directement de la rentabilité de votre bien."
                 : "At SHOST, we align our interests with yours. Our success directly depends on the profitability of your property."}
-            </motion.p>
+            </p>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
+            <div data-reveal-stagger className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-16">
               {benefits.map((benefit, index) => (
-                <motion.div
+                <div
                   key={index}
-                  initial={{ opacity: 0, x: -20 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  viewport={{ once: true }}
-                  transition={{ delay: 0.3 + index * 0.1 }}
+                  data-reveal
                   className="flex gap-4"
                 >
                   <div className="w-10 h-10 rounded-full bg-white/10 border border-white/20 flex items-center justify-center shrink-0">
@@ -89,15 +80,13 @@ export default function Fees() {
                     <h3 className="font-semibold text-sm uppercase tracking-wider mb-2 text-white">{benefit.title}</h3>
                     <p className="text-white/80 text-xs leading-relaxed font-normal">{benefit.desc}</p>
                   </div>
-                </motion.div>
+                </div>
               ))}
             </div>
 
             {/* Standard Fees Section */}
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
+            <div
+              data-reveal
               className="border-t border-white/15 pt-12 mb-12"
             >
               <h3 className="text-[10px] uppercase tracking-[0.4em] font-semibold text-accent mb-8">
@@ -182,16 +171,15 @@ export default function Fees() {
                    </AnimatePresence>
                  </div>
               </div>
-            </motion.div>
+            </div>
 
 
           </div>
 
           <div className="lg:w-1/2 w-full">
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.95 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
+            <div
+              data-reveal
+              data-reveal-delay="120"
               className="relative p-1 md:p-6 lg:p-12 overflow-hidden group"
             >
               {/* Card Container */}
@@ -202,23 +190,23 @@ export default function Fees() {
                   <div className="grid grid-cols-1 md:grid-cols-[1fr_auto_1fr] gap-8 md:gap-16 items-center mb-12 w-full">
                     <div className="relative group/price">
                       <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent mb-4">Commission</p>
-                      <div className="text-7xl md:text-8xl font-serif text-white relative inline-block transition-transform duration-500 group-hover/price:scale-110">
-                        20<span className="text-2xl font-sans font-light text-accent ml-1">%</span>
+                      <div className="text-7xl md:text-8xl font-serif text-white relative inline-block transition-transform duration-500 group-hover/price:scale-105">
+                        <span data-countup>20</span><span className="text-2xl font-sans font-light text-accent ml-1">%</span>
                       </div>
                     </div>
                     
                     <div className="h-[1px] md:h-20 w-20 md:w-[1px] bg-white/10 mx-auto"></div>
  
-                    <div className="relative group/price p-6 md:p-8 rounded-2xl bg-white/[0.04] border border-accent/30 shadow-2xl transition-all duration-300 hover:border-accent">
+                    <div className="anim-card relative group/price p-6 md:p-8 rounded-2xl bg-white/[0.04] border border-accent/30 shadow-2xl hover:border-accent">
                       <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent text-primary text-[8px] font-bold tracking-[0.2em] uppercase px-3.5 py-1 rounded shadow">
                         {language === 'fr' ? 'Tout Inclus' : 'All-Inclusive'}
                       </div>
                       <p className="text-[10px] uppercase tracking-[0.3em] font-bold text-accent mb-4 mt-2">{language === 'fr' ? 'Frais de mise en place' : 'Setup fee'}</p>
-                      <div className="text-6xl md:text-7xl font-serif text-white relative inline-block transition-transform duration-500 group-hover/price:scale-110">
+                      <div className="text-6xl md:text-7xl font-serif text-white relative inline-block transition-transform duration-500 group-hover/price:scale-105">
                         <span className="text-xs font-sans font-medium text-white/85 block -mb-2">
                           {language === 'fr' ? "dès" : "from"}
                         </span>
-                        120<span className="text-2xl font-sans font-light text-accent ml-1">€</span>
+                        <span data-countup>120</span><span className="text-2xl font-sans font-light text-accent ml-1">€</span>
                       </div>
                       <p className="text-[11px] text-white/85 mt-4 max-w-[220px] mx-auto font-normal leading-normal">
                         {language === 'fr' 
@@ -257,21 +245,19 @@ export default function Fees() {
                     </div>
                   </div>
 
-                  <motion.a
+                  <a
                     href="#contact"
-                    whileHover={{ scale: 1.05 }}
-                    whileTap={{ scale: 0.95 }}
-                    className="bg-accent text-primary px-10 py-5 text-xs font-bold uppercase tracking-[0.3em] hover:bg-white transition-all shadow-xl inline-block"
+                    className="anim-btn bg-accent text-primary px-10 py-5 text-xs font-bold uppercase tracking-[0.3em] hover:bg-white transition-all duration-300 shadow-xl inline-block hover:-translate-y-0.5"
                   >
                     {language === 'fr' ? "Confier mon bien" : "Entrust my property"}
-                  </motion.a>
+                  </a>
                   
                   <p className="mt-8 text-[9px] uppercase tracking-[0.2em] font-bold text-white/80">
                     * {language === 'fr' ? "Commission calculée sur le montant brut des nuitées" : "Commission calculated on gross night rates"}
                   </p>
                 </div>
               </div>
-            </motion.div>
+            </div>
           </div>
         </div>
 

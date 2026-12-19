@@ -11,20 +11,21 @@ export default function BlogIndexPage() {
         <span className="text-accent uppercase tracking-[0.3em] text-xs font-bold mb-3 block">
           Guides & Analyses Locatives
         </span>
-        <h1 className="text-3xl md:text-5xl font-serif text-primary mb-6 leading-tight">
+        <h1 className="hero-h1-enter text-3xl md:text-5xl font-serif text-primary mb-6 leading-tight">
           Blog SHOST : Conseils & Réglementation Airbnb en Isère
         </h1>
-        <p className="text-primary/75 text-base md:text-lg font-light leading-relaxed max-w-3xl">
+        <p className="hero-p-enter text-primary/75 text-base md:text-lg font-light leading-relaxed max-w-3xl">
           Retrouvez nos analyses chiffrées de rentabilité, les évolutions réglementaires à Grenoble et les meilleures pratiques pour optimiser la location courte durée de votre patrimoine.
         </p>
       </div>
 
       <div className="container mx-auto px-6 max-w-5xl mb-24">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
+        <div data-reveal-stagger className="grid grid-cols-1 md:grid-cols-3 gap-8 text-left">
           {posts.map((post) => (
             <article
               key={post.slug}
-              className="bg-white rounded-3xl border border-primary/10 overflow-hidden shadow-sm hover:shadow-xl hover:border-accent/40 transition-all duration-300 flex flex-col justify-between"
+              data-reveal
+              className="anim-card bg-white rounded-3xl border border-primary/10 overflow-hidden shadow-sm hover:border-accent/40 flex flex-col justify-between group"
             >
               <div className="p-8">
                 <div className="flex items-center gap-2 text-[10px] uppercase tracking-wider font-bold text-accent mb-4">
@@ -51,7 +52,7 @@ export default function BlogIndexPage() {
                   className="text-xs font-bold text-primary hover:text-accent uppercase tracking-wider flex items-center gap-1 transition-colors"
                 >
                   <span>Lire l'article</span>
-                  <ArrowRight className="w-3.5 h-3.5" />
+                  <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
               </div>
             </article>

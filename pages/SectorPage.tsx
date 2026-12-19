@@ -75,11 +75,11 @@ export default function SectorPage({ slug }: { slug: string }) {
         </div>
 
         {/* Single H1 for the page */}
-        <h1 className="text-3xl md:text-5xl font-serif text-primary mb-6 leading-tight">
+        <h1 className="hero-h1-enter text-3xl md:text-5xl font-serif text-primary mb-6 leading-tight">
           {sector.h1}
         </h1>
 
-        <p className="text-primary/80 text-base md:text-lg font-light leading-relaxed max-w-3xl mb-8">
+        <p className="hero-p-enter text-primary/80 text-base md:text-lg font-light leading-relaxed max-w-3xl mb-8">
           {renderFormattedText(sector.intro)}
         </p>
 
@@ -87,13 +87,13 @@ export default function SectorPage({ slug }: { slug: string }) {
         <div className="flex flex-wrap gap-4 items-center">
           <a
             href="/#estimateur"
-            className="bg-primary hover:bg-black text-white px-7 py-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md"
+            className="anim-btn bg-primary hover:bg-black text-white px-7 py-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md"
           >
             Estimer mes revenus
           </a>
           <a
             href="tel:0626290649"
-            className="border border-primary/20 hover:border-accent text-primary px-6 py-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2"
+            className="anim-btn border border-primary/20 hover:border-accent text-primary px-6 py-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2"
           >
             <Phone className="w-4 h-4 text-accent" />
             <span>06 26 29 06 49</span>
@@ -103,9 +103,9 @@ export default function SectorPage({ slug }: { slug: string }) {
 
       {/* 3 Badges Row */}
       <div className="container mx-auto px-6 max-w-5xl mb-16">
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
+        <div data-reveal-stagger className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
           {sector.badges.map((badge, i) => (
-            <div key={i} className="bg-white p-6 rounded-2xl border border-primary/10 shadow-sm flex items-center gap-3">
+            <div key={i} data-reveal className="anim-card bg-white p-6 rounded-2xl border border-primary/10 shadow-sm flex items-center gap-3">
               <CheckCircle className="w-5 h-5 text-accent shrink-0" />
               <p className="text-base sm:text-lg font-serif text-primary leading-snug">{badge}</p>
             </div>
@@ -115,7 +115,7 @@ export default function SectorPage({ slug }: { slug: string }) {
 
       {/* Why Rent Short-Term Section */}
       <div className="container mx-auto px-6 max-w-5xl mb-14 text-left">
-        <div className="bg-white p-8 sm:p-10 rounded-3xl border border-primary/10 shadow-sm space-y-4">
+        <div data-reveal className="bg-white p-8 sm:p-10 rounded-3xl border border-primary/10 shadow-sm space-y-4">
           <h2 className="text-2xl sm:text-3xl font-serif text-primary flex items-center gap-2.5">
             <Building2 className="w-5 h-5 text-accent shrink-0" />
             <span>{sector.whySection.title}</span>
@@ -130,8 +130,8 @@ export default function SectorPage({ slug }: { slug: string }) {
 
       {/* Zones & Guest Profiles Grid */}
       <div className="container mx-auto px-6 max-w-5xl mb-14 text-left">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div className="bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
+        <div data-reveal-stagger className="grid grid-cols-1 md:grid-cols-2 gap-8">
+          <div data-reveal className="anim-card bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
             <h2 className="text-xl sm:text-2xl font-serif text-primary mb-5 flex items-center gap-2">
               <MapPin className="w-5 h-5 text-accent shrink-0" />
               <span>{sector.zonesSection.title}</span>
@@ -146,7 +146,7 @@ export default function SectorPage({ slug }: { slug: string }) {
             </ul>
           </div>
 
-          <div className="bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
+          <div data-reveal className="anim-card bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
             <h2 className="text-xl sm:text-2xl font-serif text-primary mb-5 flex items-center gap-2">
               <Users className="w-5 h-5 text-accent shrink-0" />
               <span>{sector.guestsSection.title}</span>
@@ -164,8 +164,8 @@ export default function SectorPage({ slug }: { slug: string }) {
       </div>
 
       {/* Management & Regulation */}
-      <div className="container mx-auto px-6 max-w-5xl mb-14 text-left space-y-8">
-        <div className="bg-white p-8 sm:p-10 rounded-3xl border border-primary/10 shadow-sm space-y-4">
+      <div data-reveal-stagger className="container mx-auto px-6 max-w-5xl mb-14 text-left space-y-8">
+        <div data-reveal className="bg-white p-8 sm:p-10 rounded-3xl border border-primary/10 shadow-sm space-y-4">
           <h2 className="text-xl sm:text-2xl font-serif text-primary flex items-center gap-2.5">
             <Sparkles className="w-5 h-5 text-accent shrink-0" />
             <span>{sector.managementSection.title}</span>
@@ -175,7 +175,7 @@ export default function SectorPage({ slug }: { slug: string }) {
           </p>
         </div>
 
-        <div className="bg-white p-8 sm:p-10 rounded-3xl border border-primary/10 shadow-sm space-y-4">
+        <div data-reveal className="bg-white p-8 sm:p-10 rounded-3xl border border-primary/10 shadow-sm space-y-4">
           <h2 className="text-xl sm:text-2xl font-serif text-primary flex items-center gap-2.5">
             <FileText className="w-5 h-5 text-accent shrink-0" />
             <span>{sector.regulationSection.title}</span>
@@ -188,7 +188,7 @@ export default function SectorPage({ slug }: { slug: string }) {
 
       {/* Tips Section */}
       <div className="container mx-auto px-6 max-w-5xl mb-16 text-left">
-        <div className="bg-neutral-100 border border-black/15 p-8 sm:p-10 rounded-3xl space-y-5">
+        <div data-reveal className="bg-neutral-100 border border-black/15 p-8 sm:p-10 rounded-3xl space-y-5">
           <h2 className="text-xl sm:text-2xl font-serif text-primary flex items-center gap-2.5">
             <Lightbulb className="w-5 h-5 text-accent shrink-0" />
             <span>{sector.tipsSection.title}</span>
@@ -206,15 +206,16 @@ export default function SectorPage({ slug }: { slug: string }) {
 
       {/* Sector FAQ Section (H2 -> H3 questions + <p> answers) */}
       <div className="container mx-auto px-6 max-w-5xl mb-20 text-left">
-        <h2 className="text-2xl sm:text-3xl font-serif text-primary mb-8 flex items-center gap-2.5">
+        <h2 data-reveal className="text-2xl sm:text-3xl font-serif text-primary mb-8 flex items-center gap-2.5">
           <HelpCircle className="w-6 h-6 text-accent shrink-0" />
           <span>{sector.faqTitle}</span>
         </h2>
-        <div className="space-y-4">
+        <div data-reveal-stagger className="space-y-4">
           {sector.faqs.map((faq, i) => (
             <div
               key={i}
-              className="bg-white p-6 sm:p-8 rounded-2xl border border-primary/10 shadow-sm space-y-2.5"
+              data-reveal
+              className="anim-card bg-white p-6 sm:p-8 rounded-2xl border border-primary/10 shadow-sm space-y-2.5"
             >
               <h3 className="text-lg sm:text-xl font-serif font-semibold text-primary">
                 {faq.question}
@@ -229,17 +230,18 @@ export default function SectorPage({ slug }: { slug: string }) {
 
       {/* Other Sectors Navigation */}
       <div className="container mx-auto px-6 max-w-5xl mb-24 text-left">
-        <h2 className="text-sm uppercase tracking-[0.2em] font-semibold text-primary mb-6">
+        <h2 data-reveal className="text-sm uppercase tracking-[0.2em] font-semibold text-primary mb-6">
           Nos autres secteurs
         </h2>
-        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+        <div data-reveal-stagger className="grid grid-cols-2 sm:grid-cols-3 gap-3">
           {Object.values(SECTORS_DATA)
             .filter((s) => s.slug !== sector.slug)
             .map((other) => (
               <a
                 key={other.slug}
+                data-reveal
                 href={`/${other.slug}`}
-                className="p-4 bg-white border border-primary/10 rounded-xl hover:border-accent hover:shadow-sm transition-all text-xs font-semibold text-primary flex items-center justify-between"
+                className="anim-card anim-btn p-4 bg-white border border-primary/10 rounded-xl hover:border-accent text-xs font-semibold text-primary flex items-center justify-between"
               >
                 <span>{other.name}</span>
                 <ArrowRight className="w-3.5 h-3.5 text-accent" />

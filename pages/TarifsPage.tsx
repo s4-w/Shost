@@ -51,10 +51,10 @@ export default function TarifsPage() {
           <span className="w-2 h-2 rounded-full bg-accent inline-block"></span>
           Transparence & Performance
         </span>
-        <h1 className="text-3xl md:text-5xl font-serif text-black mb-6 leading-tight font-semibold">
+        <h1 className="hero-h1-enter text-3xl md:text-5xl font-serif text-black mb-6 leading-tight font-semibold">
           Tarifs & Commission de notre Conciergerie Airbnb
         </h1>
-        <p className="text-black/85 text-base md:text-lg font-normal leading-relaxed max-w-3xl mb-8">
+        <p className="hero-p-enter text-black/85 text-base md:text-lg font-normal leading-relaxed max-w-3xl mb-8">
           Chez SHOST, pas de frais cachés ni de mauvaises surprises. Notre modèle est 100% aligné sur votre succès : nous ne gagnons de l'argent que lorsque votre appartement est loué au meilleur tarif.
         </p>
       </div>
@@ -63,7 +63,7 @@ export default function TarifsPage() {
 
       {/* Comparison Table */}
       <div className="container mx-auto px-6 max-w-5xl my-24 text-left">
-        <div className="mb-10">
+        <div data-reveal className="mb-10">
           <span className="text-black uppercase tracking-[0.25em] text-xs font-extrabold mb-2 inline-flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-accent inline-block"></span>
             Comparatif de Marché
@@ -73,7 +73,7 @@ export default function TarifsPage() {
           </h2>
         </div>
 
-        <div className="bg-white border border-black/15 rounded-3xl overflow-hidden shadow-md">
+        <div data-reveal data-reveal-delay="80" className="bg-white border border-black/15 rounded-3xl overflow-hidden shadow-md">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>

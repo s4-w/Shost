@@ -1,7 +1,8 @@
-import { lazy, Suspense, useState } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { Menu, Phone, ChevronDown, MapPin } from "lucide-react";
 import Logo from "@/components/Logo";
 import { useRouter } from "@/src/context/RouterContext";
+import { onWindowScroll } from "@/src/lib/animations";
 
 const ContactModal = lazy(() => import("./ContactModal"));
 const MobileMenuDrawer = lazy(() => import("./MobileMenuDrawer"));
@@ -10,11 +11,19 @@ export default function Navbar() {
   const [isContactOpen, setIsContactOpen] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isSectorDropdownOpen, setIsSectorDropdownOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
   const { path } = useRouter();
 
+  useEffect(() => {
+    return onWindowScroll((scrollY) => {
+      const next = scrollY > 40;
+      setIsScrolled((prev) => (prev === next ? prev : next));
+    });
+  }, []);
+
   const isHome = path === "/";
-  // Sur la page d'accueil (fond photo sombre de l'Hero) : blanc. Sur les pages internes (fond clair) : noir.
-  const isDark = isHome;
+  // Sur la page d'accueil (en haut sur fond photo sombre) : blanc. Défilé (> 40px) ou pages internes : noir sur fond clair.
+  const isDark = isHome && !isScrolled;
 
   const navLinks = [
     { name: "Accueil", href: isHome ? "#home" : "/" },
@@ -38,16 +47,22 @@ export default function Navbar() {
   return (
     <nav
       data-header-theme={isDark ? "dark" : "light"}
-      className={`absolute top-0 left-0 right-0 ${
+      className={`fixed top-0 left-0 right-0 ${
         isContactOpen ? "z-[155]" : "z-50"
-      } bg-transparent border-none shadow-none py-6 transition-all duration-300`}
+      } transition-[background-color,box-shadow,backdrop-filter,border-color,padding] duration-300 ease-out ${
+        isScrolled
+          ? "bg-white/90 backdrop-blur-md border-b border-black/5 shadow-[0_8px_28px_rgba(0,0,0,0.08)] py-3"
+          : "bg-transparent border-b border-transparent shadow-none py-6"
+      }`}
     >
       <div className="container mx-auto px-6 flex items-center justify-between gap-4">
         {/* Zone 1 : Logo - Agrandis (90px sur ordinateur, 64px sur mobile), marge >= 24px autour, sans déformation */}
         <div className="flex items-center shrink-0 mr-6 sm:mr-8">
           <a
             href="/"
-            className="flex items-center group shrink-0 h-[64px] md:h-[90px] w-auto relative focus:outline-none"
+            className={`flex items-center group shrink-0 h-[64px] md:h-[90px] w-auto relative focus:outline-none origin-left transition-transform duration-300 ease-out ${
+              isScrolled ? "scale-[0.82]" : "scale-100"
+            }`}
             aria-label="SHOST Conciergerie - Accueil"
           >
             <Logo
@@ -71,7 +86,7 @@ export default function Navbar() {
                 >
                   <button
                     type="button"
-                    className={`text-[11px] 2xl:text-xs font-semibold uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 flex items-center gap-1 cursor-pointer py-2 ${
+                    className={`anim-nav-link text-[11px] 2xl:text-xs font-semibold uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 flex items-center gap-1 cursor-pointer py-2 ${
                       isDark
                         ? "text-white hover:text-accent drop-shadow-xs"
                         : "text-black hover:text-accent"
@@ -103,7 +118,7 @@ export default function Navbar() {
               <a
                 key={link.name}
                 href={link.href}
-                className={`text-[11px] 2xl:text-xs font-semibold uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 ${
+                className={`anim-nav-link text-[11px] 2xl:text-xs font-semibold uppercase tracking-[0.16em] whitespace-nowrap transition-colors duration-300 py-2 ${
                   isDark
                     ? "text-white hover:text-accent drop-shadow-xs"
                     : "text-black hover:text-accent"
@@ -135,7 +150,7 @@ export default function Navbar() {
             <button
               type="button"
               onClick={() => setIsContactOpen(true)}
-              className="inline-flex items-center justify-center bg-white hover:bg-accent text-black font-bold uppercase tracking-[0.15em] text-[11px] rounded-xl px-5 py-2.5 min-h-[44px] shadow-md transition-all duration-300 cursor-pointer border border-black/10 shrink-0"
+              className="anim-btn inline-flex items-center justify-center bg-white hover:bg-accent text-black font-bold uppercase tracking-[0.15em] text-[11px] rounded-xl px-5 py-2.5 min-h-[44px] shadow-md transition-all duration-300 cursor-pointer border border-black/10 shrink-0"
             >
               Contact
             </button>

@@ -11,10 +11,10 @@ export default function ServicesPage() {
           <span className="w-2 h-2 rounded-full bg-accent inline-block" />
           Gestion Locative Clé en Main
         </span>
-        <h1 className="text-3xl md:text-5xl font-serif text-black mb-6 leading-tight font-semibold">
+        <h1 className="hero-h1-enter text-3xl md:text-5xl font-serif text-black mb-6 leading-tight font-semibold">
           Services de conciergerie Airbnb à Grenoble et en Isère
         </h1>
-        <p className="text-black/85 text-base md:text-lg font-normal leading-relaxed max-w-3xl">
+        <p className="hero-p-enter text-black/85 text-base md:text-lg font-normal leading-relaxed max-w-3xl">
           De la création d'annonce optimisée jusqu'au ménage hôtelier et à la tarification dynamique, SHOST orchestre chaque étape de votre location courte durée pour maximiser votre rentabilité en toute sérénité.
         </p>
       </div>
@@ -27,8 +27,8 @@ export default function ServicesPage() {
         className="pt-20 pb-28 bg-surface rounded-t-[2.5rem] md:rounded-t-[4rem] -mt-10 md:-mt-16 relative z-10"
       >
         <div className="container mx-auto px-6 max-w-4xl text-left">
-          <div className="bg-white p-8 sm:p-12 rounded-3xl border border-black/10 shadow-sm space-y-10 text-[#111] leading-relaxed font-light text-base">
-            <div className="space-y-4">
+          <div data-reveal className="bg-white p-8 sm:p-12 rounded-3xl border border-black/10 shadow-sm space-y-10 text-[#111] leading-relaxed font-light text-base">
+            <div data-reveal className="space-y-4">
               <h2 className="text-2xl md:text-3xl font-serif text-black font-semibold">
                 Ce que comprend la gestion SHOST, étape par étape
               </h2>
@@ -50,7 +50,7 @@ export default function ServicesPage() {
               </p>
             </div>
 
-            <div className="space-y-4 pt-6 border-t border-black/10">
+            <div data-reveal data-reveal-delay="80" className="space-y-4 pt-6 border-t border-black/10">
               <h2 className="text-2xl md:text-3xl font-serif text-black font-semibold">
                 Les secteurs couverts
               </h2>
@@ -101,7 +101,7 @@ export default function ServicesPage() {
               </p>
             </div>
 
-            <div className="space-y-4 pt-6 border-t border-black/10">
+            <div data-reveal data-reveal-delay="120" className="space-y-4 pt-6 border-t border-black/10">
               <h2 className="text-2xl md:text-3xl font-serif text-black font-semibold">
                 Pour aller plus loin
               </h2>

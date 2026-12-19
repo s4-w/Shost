@@ -80,23 +80,23 @@ export default function FAQ({ isStandalonePage = false }: { isStandalonePage?: b
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-20">
           {/* Left Column */}
           <div className="lg:w-1/3 text-left">
-            <span className="text-accent uppercase tracking-[0.3em] text-xs font-bold mb-3 block">
+            <span data-reveal className="text-accent uppercase tracking-[0.3em] text-xs font-bold mb-3 block">
               Des réponses concrètes & transparentes
             </span>
             {isStandalonePage ? (
-              <h1 className="text-3xl md:text-5xl font-serif text-[#111] mb-6 leading-tight">
+              <h1 data-reveal data-reveal-delay="80" className="text-3xl md:text-5xl font-serif text-[#111] mb-6 leading-tight">
                 Foire Aux Questions (FAQ)
               </h1>
             ) : (
-              <h2 className="text-3xl md:text-5xl font-serif text-[#111] mb-6 leading-tight">
+              <h2 data-reveal data-reveal-delay="80" className="text-3xl md:text-5xl font-serif text-[#111] mb-6 leading-tight">
                 Questions Fréquentes
               </h2>
             )}
-            <p className="text-[#111] leading-relaxed text-sm font-normal mb-8">
+            <p data-reveal data-reveal-delay="160" className="text-[#111] leading-relaxed text-sm font-normal mb-8">
               Vous avez des interrogations sur les assurances, la gestion des cautions, le ménage ou la réglementation grenobloise ? Retrouvez toutes les réponses ci-contre.
             </p>
 
-            <div className="p-6 bg-white border border-black/10 rounded-2xl space-y-3">
+            <div data-reveal data-reveal-delay="220" className="anim-card p-6 bg-white border border-black/10 rounded-2xl space-y-3">
               <div className="flex items-center gap-2 text-black text-xs font-extrabold uppercase tracking-wider">
                 <PhoneCall className="w-4 h-4 text-accent" />
                 <span>Une question spécifique ?</span>
@@ -115,12 +115,13 @@ export default function FAQ({ isStandalonePage = false }: { isStandalonePage?: b
 
           {/* Right Column: Accordion */}
           <div className="lg:w-2/3">
-            <Accordion type="single" collapsible className="w-full space-y-4">
+            <Accordion type="single" collapsible data-reveal-stagger className="w-full space-y-4">
               {faqs.map((faq, index) => (
                 <AccordionItem
                   key={index}
+                  data-reveal
                   value={`item-${index}`}
-                  className="border border-black/15 bg-white hover:bg-slate-50/50 px-6 sm:px-8 rounded-2xl shadow-sm hover:shadow-md transition-all duration-300 overflow-hidden text-left"
+                  className="anim-card border border-black/15 bg-white hover:bg-slate-50/50 px-6 sm:px-8 rounded-2xl shadow-sm overflow-hidden text-left"
                 >
                   <AccordionTrigger className="text-left font-serif text-lg sm:text-xl py-6 hover:text-accent hover:no-underline transition-colors text-[#111] font-semibold">
                     {faq.question}

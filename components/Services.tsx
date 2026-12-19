@@ -124,23 +124,24 @@ export default function Services() {
     >
       <div className="container mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-20">
-          <span className="text-[#111] uppercase tracking-[0.4em] text-xs font-bold mb-4 block">
+          <span data-reveal className="text-[#111] uppercase tracking-[0.4em] text-xs font-bold mb-4 block">
             {language === 'fr' ? 'Notre Expertise' : 'Our Expertise'}
           </span>
-          <h2 className="text-4xl md:text-5xl font-serif mb-6 text-[#111]">
+          <h2 data-reveal data-reveal-delay="80" className="text-4xl md:text-5xl font-serif mb-6 text-[#111]">
             {language === 'fr' ? 'Une gestion complète pour votre sérénité' : 'Complete management for your peace of mind'}
           </h2>
-          <div className="h-[1px] bg-accent w-24 mx-auto" />
+          <div data-reveal="fade" data-reveal-delay="160" className="h-[1px] bg-accent w-24 mx-auto" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <div data-reveal-stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
           {services.map((service) => (
             <div
               key={service.title}
+              data-reveal
               onClick={() => setSelectedService(service)}
-              className="cursor-pointer transition-transform duration-300 hover:-translate-y-1"
+              className="cursor-pointer"
             >
-              <Card className="border border-black/10 shadow-[0_4px_20px_rgba(0,0,0,0.04)] bg-surface hover:bg-white hover:shadow-[0_20px_50px_rgba(0,0,0,0.08)] hover:border-black/20 transition-all duration-500 group h-full rounded-3xl overflow-hidden">
+              <Card className="anim-card border border-black/10 shadow-[0_4px_20px_rgba(0,0,0,0.04)] bg-surface hover:bg-white hover:border-black/20 group h-full rounded-3xl overflow-hidden">
                 <CardContent className="p-10">
                   <div className="w-16 h-16 bg-secondary border border-black/5 flex items-center justify-center mb-8 rounded-2xl group-hover:bg-[#111] transition-colors">
                     <div className="transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:-translate-y-0.5">
@@ -152,7 +153,7 @@ export default function Services() {
                     {service.description}
                   </p>
                   <div className="mt-8 flex items-center gap-2 text-accent text-[10px] uppercase tracking-[0.2em] font-bold opacity-0 group-hover:opacity-100 transition-opacity">
-                    {language === 'fr' ? 'Voir les détails' : 'View details'} <span>→</span>
+                    {language === 'fr' ? 'Voir les détails' : 'View details'} <span className="anim-arrow transition-transform duration-300 group-hover:translate-x-1">→</span>
                   </div>
                 </CardContent>
               </Card>

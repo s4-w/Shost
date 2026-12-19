@@ -13,14 +13,14 @@ export default function About({ isStandalonePage = false }: { isStandalonePage?:
       <div className="container mx-auto px-6">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Photo moderne appartement / maison en noir et blanc */}
-          <div className="lg:w-1/2 w-full order-2 lg:order-1">
+          <div data-reveal className="lg:w-1/2 w-full order-2 lg:order-1">
             <div className="relative max-w-xl mx-auto">
               <div className="absolute -inset-3 bg-black/5 rounded-3xl transform -rotate-1 hidden sm:block" />
-              <div className="relative bg-white p-2.5 sm:p-3 rounded-2xl shadow-xl border border-black/10 overflow-hidden">
+              <div className="anim-img-zoom relative bg-white p-2.5 sm:p-3 rounded-2xl shadow-xl border border-black/10 overflow-hidden">
                 <img
                   src="/assets/a-propos.webp"
                   alt="Intérieur moderne d'un appartement à Grenoble, en noir et blanc"
-                  className="w-full h-[400px] sm:h-[480px] lg:h-[560px] object-cover object-center rounded-xl filter grayscale contrast-[1.08] transition-transform duration-700 hover:scale-[1.02]"
+                  className="w-full h-[400px] sm:h-[480px] lg:h-[560px] object-cover object-center rounded-xl filter grayscale contrast-[1.08]"
                   loading="lazy"
                   decoding="async"
                   width={800}
@@ -32,22 +32,22 @@ export default function About({ isStandalonePage = false }: { isStandalonePage?:
 
           {/* Contenu éditorial */}
           <div className="lg:w-1/2 w-full order-1 lg:order-2 text-left">
-            <span className="text-accent uppercase tracking-[0.3em] text-xs font-bold mb-3 block">
+            <span data-reveal className="text-accent uppercase tracking-[0.3em] text-xs font-bold mb-3 block">
               À Propos de SHOST
             </span>
 
             {isStandalonePage ? (
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-serif mb-8 leading-[1.18] text-[#111]">
+              <h1 data-reveal data-reveal-delay="80" className="text-3xl sm:text-4xl lg:text-5xl font-serif mb-8 leading-[1.18] text-[#111]">
                 L'art de l'hospitalité,<br className="hidden sm:inline" /> la rigueur de la gestion
               </h1>
             ) : (
-              <h2 className="text-3xl sm:text-4xl lg:text-5xl font-serif mb-8 leading-[1.18] text-[#111]">
+              <h2 data-reveal data-reveal-delay="80" className="text-3xl sm:text-4xl lg:text-5xl font-serif mb-8 leading-[1.18] text-[#111]">
                 L'art de l'hospitalité,<br className="hidden sm:inline" /> la rigueur de la gestion
               </h2>
             )}
 
             {/* Paragraphes aérés avec interligne généreux et largeur maîtrisée */}
-            <div className="space-y-6 text-[#111] text-base leading-[1.8] font-normal max-w-2xl">
+            <div data-reveal data-reveal-delay="140" className="space-y-6 text-[#111] text-base leading-[1.8] font-normal max-w-2xl">
               <p>
                 Vous possédez un appartement à Grenoble ou dans la métropole alpine et vous manquez de temps pour valoriser son potentiel sur les plateformes de réservation ? SHOST est votre conciergerie airbnb grenoble de confiance, dédiée à transformer votre bien immobilier en une source de revenus complémentaires, en toute simplicité et sérénité.
               </p>
@@ -76,16 +76,16 @@ export default function About({ isStandalonePage = false }: { isStandalonePage?:
               </div>
             </div>
 
-            <div className="mt-8 pt-4 flex flex-col sm:flex-row gap-4">
+            <div data-reveal data-reveal-delay="200" className="mt-8 pt-4 flex flex-col sm:flex-row gap-4">
               <a
                 href="#estimateur"
-                className="bg-[#111] hover:bg-black text-white px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all shadow-md text-center"
+                className="anim-btn bg-[#111] hover:bg-black text-white px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all shadow-md text-center"
               >
                 Estimer mes revenus
               </a>
               <a
                 href="tel:0626290649"
-                className="border border-black/20 hover:border-accent text-[#111] px-6 py-4 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all text-center flex items-center justify-center gap-2"
+                className="anim-btn border border-black/20 hover:border-accent text-[#111] px-6 py-4 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all text-center flex items-center justify-center gap-2"
               >
                 <span>Appeler : 06 26 29 06 49</span>
               </a>

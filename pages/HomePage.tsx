@@ -39,16 +39,16 @@ export default function HomePage() {
       >
         <div className="container mx-auto px-6">
           <div className="max-w-3xl mx-auto text-center space-y-6">
-            <h2 className="text-3xl sm:text-4xl md:text-5xl font-serif leading-tight text-white">
+            <h2 data-reveal className="text-3xl sm:text-4xl md:text-5xl font-serif leading-tight text-white">
               Combien rapporterait votre logement ?
             </h2>
-            <p className="text-white/85 text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto">
+            <p data-reveal data-reveal-delay="80" className="text-white/85 text-base sm:text-lg font-light leading-relaxed max-w-2xl mx-auto">
               Indiquez l'adresse et la surface : vous recevez une estimation écrite sous 24 h, gratuite et sans engagement.
             </p>
-            <div className="pt-2">
+            <div data-reveal data-reveal-delay="160" className="pt-2">
               <a
                 href="#estimateur"
-                className="inline-flex items-center justify-center bg-accent hover:bg-white text-primary px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-xl"
+                className="anim-btn inline-flex items-center justify-center bg-accent hover:bg-white text-primary px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-xl"
               >
                 Recevoir mon estimation
               </a>

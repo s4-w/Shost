@@ -130,7 +130,7 @@ export default function Contact() {
       className="py-24 bg-secondary rounded-t-[2.5rem] md:rounded-t-[4rem] -mt-10 md:-mt-16 relative z-10 scroll-mt-24 md:scroll-mt-28"
     >
       <div className="container mx-auto px-6">
-        <div className="max-w-5xl mx-auto bg-white shadow-[0_30px_70px_rgba(17,34,51,0.25)] overflow-hidden rounded-3xl border border-primary/10">
+        <div data-reveal className="max-w-5xl mx-auto bg-white shadow-[0_30px_70px_rgba(17,34,51,0.25)] overflow-hidden rounded-3xl border border-primary/10">
           <div className="flex flex-col md:flex-row">
             {/* Header / Intro & Info Section */}
             <div className="md:w-5/12 bg-primary text-white p-10 md:p-14 flex flex-col justify-between min-h-[500px]">

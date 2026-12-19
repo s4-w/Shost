@@ -1,4 +1,5 @@
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useEffect } from "react";
+import { initAnimations, scanAnimations } from "@/src/lib/animations";
 import { RouterProvider, useRouter } from "@/src/context/RouterContext";
 import { LanguageProvider } from "@/src/context/LanguageContext";
 import { CookieProvider } from "@/src/context/CookieContext";
@@ -27,6 +28,15 @@ function PageRouter() {
 
   // Normalize path by removing trailing slash if not root
   const cleanPath = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+
+  useEffect(() => {
+    return initAnimations();
+  }, []);
+
+  useEffect(() => {
+    const id = requestAnimationFrame(() => scanAnimations(document));
+    return () => cancelAnimationFrame(id);
+  }, [cleanPath]);
 
   const ActiveServicesPage = useSSRComponent("ServicesPage", ServicesPage);
   const ActiveTarifsPage = useSSRComponent("TarifsPage", TarifsPage);
@@ -82,6 +92,7 @@ function PageRouter() {
 
   return (
     <div className="min-h-screen selection:bg-accent selection:text-primary flex flex-col justify-between pb-14 md:pb-0">
+      <div id="reading-progress-bar" className="reading-progress-bar" aria-hidden="true" />
       {showBreadcrumb && <BreadcrumbSchema path={cleanPath} />}
       <Navbar />
       <main id="main-content" className="flex-grow">

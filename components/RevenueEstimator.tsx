@@ -127,10 +127,8 @@ export default function RevenueEstimator() {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="text-center mb-16 max-w-3xl mx-auto">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
+          <div
+            data-reveal
             className="space-y-6"
           >
             <h2 className="text-4xl md:text-5xl font-serif italic mb-6">
@@ -141,12 +139,10 @@ export default function RevenueEstimator() {
                 ? 'Découvrez le potentiel locatif de votre bien grâce à notre algorithme basé sur les données réelles du marché grenoblois.' 
                 : 'Discover your property\'s rental potential with our algorithm based on real Grenoble market data.'}
             </p>
-            <motion.div 
-              initial={{ opacity: 0, y: 15 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: 0.1 }}
-              className="mt-8 p-6 md:p-8 bg-neutral-100 border border-black/15 rounded-2xl max-w-2xl mx-auto flex flex-col md:flex-row items-center md:justify-between text-left gap-6 shadow-md"
+            <div 
+              data-reveal
+              data-reveal-delay="80"
+              className="anim-card mt-8 p-6 md:p-8 bg-neutral-100 border border-black/15 rounded-2xl max-w-2xl mx-auto flex flex-col md:flex-row items-center md:justify-between text-left gap-6 shadow-md"
             >
               <div className="space-y-2 flex-grow">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-accent flex items-center gap-2">
@@ -161,12 +157,12 @@ export default function RevenueEstimator() {
               </div>
               <a 
                 href="#contact" 
-                className="bg-primary hover:bg-accent text-white hover:text-primary border border-primary/20 hover:border-accent font-bold px-6 py-4.5 text-[10px] uppercase tracking-widest transition-all duration-300 rounded-lg shrink-0 w-full md:w-auto text-center"
+                className="anim-btn bg-primary hover:bg-accent text-white hover:text-primary border border-primary/20 hover:border-accent font-bold px-6 py-4.5 text-[10px] uppercase tracking-widest transition-all duration-300 rounded-lg shrink-0 w-full md:w-auto text-center"
               >
                 {language === 'fr' ? "Contacter SHOST" : "Contact SHOST"}
               </a>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
 
         <div className="max-w-6xl mx-auto bg-white border-2 border-primary/10 shadow-2xl flex flex-col lg:flex-row min-h-[750px] rounded-2xl overflow-hidden font-light">
@@ -239,7 +235,7 @@ export default function RevenueEstimator() {
               {step === 1 && (
                 <motion.div
                   key="step1"
-                  initial={{ opacity: 0, x: 20 }}
+                  initial={false}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -20 }}
                   className="space-y-10"

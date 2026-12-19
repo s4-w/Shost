@@ -212,11 +212,11 @@ export default function BlogPostPage({ slug }: { slug: string }) {
           </div>
 
           {/* Single H1 for the article page */}
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-serif text-primary leading-tight mb-6">
+          <h1 className="hero-h1-enter text-3xl sm:text-4xl md:text-5xl font-serif text-primary leading-tight mb-6">
             {post.title}
           </h1>
 
-          <p className="text-primary/80 text-lg font-light leading-relaxed border-l-2 border-accent pl-5 my-6">
+          <p className="hero-p-enter text-primary/80 text-lg font-light leading-relaxed border-l-2 border-accent pl-5 my-6">
             {post.excerpt}
           </p>
         </div>
@@ -230,7 +230,7 @@ export default function BlogPostPage({ slug }: { slug: string }) {
           )}
 
           {post.content.map((sec, idx) => (
-            <section key={idx} className="space-y-4">
+            <section key={idx} data-reveal className="space-y-4">
               <h2 className="text-2xl font-serif text-primary font-semibold">{sec.sectionTitle}</h2>
               {sec.paragraphs.map((p, pIdx) => renderParagraphBlock(p, `${idx}-${pIdx}`))}
               {sec.callout && (
@@ -254,13 +254,13 @@ export default function BlogPostPage({ slug }: { slug: string }) {
             <div className="flex gap-3 shrink-0">
               <a
                 href="/#estimateur"
-                className="bg-primary hover:bg-black text-white px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all"
+                className="anim-btn bg-primary hover:bg-black text-white px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all"
               >
                 Estimer mes revenus
               </a>
               <a
                 href="tel:0626290649"
-                className="border border-primary/20 hover:border-accent text-primary px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5"
+                className="anim-btn border border-primary/20 hover:border-accent text-primary px-4 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-1.5"
               >
                 <Phone className="w-3.5 h-3.5 text-accent" />
                 <span>Appeler</span>
@@ -271,13 +271,14 @@ export default function BlogPostPage({ slug }: { slug: string }) {
 
         {/* Other articles cross-sell */}
         <div className="my-16">
-          <h2 className="text-xl font-serif text-primary mb-6">À lire également sur le blog</h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <h2 data-reveal className="text-xl font-serif text-primary mb-6">À lire également sur le blog</h2>
+          <div data-reveal-stagger className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             {otherPosts.map((other) => (
               <a
                 key={other.slug}
+                data-reveal
                 href={`/blog/${other.slug}`}
-                className="p-6 bg-white rounded-2xl border border-primary/10 hover:border-accent hover:shadow-md transition-all block group"
+                className="anim-card p-6 bg-white rounded-2xl border border-primary/10 hover:border-accent block group"
               >
                 <span className="text-[10px] uppercase font-bold text-accent tracking-wider block mb-2">
                   {other.category}
