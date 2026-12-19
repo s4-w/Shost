@@ -87,7 +87,6 @@ export default function SectorPage({ slug }: { slug: string }) {
         <div className="flex flex-wrap gap-4 items-center">
           <a
             href="/#estimateur"
-            data-magnetic-btn
             className="anim-btn bg-primary hover:bg-black text-white px-7 py-4 rounded-xl text-xs font-bold uppercase tracking-wider transition-all shadow-md"
           >
             Estimer mes revenus
@@ -106,7 +105,7 @@ export default function SectorPage({ slug }: { slug: string }) {
       <div className="container mx-auto px-6 max-w-5xl mb-16">
         <div data-reveal-stagger className="grid grid-cols-1 sm:grid-cols-3 gap-6 text-left">
           {sector.badges.map((badge, i) => (
-            <div key={i} data-reveal data-tilt-card className="anim-card bg-white p-6 rounded-2xl border border-primary/10 shadow-sm flex items-center gap-3">
+            <div key={i} data-reveal className="anim-card bg-white p-6 rounded-2xl border border-primary/10 shadow-sm flex items-center gap-3">
               <CheckCircle className="w-5 h-5 text-accent shrink-0" />
               <p className="text-base sm:text-lg font-serif text-primary leading-snug">{badge}</p>
             </div>
@@ -132,7 +131,7 @@ export default function SectorPage({ slug }: { slug: string }) {
       {/* Zones & Guest Profiles Grid */}
       <div className="container mx-auto px-6 max-w-5xl mb-14 text-left">
         <div data-reveal-stagger className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          <div data-reveal data-tilt-card className="anim-card bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
+          <div data-reveal className="anim-card bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
             <h2 className="text-xl sm:text-2xl font-serif text-primary mb-5 flex items-center gap-2">
               <MapPin className="w-5 h-5 text-accent shrink-0" />
               <span>{sector.zonesSection.title}</span>
@@ -147,7 +146,7 @@ export default function SectorPage({ slug }: { slug: string }) {
             </ul>
           </div>
 
-          <div data-reveal data-tilt-card className="anim-card bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
+          <div data-reveal className="anim-card bg-white p-8 rounded-3xl border border-primary/10 shadow-sm">
             <h2 className="text-xl sm:text-2xl font-serif text-primary mb-5 flex items-center gap-2">
               <Users className="w-5 h-5 text-accent shrink-0" />
               <span>{sector.guestsSection.title}</span>
@@ -216,7 +215,6 @@ export default function SectorPage({ slug }: { slug: string }) {
             <div
               key={i}
               data-reveal
-              data-tilt-card
               className="anim-card bg-white p-6 sm:p-8 rounded-2xl border border-primary/10 shadow-sm space-y-2.5"
             >
               <h3 className="text-lg sm:text-xl font-serif font-semibold text-primary">
@@ -242,7 +240,6 @@ export default function SectorPage({ slug }: { slug: string }) {
               <a
                 key={other.slug}
                 data-reveal
-                data-tilt-card
                 href={`/${other.slug}`}
                 className="anim-card anim-btn p-4 bg-white border border-primary/10 rounded-xl hover:border-accent text-xs font-semibold text-primary flex items-center justify-between"
               >

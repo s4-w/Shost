@@ -49,9 +49,9 @@ export default function Navbar() {
       data-header-theme={isDark ? "dark" : "light"}
       className={`fixed top-0 left-0 right-0 ${
         isContactOpen ? "z-[155]" : "z-50"
-      } transition-[background-color,box-shadow,backdrop-filter,border-color,padding] duration-300 ease-out ${
+      } transition-[background-color,box-shadow,border-color,padding] duration-300 ease-out ${
         isScrolled
-          ? "bg-white/90 backdrop-blur-md border-b border-black/5 shadow-[0_8px_28px_rgba(0,0,0,0.08)] py-3"
+          ? "bg-white/[0.97] border-b border-black/5 shadow-[0_8px_28px_rgba(0,0,0,0.08)] py-3"
           : "bg-transparent border-b border-transparent shadow-none py-6"
       }`}
     >
@@ -149,7 +149,6 @@ export default function Navbar() {
             {/* Bouton « Contact » conservé tel quel (fond blanc, texte noir, bordure fine) */}
             <button
               type="button"
-              data-magnetic-btn
               onClick={() => setIsContactOpen(true)}
               className="anim-btn inline-flex items-center justify-center bg-white hover:bg-accent text-black font-bold uppercase tracking-[0.15em] text-[11px] rounded-xl px-5 py-2.5 min-h-[44px] shadow-md transition-all duration-300 cursor-pointer border border-black/10 shrink-0"
             >
@@ -163,7 +162,7 @@ export default function Navbar() {
               isDark
                 ? "bg-white/10 border-white/15 drop-shadow-xs"
                 : "bg-black/5 border-black/10"
-            } backdrop-blur-md px-3 py-1 rounded-full border whitespace-nowrap`}
+            } px-3 py-1 rounded-full border whitespace-nowrap`}
           >
             <MapPin className="w-3.5 h-3.5 text-accent shrink-0" />
             Grenoble · Voiron · Meylan · Grésivaudan

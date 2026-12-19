@@ -17,12 +17,12 @@ export default function About({ isStandalonePage = false }: { isStandalonePage?:
             <div className="relative max-w-xl mx-auto">
               <div className="absolute -inset-3 bg-black/5 rounded-3xl transform -rotate-1 hidden sm:block" />
               <div className="relative bg-white p-2.5 sm:p-3 rounded-2xl shadow-xl border border-black/10 overflow-hidden">
-                <div data-img-curtain className="img-curtain rounded-xl anim-img-zoom">
+                <div data-img-fade className="rounded-xl anim-img-zoom">
                   <img
                     src="/assets/a-propos.webp"
                     alt="Intérieur moderne d'un appartement à Grenoble, en noir et blanc"
                     className="w-full h-[400px] sm:h-[480px] lg:h-[560px] object-cover object-center rounded-xl filter grayscale contrast-[1.08]"
-                    loading="lazy"
+                    loading={isStandalonePage ? "eager" : "lazy"}
                     decoding="async"
                     width={800}
                     height={600}
@@ -90,7 +90,6 @@ export default function About({ isStandalonePage = false }: { isStandalonePage?:
             <div data-reveal data-reveal-delay="200" className="mt-8 pt-4 flex flex-col sm:flex-row gap-4">
               <a
                 href="#estimateur"
-                data-magnetic-btn
                 className="anim-btn bg-[#111] hover:bg-black text-white px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all shadow-md text-center"
               >
                 Estimer mes revenus

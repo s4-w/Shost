@@ -25,7 +25,6 @@ export default function BlogIndexPage() {
             <article
               key={post.slug}
               data-reveal
-              data-tilt-card
               className="anim-card bg-white rounded-3xl border border-primary/10 overflow-hidden shadow-sm hover:border-accent/40 flex flex-col justify-between group"
             >
               <div className="p-8">

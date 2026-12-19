@@ -65,7 +65,7 @@ export default function Testimonials() {
               key={rev.id}
               data-reveal
             >
-              <Card data-tilt-card className="anim-card border border-primary/10 shadow-sm bg-white rounded-2xl h-full hover:border-accent/40 text-left flex flex-col justify-between">
+              <Card className="anim-card border border-primary/10 shadow-sm bg-white rounded-2xl h-full hover:border-accent/40 text-left flex flex-col justify-between">
                 <CardContent className="p-6 sm:p-7 flex flex-col h-full justify-between">
                   <div>
                     {/* Stars & Verification badge */}

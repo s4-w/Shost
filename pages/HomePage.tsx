@@ -1,6 +1,5 @@
 import React, { lazy, Suspense } from "react";
 import Hero from "@/components/Hero";
-import MarqueeStrip from "@/components/MarqueeStrip";
 import Services from "@/components/Services";
 import Fees from "@/components/Fees";
 import Process from "@/components/Process";
@@ -26,7 +25,6 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <MarqueeStrip />
       <Services />
       <Fees />
       <Suspense fallback={<EstimatorFallback />}>
@@ -56,7 +54,6 @@ export default function HomePage() {
             <div data-reveal data-reveal-delay="160" className="pt-2">
               <a
                 href="#estimateur"
-                data-magnetic-btn
                 className="anim-btn inline-flex items-center justify-center bg-accent hover:bg-white text-primary px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-xl"
               >
                 Recevoir mon estimation

@@ -254,7 +254,6 @@ export default function BlogPostPage({ slug }: { slug: string }) {
             <div className="flex gap-3 shrink-0">
               <a
                 href="/#estimateur"
-                data-magnetic-btn
                 className="anim-btn bg-primary hover:bg-black text-white px-5 py-3 rounded-xl text-xs font-bold uppercase tracking-wider transition-all"
               >
                 Estimer mes revenus
@@ -278,7 +277,6 @@ export default function BlogPostPage({ slug }: { slug: string }) {
               <a
                 key={other.slug}
                 data-reveal
-                data-tilt-card
                 href={`/blog/${other.slug}`}
                 className="anim-card p-6 bg-white rounded-2xl border border-primary/10 hover:border-accent block group"
               >

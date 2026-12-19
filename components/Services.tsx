@@ -154,7 +154,6 @@ export default function Services() {
               className="cursor-pointer"
             >
               <Card
-                data-tilt-card
                 className="anim-card border border-black/10 shadow-[0_4px_20px_rgba(0,0,0,0.04)] bg-surface hover:bg-white hover:border-black/20 group h-full rounded-3xl overflow-hidden"
               >
                 <CardContent className="p-10">
