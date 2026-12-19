@@ -124,11 +124,23 @@ export default function Services() {
     >
       <div className="container mx-auto px-6">
         <div className="text-center max-w-2xl mx-auto mb-20">
-          <span data-reveal className="text-[#111] uppercase tracking-[0.4em] text-xs font-bold mb-4 block">
+          <span
+            data-gold-rule
+            data-reveal
+            className="gold-rule-eyebrow gold-rule-center text-[#111] uppercase tracking-[0.4em] text-xs font-bold mb-4 block"
+          >
             {language === 'fr' ? 'Notre Expertise' : 'Our Expertise'}
           </span>
-          <h2 data-reveal data-reveal-delay="80" className="text-4xl md:text-5xl font-serif mb-6 text-[#111]">
-            {language === 'fr' ? 'Une gestion complète pour votre sérénité' : 'Complete management for your peace of mind'}
+          <h2
+            data-heading-mask
+            aria-label={language === 'fr' ? 'Une gestion complète pour votre sérénité' : 'Complete management for your peace of mind'}
+            className="text-4xl md:text-5xl font-serif mb-6 text-[#111]"
+          >
+            <span className="heading-mask-line">
+              <span className="heading-mask-inner">
+                {language === 'fr' ? 'Une gestion complète pour votre sérénité' : 'Complete management for your peace of mind'}
+              </span>
+            </span>
           </h2>
           <div data-reveal="fade" data-reveal-delay="160" className="h-[1px] bg-accent w-24 mx-auto" />
         </div>
@@ -141,7 +153,10 @@ export default function Services() {
               onClick={() => setSelectedService(service)}
               className="cursor-pointer"
             >
-              <Card className="anim-card border border-black/10 shadow-[0_4px_20px_rgba(0,0,0,0.04)] bg-surface hover:bg-white hover:border-black/20 group h-full rounded-3xl overflow-hidden">
+              <Card
+                data-tilt-card
+                className="anim-card border border-black/10 shadow-[0_4px_20px_rgba(0,0,0,0.04)] bg-surface hover:bg-white hover:border-black/20 group h-full rounded-3xl overflow-hidden"
+              >
                 <CardContent className="p-10">
                   <div className="w-16 h-16 bg-secondary border border-black/5 flex items-center justify-center mb-8 rounded-2xl group-hover:bg-[#111] transition-colors">
                     <div className="transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3 group-hover:-translate-y-0.5">

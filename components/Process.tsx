@@ -37,32 +37,51 @@ export default function Process() {
       <div className="container mx-auto px-6">
         <div className="text-center max-w-3xl mx-auto mb-20">
           <span
+            data-gold-rule
             data-reveal
-            className="text-[#111] uppercase tracking-[0.3em] text-[10px] font-bold mb-4 block"
+            className="gold-rule-eyebrow gold-rule-center text-[#111] uppercase tracking-[0.3em] text-[10px] font-bold mb-4 block"
           >
             {language === 'fr' ? 'Simplicité & Transparence' : 'Simplicity & Transparency'}
           </span>
           <h2
-            data-reveal
-            data-reveal-delay="80"
+            data-heading-mask
+            aria-label={language === 'fr' ? 'Votre projet en 4 étapes' : 'Your project in 4 steps'}
             className="text-4xl md:text-5xl font-serif text-[#111]"
           >
-            {language === 'fr' ? 'Votre projet en 4 étapes' : 'Your project in 4 steps'}
+            <span className="heading-mask-line">
+              <span className="heading-mask-inner">
+                {language === 'fr' ? 'Votre projet en 4 étapes' : 'Your project in 4 steps'}
+              </span>
+            </span>
           </h2>
         </div>
 
-        <div data-reveal-stagger className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative">
-          {/* Connecting Line (Desktop) */}
-          <div className="hidden lg:block absolute top-1/4 left-0 right-0 h-[1px] bg-black/10 -z-10" />
+        <div
+          data-process-timeline
+          data-reveal-stagger
+          className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 relative"
+        >
+          {/* Base + Progressive Gold Line (Desktop Horizontal) */}
+          <div className="hidden lg:block absolute top-[40px] left-[12.5%] right-[12.5%] h-[2px] bg-black/10 -z-0 overflow-hidden" aria-hidden="true">
+            <div className="process-line-horizontal-fill w-full h-full" />
+          </div>
+
+          {/* Base + Progressive Gold Line (Mobile Vertical) */}
+          <div className="md:hidden absolute top-6 bottom-6 left-1/2 -translate-x-1/2 w-[2px] bg-black/10 -z-0 overflow-hidden" aria-hidden="true">
+            <div className="process-line-vertical-fill w-full h-full" />
+          </div>
           
           {steps.map((step, index) => (
             <div
               key={index}
               data-reveal
-              className="flex flex-col items-center text-center group"
+              className="flex flex-col items-center text-center group relative z-10"
             >
               <div className="w-20 h-20 bg-surface flex items-center justify-center mb-8 relative transition-all duration-500 group-hover:bg-black">
-                <span className="absolute -top-3 -right-3 w-8 h-8 bg-[#c5a059] text-black text-xs font-bold flex items-center justify-center rounded-full z-20 shadow-lg border-2 border-white">
+                <span
+                  data-process-badge
+                  className="absolute -top-3 -right-3 w-8 h-8 bg-[#c5a059] text-black text-xs font-bold flex items-center justify-center rounded-full z-20 shadow-lg border-2 border-white"
+                >
                   {index + 1}
                 </span>
                 <step.icon className="w-8 h-8 text-[#111] transition-colors duration-500 group-hover:text-white" />

@@ -13,26 +13,32 @@ export default function About({ isStandalonePage = false }: { isStandalonePage?:
       <div className="container mx-auto px-6">
         <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
           {/* Photo moderne appartement / maison en noir et blanc */}
-          <div data-reveal className="lg:w-1/2 w-full order-2 lg:order-1">
+          <div className="lg:w-1/2 w-full order-2 lg:order-1">
             <div className="relative max-w-xl mx-auto">
               <div className="absolute -inset-3 bg-black/5 rounded-3xl transform -rotate-1 hidden sm:block" />
-              <div className="anim-img-zoom relative bg-white p-2.5 sm:p-3 rounded-2xl shadow-xl border border-black/10 overflow-hidden">
-                <img
-                  src="/assets/a-propos.webp"
-                  alt="Intérieur moderne d'un appartement à Grenoble, en noir et blanc"
-                  className="w-full h-[400px] sm:h-[480px] lg:h-[560px] object-cover object-center rounded-xl filter grayscale contrast-[1.08]"
-                  loading="lazy"
-                  decoding="async"
-                  width={800}
-                  height={600}
-                />
+              <div className="relative bg-white p-2.5 sm:p-3 rounded-2xl shadow-xl border border-black/10 overflow-hidden">
+                <div data-img-curtain className="img-curtain rounded-xl anim-img-zoom">
+                  <img
+                    src="/assets/a-propos.webp"
+                    alt="Intérieur moderne d'un appartement à Grenoble, en noir et blanc"
+                    className="w-full h-[400px] sm:h-[480px] lg:h-[560px] object-cover object-center rounded-xl filter grayscale contrast-[1.08]"
+                    loading="lazy"
+                    decoding="async"
+                    width={800}
+                    height={600}
+                  />
+                </div>
               </div>
             </div>
           </div>
 
           {/* Contenu éditorial */}
           <div className="lg:w-1/2 w-full order-1 lg:order-2 text-left">
-            <span data-reveal className="text-accent uppercase tracking-[0.3em] text-xs font-bold mb-3 block">
+            <span
+              data-gold-rule
+              data-reveal
+              className="gold-rule-eyebrow text-accent uppercase tracking-[0.3em] text-xs font-bold mb-3 block"
+            >
               À Propos de SHOST
             </span>
 
@@ -41,8 +47,13 @@ export default function About({ isStandalonePage = false }: { isStandalonePage?:
                 L'art de l'hospitalité,<br className="hidden sm:inline" /> la rigueur de la gestion
               </h1>
             ) : (
-              <h2 data-reveal data-reveal-delay="80" className="text-3xl sm:text-4xl lg:text-5xl font-serif mb-8 leading-[1.18] text-[#111]">
-                L'art de l'hospitalité,<br className="hidden sm:inline" /> la rigueur de la gestion
+              <h2
+                data-heading-mask
+                aria-label="L'art de l'hospitalité, la rigueur de la gestion"
+                className="text-3xl sm:text-4xl lg:text-5xl font-serif mb-8 leading-[1.18] text-[#111]"
+              >
+                <span className="heading-mask-line"><span className="heading-mask-inner">L'art de l'hospitalité,</span></span>
+                <span className="heading-mask-line"><span className="heading-mask-inner">la rigueur de la gestion</span></span>
               </h2>
             )}
 
@@ -79,6 +90,7 @@ export default function About({ isStandalonePage = false }: { isStandalonePage?:
             <div data-reveal data-reveal-delay="200" className="mt-8 pt-4 flex flex-col sm:flex-row gap-4">
               <a
                 href="#estimateur"
+                data-magnetic-btn
                 className="anim-btn bg-[#111] hover:bg-black text-white px-8 py-4 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all shadow-md text-center"
               >
                 Estimer mes revenus

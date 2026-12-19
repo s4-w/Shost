@@ -42,19 +42,28 @@ export default function Fees() {
         <div className="flex flex-col lg:flex-row gap-20 items-center">
           <div className="lg:w-1/2">
             <span
+              data-gold-rule
               data-reveal
-              className="text-accent uppercase tracking-[0.4em] text-xs font-bold mb-6 block"
+              className="gold-rule-eyebrow text-accent uppercase tracking-[0.4em] text-xs font-bold mb-6 block"
             >
               {language === 'fr' ? 'Transparence Totale' : 'Full Transparency'}
             </span>
             <h2
-              data-reveal
-              data-reveal-delay="80"
+              data-heading-mask
+              aria-label={language === 'fr' ? 'Une gestion basée sur la performance' : 'Performance-based management'}
               className="text-4xl md:text-5xl lg:text-6xl font-serif mb-8 leading-tight text-white"
             >
-              {language === 'fr' 
-                ? <>Une gestion basée <br />sur la performance</>
-                : <>Performance-based <br />management</>}
+              {language === 'fr' ? (
+                <>
+                  <span className="heading-mask-line"><span className="heading-mask-inner">Une gestion basée</span></span>
+                  <span className="heading-mask-line"><span className="heading-mask-inner">sur la performance</span></span>
+                </>
+              ) : (
+                <>
+                  <span className="heading-mask-line"><span className="heading-mask-inner">Performance-based</span></span>
+                  <span className="heading-mask-line"><span className="heading-mask-inner">management</span></span>
+                </>
+              )}
             </h2>
             <p
               data-reveal
@@ -197,7 +206,7 @@ export default function Fees() {
                     
                     <div className="h-[1px] md:h-20 w-20 md:w-[1px] bg-white/10 mx-auto"></div>
  
-                    <div className="anim-card relative group/price p-6 md:p-8 rounded-2xl bg-white/[0.04] border border-accent/30 shadow-2xl hover:border-accent">
+                    <div data-tilt-card className="anim-card relative group/price p-6 md:p-8 rounded-2xl bg-white/[0.04] border border-accent/30 shadow-2xl hover:border-accent">
                       <div className="absolute -top-3 left-1/2 -translate-x-1/2 bg-accent text-primary text-[8px] font-bold tracking-[0.2em] uppercase px-3.5 py-1 rounded shadow">
                         {language === 'fr' ? 'Tout Inclus' : 'All-Inclusive'}
                       </div>
@@ -247,6 +256,7 @@ export default function Fees() {
 
                   <a
                     href="#contact"
+                    data-magnetic-btn
                     className="anim-btn bg-accent text-primary px-10 py-5 text-xs font-bold uppercase tracking-[0.3em] hover:bg-white transition-all duration-300 shadow-xl inline-block hover:-translate-y-0.5"
                   >
                     {language === 'fr' ? "Confier mon bien" : "Entrust my property"}

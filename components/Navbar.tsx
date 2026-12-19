@@ -149,6 +149,7 @@ export default function Navbar() {
             {/* Bouton « Contact » conservé tel quel (fond blanc, texte noir, bordure fine) */}
             <button
               type="button"
+              data-magnetic-btn
               onClick={() => setIsContactOpen(true)}
               className="anim-btn inline-flex items-center justify-center bg-white hover:bg-accent text-black font-bold uppercase tracking-[0.15em] text-[11px] rounded-xl px-5 py-2.5 min-h-[44px] shadow-md transition-all duration-300 cursor-pointer border border-black/10 shrink-0"
             >

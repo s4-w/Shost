@@ -38,8 +38,8 @@ export default function Hero() {
         <div className="max-w-3xl text-left text-white">
 
           {/* Single H1 per page */}
-          <h1 className="hero-h1-enter text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-serif leading-[1.08] mb-6 tracking-tight text-white">
-            Conciergerie Airbnb à Grenoble : <br className="hidden sm:inline" />
+          <h1 className="hero-h1-enter text-3xl sm:text-5xl md:text-6xl lg:text-7xl font-serif leading-[1.08] mb-6 tracking-tight text-white">
+            Conciergerie Airbnb à Grenoble&nbsp;: <br className="hidden sm:inline" />
             <span className="italic text-accent">
               maximisez vos <span className="hero-gold-underline">revenus locatifs</span>
             </span>
@@ -51,41 +51,24 @@ export default function Hero() {
           </p>
 
           {/* CTA Actions */}
-          <div className="flex flex-col sm:flex-row gap-4 sm:items-center">
+          <div className="flex flex-col md:flex-row gap-4 md:items-center">
             <a
               href="#estimateur"
-              className="anim-btn inline-flex items-center justify-center gap-3 bg-accent hover:bg-white text-primary px-8 py-4.5 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-xl hover:shadow-accent/30 text-center"
+              data-magnetic-btn
+              className="anim-btn cta-sheen w-full md:w-auto inline-flex items-center justify-center gap-3 bg-accent hover:bg-white text-primary px-8 py-4.5 rounded-xl text-xs font-bold uppercase tracking-[0.2em] transition-all duration-300 shadow-xl hover:shadow-accent/30 text-center"
             >
-              <Calculator className="w-4 h-4" />
+              <Calculator className="w-4 h-4 shrink-0" />
               <span>Recevoir mon estimation gratuite</span>
-              <ArrowRight className="w-4 h-4" />
+              <ArrowRight className="w-4 h-4 shrink-0" />
             </a>
 
             <a
               href="tel:0626290649"
-              className="anim-btn inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-4.5 rounded-xl text-xs font-bold uppercase tracking-[0.15em] transition-all backdrop-blur-sm text-center"
+              className="anim-btn w-full md:w-auto inline-flex items-center justify-center gap-2.5 bg-white/10 hover:bg-white/20 text-white border border-white/20 px-6 py-4.5 rounded-xl text-xs font-bold uppercase tracking-[0.15em] transition-all backdrop-blur-sm text-center whitespace-nowrap shrink-0"
               aria-label="Appeler SHOST conciergerie"
             >
-              <Phone className="w-4 h-4 text-accent" />
+              <Phone className="w-4 h-4 text-accent shrink-0" />
               <span>06 26 29 06 49</span>
-            </a>
-
-            <a
-              href="/services"
-              className="inline-flex items-center justify-center text-xs font-semibold uppercase tracking-[0.15em] text-white/90 hover:text-white underline underline-offset-4 py-2 px-3 transition-colors text-center"
-            >
-              Découvrir nos services
-            </a>
-          </div>
-
-          <div className="mt-4">
-            <a
-              href="https://maps.google.com/?cid=13610921795752019555"
-              target="_blank"
-              rel="noopener"
-              className="inline-block text-xs text-white/90 hover:text-white underline underline-offset-4 transition-colors"
-            >
-              Lire les avis Google
             </a>
           </div>
 

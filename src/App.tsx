@@ -1,4 +1,4 @@
-import React, { lazy, Suspense, useEffect } from "react";
+import React, { lazy, Suspense, useEffect, useRef } from "react";
 import { initAnimations, scanAnimations } from "@/src/lib/animations";
 import { RouterProvider, useRouter } from "@/src/context/RouterContext";
 import { LanguageProvider } from "@/src/context/LanguageContext";
@@ -28,6 +28,12 @@ function PageRouter() {
 
   // Normalize path by removing trailing slash if not root
   const cleanPath = path.length > 1 && path.endsWith("/") ? path.slice(0, -1) : path;
+  const initialPathRef = useRef<string>(cleanPath);
+  const hasNavigatedRef = useRef<boolean>(false);
+
+  if (cleanPath !== initialPathRef.current) {
+    hasNavigatedRef.current = true;
+  }
 
   useEffect(() => {
     return initAnimations();
@@ -96,9 +102,14 @@ function PageRouter() {
       {showBreadcrumb && <BreadcrumbSchema path={cleanPath} />}
       <Navbar />
       <main id="main-content" className="flex-grow">
-        <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
-          {pageContent}
-        </Suspense>
+        <div
+          key={cleanPath}
+          className={hasNavigatedRef.current ? "page-enter" : undefined}
+        >
+          <Suspense fallback={<div className="min-h-screen" aria-hidden="true" />}>
+            {pageContent}
+          </Suspense>
+        </div>
       </main>
       <Footer />
       <Suspense fallback={null}>

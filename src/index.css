@@ -504,3 +504,383 @@
     display: none !important;
   }
 }
+
+/* =========================================================
+   1. Image Curtain Reveal (clip-path inset + gentle de-zoom)
+   ========================================================= */
+.img-curtain {
+  overflow: hidden;
+}
+
+.js-anim [data-img-curtain] {
+  clip-path: inset(100% 0 0 0);
+}
+
+.js-anim [data-img-curtain] img {
+  transform: scale(1.12);
+}
+
+.js-anim [data-img-curtain].is-revealing,
+.js-anim [data-img-curtain].is-revealing img {
+  will-change: clip-path, transform;
+}
+
+.js-anim [data-img-curtain].is-visible {
+  clip-path: inset(0 0 0 0);
+  transition: clip-path 0.9s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.js-anim [data-img-curtain].is-visible img {
+  transform: scale(1);
+  transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+
+.js-anim [data-img-curtain].is-settled,
+.js-anim [data-img-curtain].is-settled img {
+  will-change: auto;
+}
+
+/* =========================================================
+   2. Masked Section Headings (H2) + 40px Gold Eyebrow Rule
+   ========================================================= */
+.heading-mask-line {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.heading-mask-inner {
+  display: block;
+}
+
+.js-anim [data-heading-mask] .heading-mask-inner {
+  transform: translate3d(0, 108%, 0);
+  opacity: 0;
+}
+
+.js-anim [data-heading-mask].is-revealing .heading-mask-inner {
+  will-change: transform, opacity;
+}
+
+.js-anim [data-heading-mask].is-visible .heading-mask-inner {
+  transform: translate3d(0, 0, 0);
+  opacity: 1;
+  transition:
+    transform 0.78s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.js-anim [data-heading-mask].is-visible .heading-mask-line:nth-child(2) .heading-mask-inner {
+  transition-delay: 110ms;
+}
+
+.js-anim [data-heading-mask].is-visible .heading-mask-line:nth-child(3) .heading-mask-inner {
+  transition-delay: 220ms;
+}
+
+.js-anim [data-heading-mask].is-settled .heading-mask-inner {
+  will-change: auto;
+}
+
+.gold-rule-eyebrow {
+  position: relative;
+}
+
+.gold-rule-eyebrow::before {
+  content: "";
+  display: block;
+  width: 40px;
+  height: 1px;
+  background-color: #c5a059;
+  margin-bottom: 12px;
+  transform-origin: left center;
+}
+
+.gold-rule-center::before {
+  margin-left: auto;
+  margin-right: auto;
+  transform-origin: center center;
+}
+
+.js-anim [data-gold-rule]::before {
+  transform: scaleX(0);
+}
+
+.js-anim [data-gold-rule].is-visible::before {
+  transform: scaleX(1);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+}
+
+/* =========================================================
+   3. 3D Tilt Cards + Subtle Gold Cursor Halo (desktop pointer)
+   ========================================================= */
+[data-tilt-card] {
+  position: relative;
+  transform-style: preserve-3d;
+  transition:
+    transform 0.5s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s ease;
+}
+
+[data-tilt-card]::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    320px circle at var(--x, 50%) var(--y, 50%),
+    rgba(197, 160, 89, 0.14),
+    transparent 65%
+  );
+  opacity: var(--spot-opacity, 0);
+  transition: opacity 0.35s ease;
+  pointer-events: none;
+  z-index: 2;
+}
+
+[data-tilt-card].is-tilting {
+  transition:
+    transform 0.08s linear,
+    box-shadow 0.35s ease,
+    border-color 0.35s ease;
+  will-change: transform;
+}
+
+@media (hover: none), (pointer: coarse) {
+  [data-tilt-card]::before {
+    display: none;
+  }
+}
+
+/* =========================================================
+   4. Magnetic CTAs + 6s Luminous Sheen on Hero Primary CTA
+   ========================================================= */
+[data-magnetic-btn] {
+  transition:
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+}
+
+[data-magnetic-btn].is-magnetic-active {
+  transition:
+    transform 0.1s linear,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    box-shadow 0.3s ease,
+    border-color 0.3s ease;
+  will-change: transform;
+}
+
+@keyframes ctaSheenSweep {
+  0%, 82% {
+    transform: translate3d(-150%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  84% {
+    opacity: 0.7;
+  }
+  96% {
+    transform: translate3d(280%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translate3d(280%, 0, 0) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.cta-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.cta-sheen::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    rgba(255, 255, 255, 0.65),
+    rgba(197, 160, 89, 0.35),
+    transparent
+  );
+  transform: translate3d(-150%, 0, 0) skewX(-20deg);
+  pointer-events: none;
+  animation: ctaSheenSweep 6s cubic-bezier(0.22, 1, 0.36, 1) 1.2s infinite;
+}
+
+/* =========================================================
+   5. Continuous Luxury Marquee Strip (decorative)
+   ========================================================= */
+@keyframes marqueeScroll {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeScroll 34s linear infinite;
+}
+
+/* =========================================================
+   6. Progressive Gold Timeline Line & Lit Step Badges
+   ========================================================= */
+.process-line-horizontal-fill {
+  transform-origin: left center;
+  transform: scaleX(var(--process-progress, 1));
+  background-color: #c5a059;
+  transition: transform 0.14s linear;
+}
+
+.process-line-vertical-fill {
+  transform-origin: top center;
+  transform: scaleY(var(--process-progress, 1));
+  background-color: #c5a059;
+  transition: transform 0.14s linear;
+}
+
+[data-process-badge] {
+  transition:
+    transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.4s ease;
+}
+
+.js-anim [data-process-badge]:not(.is-lit) {
+  filter: grayscale(0.85) brightness(0.92);
+}
+
+.js-anim [data-process-badge].is-lit {
+  filter: grayscale(0) brightness(1);
+  transform: scale(1.1);
+  box-shadow: 0 0 0 5px rgba(197, 160, 89, 0.28), 0 8px 20px rgba(197, 160, 89, 0.38);
+}
+
+/* =========================================================
+   7. Route Page Transition (<= 240ms, only after navigation)
+   ========================================================= */
+@keyframes pageEnterFade {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 12px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.page-enter {
+  animation: pageEnterFade 0.24s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* =========================================================
+   8. Client Review Stars Sequential Gold Fill
+   ========================================================= */
+.js-anim [data-star-group] .star-item {
+  opacity: 0.22;
+  transform: scale(0.75);
+  color: #737373;
+  fill: transparent;
+}
+
+.js-anim [data-star-group].is-visible .star-item {
+  opacity: 1;
+  transform: scale(1);
+  color: #c5a059;
+  fill: #c5a059;
+  transition:
+    opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    color 0.35s ease,
+    fill 0.35s ease;
+}
+
+.js-anim [data-star-group].is-visible .star-item:nth-child(1) { transition-delay: 0ms; }
+.js-anim [data-star-group].is-visible .star-item:nth-child(2) { transition-delay: 80ms; }
+.js-anim [data-star-group].is-visible .star-item:nth-child(3) { transition-delay: 160ms; }
+.js-anim [data-star-group].is-visible .star-item:nth-child(4) { transition-delay: 240ms; }
+.js-anim [data-star-group].is-visible .star-item:nth-child(5) { transition-delay: 320ms; }
+
+/* =========================================================
+   Reduced-motion overrides for all premium effects
+   ========================================================= */
+@media (prefers-reduced-motion: reduce) {
+  .js-anim [data-img-curtain],
+  .js-anim [data-img-curtain] img {
+    clip-path: none !important;
+    transform: none !important;
+    transition: none !important;
+    will-change: auto !important;
+  }
+
+  .js-anim [data-heading-mask] .heading-mask-inner {
+    transform: none !important;
+    opacity: 1 !important;
+    transition: none !important;
+  }
+
+  .js-anim [data-gold-rule]::before {
+    transform: scaleX(1) !important;
+    transition: none !important;
+  }
+
+  [data-tilt-card],
+  [data-magnetic-btn] {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  [data-tilt-card]::before,
+  .cta-sheen::after {
+    display: none !important;
+    animation: none !important;
+  }
+
+  .marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+
+  .process-line-horizontal-fill,
+  .process-line-vertical-fill {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .js-anim [data-process-badge] {
+    filter: none !important;
+    transform: none !important;
+    box-shadow: none !important;
+    transition: none !important;
+  }
+
+  .page-enter {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .js-anim [data-star-group] .star-item {
+    opacity: 1 !important;
+    transform: none !important;
+    color: #c5a059 !important;
+    fill: #c5a059 !important;
+    transition: none !important;
+  }
+}

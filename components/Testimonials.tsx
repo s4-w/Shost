@@ -15,17 +15,22 @@ export default function Testimonials() {
         {/* Section Heading */}
         <div className="text-center max-w-3xl mx-auto mb-16">
           <span
+            data-gold-rule
             data-reveal
-            className="text-accent uppercase tracking-[0.3em] text-xs font-bold mb-3 block"
+            className="gold-rule-eyebrow gold-rule-center text-accent uppercase tracking-[0.3em] text-xs font-bold mb-3 block"
           >
             Avis & Résultats Vérifiés
           </span>
           <h2
-            data-reveal
-            data-reveal-delay="80"
+            data-heading-mask
+            aria-label="Ce que disent les propriétaires qui nous font confiance"
             className="text-3xl md:text-5xl font-serif text-primary mb-6"
           >
-            Ce que disent les propriétaires qui nous font confiance
+            <span className="heading-mask-line">
+              <span className="heading-mask-inner">
+                Ce que disent les propriétaires qui nous font confiance
+              </span>
+            </span>
           </h2>
           <p data-reveal data-reveal-delay="160" className="text-primary/70 text-base font-light">
             Découvrez les retours d'expérience authentiques de propriétaires à Grenoble, Voiron, Meylan et dans le Grésivaudan.
@@ -60,14 +65,14 @@ export default function Testimonials() {
               key={rev.id}
               data-reveal
             >
-              <Card className="anim-card border border-primary/10 shadow-sm bg-white rounded-2xl h-full hover:border-accent/40 text-left flex flex-col justify-between">
+              <Card data-tilt-card className="anim-card border border-primary/10 shadow-sm bg-white rounded-2xl h-full hover:border-accent/40 text-left flex flex-col justify-between">
                 <CardContent className="p-6 sm:p-7 flex flex-col h-full justify-between">
                   <div>
                     {/* Stars & Verification badge */}
                     <div className="flex items-center justify-between mb-4">
-                      <div className="flex text-neutral-900 gap-1">
+                      <div data-star-group className="flex text-neutral-900 gap-1">
                         {[...Array(rev.rating)].map((_, i) => (
-                          <Star key={i} className="w-4 h-4 fill-neutral-900 text-neutral-900" />
+                          <Star key={i} className="star-item w-4 h-4 fill-neutral-900 text-neutral-900" />
                         ))}
                       </div>
                       <span className="inline-flex items-center gap-1 text-[10px] font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full">

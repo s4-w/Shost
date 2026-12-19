@@ -80,7 +80,7 @@ export default function FAQ({ isStandalonePage = false }: { isStandalonePage?: b
         <div className="flex flex-col lg:flex-row gap-16 lg:gap-20">
           {/* Left Column */}
           <div className="lg:w-1/3 text-left">
-            <span data-reveal className="text-accent uppercase tracking-[0.3em] text-xs font-bold mb-3 block">
+            <span data-gold-rule data-reveal className="gold-rule-eyebrow text-accent uppercase tracking-[0.3em] text-xs font-bold mb-3 block">
               Des réponses concrètes & transparentes
             </span>
             {isStandalonePage ? (
@@ -88,8 +88,14 @@ export default function FAQ({ isStandalonePage = false }: { isStandalonePage?: b
                 Foire Aux Questions (FAQ)
               </h1>
             ) : (
-              <h2 data-reveal data-reveal-delay="80" className="text-3xl md:text-5xl font-serif text-[#111] mb-6 leading-tight">
-                Questions Fréquentes
+              <h2
+                data-heading-mask
+                aria-label="Questions Fréquentes"
+                className="text-3xl md:text-5xl font-serif text-[#111] mb-6 leading-tight"
+              >
+                <span className="heading-mask-line">
+                  <span className="heading-mask-inner">Questions Fréquentes</span>
+                </span>
               </h2>
             )}
             <p data-reveal data-reveal-delay="160" className="text-[#111] leading-relaxed text-sm font-normal mb-8">
