@@ -64,6 +64,10 @@ export default function About({ isStandalonePage = false }: { isStandalonePage?:
               </p>
 
               <p>
+                Avant de créer SHOST, Salah était d'abord un voyageur Airbnb comme les autres. C'est en séjournant dans des logements très différents qu'est née l'idée de SHOST : offrir à chaque voyageur une expérience parfaite, du premier message jusqu'au départ, et permettre aux propriétaires d'en récolter les fruits grâce à de meilleures évaluations et à une meilleure occupation.
+              </p>
+
+              <p>
                 {isStandalonePage
                   ? "En tant que spécialiste de la gestion locative courte durée en Isère, la conciergerie prend en charge l'ensemble de l'expérience de location. De la création et l'optimisation de votre annonce (photos de qualité, tarification ajustée selon la demande) à la communication chaleureuse et réactive avec les voyageurs, SHOST est attentif à chaque détail. SHOST assure un accueil soigné avec remise de clés autonome, un ménage hôtelier méticuleux et une blanchisserie professionnelle, pour que chaque séjour se passe dans les meilleures conditions."
                   : "SHOST a été créée à Grenoble par Salah, qui s'occupe personnellement de chaque logement : photos, échanges avec les voyageurs, coordination du ménage et envoi chaque mois du détail de vos revenus. Vous disposez d'un interlocuteur unique, joignable directement."}
