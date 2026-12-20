@@ -128,13 +128,17 @@ export default function RevenueEstimator() {
 
     const prixNuit = prixCommune * t.prix;
     const occ = Math.min(occCommune * t.occ, 0.9);
+    const facteurDispo =
+      profil === "montagne" && prixCommune * occCommune * 365 > 0
+        ? Math.min(1, revenuCommune / (prixCommune * occCommune * 365))
+        : 1;
 
     let monthly = DAYS.map((days, i) => ({
-      rev: prixNuit * occ * days * s[i],
-      occ: Math.min(occ * s[i], 0.95),
+      rev: prixNuit * occ * days * s[i] * facteurDispo,
+      occ: Math.min(occ * s[i] * facteurDispo, 0.95),
     }));
 
-    let nuitsLouees = DAYS.reduce((acc, days, i) => acc + occ * days * s[i], 0);
+    let nuitsLouees = DAYS.reduce((acc, days, i) => acc + occ * days * s[i] * facteurDispo, 0);
     if (usage === "principale" && nuitsLouees > MARKET.residencePrincipaleNuitsMax) {
       const factor = MARKET.residencePrincipaleNuitsMax / nuitsLouees;
       monthly = monthly.map((m) => ({
@@ -941,6 +945,11 @@ export default function RevenueEstimator() {
                         </ul>
                         <p>{MARKET.fraisAirbnb.detail}.</p>
                         <p>{MARKET.fourchette.detail}.</p>
+                        <p>
+                          {language === "fr"
+                            ? "Stations de montagne : estimation recalée sur le revenu moyen réellement observé dans la station, car une partie des logements ferme hors saison."
+                            : "Mountain resorts: estimate calibrated to the actual average revenue observed in the resort, as some properties close off-season."}
+                        </p>
                         <p className="italic pt-1">
                           {language === "fr"
                             ? "Estimation indicative à partir des moyennes du marché, qui ne remplace pas une étude personnalisée."
